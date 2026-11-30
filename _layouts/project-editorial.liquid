@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {{ page.title -}}
+      {%- if page.title_sub %}: {{ page.title_sub }}{% endif %}
+      ·
+      {{ site.title }}
+    </title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="author" content="Jiajie Zhang">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    {% if page.img %}
+      <meta property="og:image" content="{{ page.img | prepend: '/' | absolute_url }}">
+    {% endif %}
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F4B8E'/%3E%3Crect x='5' y='5' width='22' height='22' rx='4' fill='none' stroke='%23F6F6EF' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='15' font-family='monospace' font-weight='700' fill='%23F6F6EF'%3EJ%3C/text%3E%3C/svg%3E"
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="{{ '/assets/project-editorial/css/style.css' | relative_url }}">
+    {% if page._styles %}
+      <style>
+        {{ page._styles }}
+      </style>
+    {% endif %}
+  </head>
+  <body id="top">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    {% if page.toc_items %}
+      <aside class="toc-sidebar" id="toc-sidebar" aria-label="Page sections">
+        <ul class="toc-list">
+          {% for item in page.toc_items %}
+            <li>
+              <a
+                href="#{{ item.id }}"
+                {% if forloop.first %}
+                  class="active"
+                {% endif %}
+              >
+                {{- item.label -}}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="toc-footer">
+          <a href="{{ '/projects/' | relative_url }}">← All Projects</a>
+          <a href="{{ '/' | relative_url }}">← Jiajie Zhang</a>
+          <div class="toc-lab">{{ page.lab_line | default: 'PEAK Lab · HKUST(GZ)' }}</div>
+        </div>
+      </aside>
+    {% endif %}
+
+    <main class="paper-main">
+      {{ content }}
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div>{{ page.footer_label | default: page.title }} · {{ page.lab_line | default: 'Jiajie Zhang' }}</div>
+          <div class="footer-links">
+            <a href="{{ '/projects/' | relative_url }}">← All Projects</a>
+            <a href="{{ '/' | relative_url }}">Home</a>
+            <a href="{{ '/publications/' | relative_url }}">Publications</a>
+            <a href="#top">Back to Top ↑</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    {% if page.enable_d3 %}
+      <script src="{{ '/assets/project-editorial/lib/d3.min.js' | relative_url }}"></script>
+      <script src="{{ '/assets/project-editorial/js/charts.js' | relative_url }}"></script>
+    {% endif %}
+    <script src="{{ '/assets/project-editorial/js/app.js' | relative_url }}"></script>
+  </body>
+</html>

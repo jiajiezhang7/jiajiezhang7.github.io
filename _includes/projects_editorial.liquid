@@ -22,8 +22,15 @@
     </span>
   </a>
   <div class="proj-copy">
-    {% if featured %}
-      <p class="proj-kicker">Featured</p>
+    {% if featured or project.domain_tag %}
+      <p class="proj-kicker">
+        {%- if featured -%}
+          <span class="proj-kicker-accent">Featured</span>
+        {%- endif -%}
+        {%- if featured and project.domain_tag %} · {% endif -%}
+        {%- if project.domain_tag %}{{ project.domain_tag }}{% endif -%}
+        {%- if project.year_label %} · {{ project.year_label }}{% endif -%}
+      </p>
     {% endif %}
     <h2 class="proj-title">
       <a href="{{ project_url }}">{{ project.title }}</a>

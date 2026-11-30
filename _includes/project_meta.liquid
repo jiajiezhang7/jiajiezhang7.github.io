@@ -1,0 +1,96 @@
+<div class="paper-meta">
+  <h1 class="paper-meta-title">
+    {{ page.title }}
+    {% if page.title_sub %}
+      <span class="title-sub">{{ page.title_sub }}</span>
+    {% endif %}
+  </h1>
+
+  {% if page.authors %}
+    <div class="authors-row">
+      {% for author in page.authors %}
+        {% if author.url %}
+          <a
+            href="{% if author.url contains '://' %}{{ author.url }}{% else %}{{ author.url | relative_url }}{% endif %}"
+            {% if author.url contains '://' %}
+              target="_blank" rel="noopener noreferrer"
+            {% endif %}
+          >
+            {{- author.name -}}
+            {%- if author.sup -%}
+              <sup>{{ author.sup }}</sup>
+            {%- endif -%}
+          </a>
+        {% else %}
+          <span>
+            {{- author.name -}}
+            {%- if author.sup -%}
+              <sup>{{ author.sup }}</sup>
+            {%- endif -%}
+          </span>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if page.affiliations %}
+    <div class="affils-row">
+      {% for affil in page.affiliations %}
+        <span>
+          {%- if affil.sup -%}
+            <sup>{{ affil.sup }}</sup>
+          {%- endif -%}
+          {{- affil.name -}}
+        </span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if page.meta_note %}
+    <div class="affil-notes">{{ page.meta_note }}</div>
+  {% endif %}
+
+  {% if page.cta_links %}
+    <div class="cta-row">
+      {% for btn in page.cta_links %}
+        {% assign btn_href = btn.url %}
+        {% unless btn.url contains '://' or btn.url contains '#' %}
+          {% assign btn_href = btn.url | relative_url %}
+        {% endunless %}
+        {% if btn.disabled %}
+          <span
+            class="cta-btn upcoming"
+            aria-disabled="true"
+            {% if btn.title %}
+              title="{{ btn.title }}"
+            {% endif %}
+          >
+            {% include project_cta_icon.liquid icon=btn.icon %}
+            <span>
+              {{- btn.label -}}
+              {%- if btn.sub %}
+                <span class="cta-sub">{{ btn.sub }}</span>
+              {%- endif -%}
+            </span>
+          </span>
+        {% else %}
+          <a
+            class="cta-btn{% if btn.style %} {{ btn.style }}{% endif %}"
+            href="{{ btn_href }}"
+            {% if btn.url contains '://' or btn.external %}
+              target="_blank" rel="noopener noreferrer"
+            {% endif %}
+          >
+            {% include project_cta_icon.liquid icon=btn.icon %}
+            <span>
+              {{- btn.label -}}
+              {%- if btn.sub %}
+                <span class="cta-sub">{{ btn.sub }}</span>
+              {%- endif -%}
+            </span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

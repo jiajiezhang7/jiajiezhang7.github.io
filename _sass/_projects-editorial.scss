@@ -1,10 +1,12 @@
 /* Projects — Cream Paper Magazine Index (scoped) */
 
 $proj-paper: #f6f6ef;
-$proj-ink: #2a2a26;
+$proj-ink: #222320;
 $proj-muted: #6b6b63;
-$proj-line: rgba(42, 42, 38, 0.1);
-$proj-serif: "Source Serif 4", "Roboto Slab", Georgia, "Times New Roman", serif;
+$proj-accent: #1f4b8e;
+$proj-line: rgba(34, 35, 32, 0.11);
+$proj-serif: "Newsreader", "Source Serif 4", "Roboto Slab", Georgia, "Times New Roman", serif;
+$proj-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 $proj-radius: 14px;
 $proj-shadow:
   0 1px 2px rgba(42, 42, 38, 0.04),
@@ -160,21 +162,27 @@ $proj-shadow-hover:
   }
 
   .proj-kicker {
-    margin: 0 0 0.35rem;
+    margin: 0 0 0.42rem;
     font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: $proj-muted;
-    font-family: var(--global-font-family), system-ui, sans-serif;
+    font-family: $proj-mono;
+  }
+
+  .proj-kicker-accent {
+    color: $proj-accent;
+    font-weight: 600;
   }
 
   .proj-title {
     margin: 0 0 0.45rem;
     font-family: $proj-serif;
-    font-weight: 550;
-    font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.28rem);
-    line-height: 1.3;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    font-size: clamp(1.12rem, 0.98rem + 0.48vw, 1.34rem);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
 
     a {
       color: $proj-ink;
@@ -186,8 +194,8 @@ $proj-shadow-hover:
         color 0.2s ease;
 
       &:hover {
-        color: var(--global-theme-color);
-        text-decoration-color: var(--global-theme-color);
+        color: $proj-accent;
+        text-decoration-color: $proj-accent;
       }
     }
   }
@@ -287,6 +295,16 @@ body[data-theme="dark"] .projects-editorial {
   .proj-desc,
   .proj-kicker {
     color: #a8a69c;
+  }
+
+  .proj-kicker-accent {
+    color: #8bb4f0;
+  }
+
+  .proj-title a:hover,
+  .proj-link:hover {
+    color: #8bb4f0;
+    text-decoration-color: #8bb4f0;
   }
 
   .proj-link {
