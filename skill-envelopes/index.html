@@ -37,11 +37,13 @@
     <aside class="toc-sidebar" id="toc-sidebar" aria-label="Page sections">
       <ul class="toc-list">
         <li><a href="#overview" class="active">Overview</a></li>
-        <li><a href="#diagnosis">Causal Diagnosis</a></li>
-        <li><a href="#shift">Distribution Shift</a></li>
+        <li><a href="#motivation">Why Compose</a></li>
+        <li><a href="#diagnosis">Why Seams Fail</a></li>
+        <li><a href="#shift">Mechanism</a></li>
         <li><a href="#method">Method &amp; 3D Tools</a></li>
         <li><a href="#demos">Rollouts</a></li>
-        <li><a href="#experiments">Experiments</a></li>
+        <li><a href="#experiments">Results</a></li>
+        <li><a href="#takeaways">Takeaways</a></li>
         <li><a href="#roadmap">Open Questions</a></li>
         <li><a href="#citation">Citation</a></li>
       </ul>
@@ -461,47 +463,165 @@
               <b>Overview:</b> Why compose skills → seam collision → causal attribution → 3D Skill Envelope → closed-loop 3D tools for the LLM agent.
             </div>
             <div class="seg" role="group" aria-label="Figure 1 Focus Steps" data-anim-ctl="fig1">
-              <button data-step="0" aria-pressed="true">Overview</button>
-              <button data-step="1">1. Seam Failure</button>
-              <button data-step="2">2. Causal</button>
-              <button data-step="3">3. Envelope</button>
-              <button data-step="4">4. Tools &amp; Loop</button>
+              <button type="button" data-step="0" aria-pressed="true">Overview</button>
+              <button type="button" data-step="1" aria-pressed="false">1. Seam Failure</button>
+              <button type="button" data-step="2" aria-pressed="false">2. Causal</button>
+              <button type="button" data-step="3" aria-pressed="false">3. Envelope</button>
+              <button type="button" data-step="4" aria-pressed="false">4. Tools &amp; Loop</button>
             </div>
           </div>
 
           <div class="abstract-box">
             <div class="abstract-label">Abstract</div>
             <p>
-              Chaining frozen Vision-Language-Action (VLA) skills under a high-level planner avoids collecting end-to-end demonstrations for every
-              task combination. Yet strong single-step skills (<strong>98.0%</strong> solo) still fail at handoffs—even when the plan is right.
-              Through <strong>controlled causal interventions</strong> on 640 matched handoffs, we isolate why: re-homing fixes arm pose shift
-              (<strong>+68.6 pts</strong>), but the frozen arm still retraces its habitual path and hits objects left behind by earlier steps, even
-              when those objects are hidden from the camera.
+              Composing frozen Vision-Language-Action (VLA) skills under a planner avoids collecting end-to-end demonstrations for every task
+              combination. Yet strong atomic skills (<strong>98.0%</strong> solo) still fail at handoffs—even when the plan is right. Controlled
+              interventions across 640 handoffs isolate why: resetting the arm fixes pose shift (<strong>+68.6 pts</strong>), but the frozen policy
+              still retraces its habitual path and collides with objects left behind by earlier steps, even when those objects are erased from camera
+              pixels.
             </p>
             <p>
-              We turn that rigidity into an advantage with the <strong>3D Skill Envelope</strong>: the 3D volume a frozen skill sweeps during its own
-              solo successful rollouts. From this measured volume, we build two 3D tools—<code>CHECK</code> flags blocking obstacles before a skill
-              runs, and <code>FREE</code> finds a clear spot outside future skills' paths—so
-              <strong>VLAs handle in-distribution execution and code clears out-of-distribution seams</strong>. Across LIBERO-Goal
-              (&pi;<sub>0.5</sub>) and BOSS-44 (<code>BC-ViT-T</code>), Skill Envelopes beat frontier VLMs on seam prediction (<strong
-                >0.902 vs. 0.793</strong
-              >
-              AUROC), raise autonomous LLM chaining from <strong>84.0% to 91.4%</strong> on LIBERO and <strong>25.7% to 60.0%</strong> on BOSS-44, and
-              run <strong>5.60&times;</strong> faster with live single-view RGB-D gating.
+              We turn that rigidity into an asset with the <strong>3D Skill Envelope</strong>: the 3D volume a frozen skill sweeps during its own solo
+              successful rollouts. Exposing this volume as two 3D tools—<code>CHECK</code> to flag blocking obstacles before execution and
+              <code>FREE</code> to clear them outside future paths—lets
+              <strong>VLAs execute in-distribution while code recovers out-of-distribution seams</strong>. Across LIBERO-Goal (&pi;<sub>0.5</sub>) and
+              BOSS-44 (<code>BC-ViT-T</code>), Skill Envelopes outperform frontier VLMs (<strong>0.902 vs. 0.793</strong> AUROC), lift autonomous LLM
+              chaining from <strong>84.0% to 91.4%</strong> on LIBERO and <strong>25.7% to 60.0%</strong> on BOSS-44, and run
+              <strong>5.60&times;</strong> faster with live single-view RGB-D gating.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 2. CAUSAL DIAGNOSIS ==================== -->
-      <section class="section section-soft" id="diagnosis">
+      <!-- ==================== 1B. MOTIVATION: WHY COMPOSE & COMPOUNDING GAP ==================== -->
+      <section class="section section-soft" id="motivation">
         <div class="wrap-wide">
-          <div class="sec-kicker">Part I · Causal Diagnosis</div>
+          <div class="sec-kicker">Motivation</div>
+          <h2 class="sec-title">Tasks Force Skill Composition—Yet Small Seam Errors Compound</h2>
+          <p class="lead">
+            End-to-end demonstrations cannot cover exponentially many task sequences, so robots must compose frozen atomic skills. Yet even after
+            resetting the arm between steps, a <strong>15.2-point</strong> per-seam drop compounds rapidly across multi-step horizons.
+          </p>
+
+          <!-- Row 1: Combinatorial Explosion + RoboCombine Empirical Drop -->
+          <div class="grid-2 motiv-row" style="margin-top: 26px">
+            <div class="chart-card combo-card" data-chart="combo">
+              <div class="chart-caption">Combinatorial Scaling: Ordered Sequences vs. Atomic Skills</div>
+              <div class="combo-controls">
+                <label for="combo-n">
+                  Skill library: <strong class="num" id="combo-n-v">10</strong> atomic skills
+                  <input id="combo-n" type="range" min="4" max="40" value="10" />
+                </label>
+                <label for="combo-l">
+                  Horizon length: <strong class="num" id="combo-l-v">4</strong> steps
+                  <input id="combo-l" type="range" min="1" max="8" value="4" />
+                </label>
+              </div>
+              <div class="combo-out">
+                <div class="combo-stats">
+                  <div>
+                    <div class="combo-big num t-world combo-task">5,040</div>
+                    <div class="combo-sub">ordered sequences<br /><span>exhaustive end-to-end demos</span></div>
+                  </div>
+                  <div>
+                    <div class="combo-big num t-good combo-skill">10</div>
+                    <div class="combo-sub">atomic skills<br /><span>linear O(n) library</span></div>
+                  </div>
+                </div>
+                <div class="combo-bar chart-box"></div>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-caption">End-to-End Policies Collapse on Novel Combinations (RoboCombine)</div>
+              <div class="chart-box" data-chart="e2e"></div>
+              <p class="chart-footnote">
+                End-to-end imitation drops from <strong>40.0%</strong> on seen sequences to <strong>7.7%</strong> on novel combinations—making
+                composition over frozen atomic skills essential.
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 2: Single-Seam Gap + 1-5 Step Compounding Decay -->
+          <div class="grid-2 motiv-row" style="margin-top: 22px">
+            <div class="chart-card">
+              <div class="chart-caption">Single-Seam Drop on LIBERO-Goal (&pi;<sub>0.5</sub>)</div>
+              <div class="chart-box" data-chart="gap"></div>
+              <p class="chart-footnote">
+                Across 640 handoffs, resetting the arm (Re-homed) recovers pose shift but leaves a <strong>15.2-point</strong> residual gap.
+              </p>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-caption">Why 82.8% Is Fatal: Multiplicative Decay Over 1–5 Steps</div>
+              <div class="chart-box" data-chart="compound"></div>
+              <p class="chart-footnote">
+                At 82.8% per seam, a 5-step chain collapses to <strong>~46%</strong> even with re-homing—showing that <em>Done &ne; Ready</em>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 3: Responsive Division-of-Labor Interface Strip -->
+          <div class="dol-strip" style="margin-top: 22px">
+            <div class="dol-grid" role="img" aria-label="Frozen VLA Library bridged via Policy-Measured 3D Physical Interface to LLM Agent and Code">
+              <div class="dol-box">
+                <div class="dol-title">Frozen VLA Library</div>
+                <div class="dol-sub">In-distribution execution</div>
+              </div>
+              <svg class="dol-arrow" viewBox="0 0 54 24" aria-hidden="true">
+                <defs>
+                  <marker id="ar-dol-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1 L9 5 L0 9z" fill="#436e36" />
+                  </marker>
+                </defs>
+                <path
+                  d="M 8 12 H 46"
+                  fill="none"
+                  stroke="#436e36"
+                  stroke-width="2.4"
+                  class="flow-fast"
+                  marker-start="url(#ar-dol-l)"
+                  marker-end="url(#ar-dol-l)"
+                />
+              </svg>
+              <div class="dol-box center">
+                <div class="dol-kicker">Our Interface · VLAs Execute, Code Recovers</div>
+                <div class="dol-title">Policy-Measured 3D Physical Interface</div>
+                <div class="dol-sub">Exact boundary: VLA fast-path vs. code recovery</div>
+              </div>
+              <svg class="dol-arrow" viewBox="0 0 54 24" aria-hidden="true">
+                <defs>
+                  <marker id="ar-dol-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1 L9 5 L0 9z" fill="#436e36" />
+                  </marker>
+                </defs>
+                <path
+                  d="M 8 12 H 46"
+                  fill="none"
+                  stroke="#436e36"
+                  stroke-width="2.4"
+                  class="flow-fast"
+                  marker-start="url(#ar-dol-r)"
+                  marker-end="url(#ar-dol-r)"
+                />
+              </svg>
+              <div class="dol-box right">
+                <div class="dol-title">LLM Agent + Code</div>
+                <div class="dol-sub">Planning &amp; OOD recovery</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. CAUSAL DIAGNOSIS ==================== -->
+      <section class="section" id="diagnosis">
+        <div class="wrap-wide">
+          <div class="sec-kicker">Causal Diagnosis</div>
           <h2 class="sec-title">Done &ne; Ready: Seam Failures Are Physical Collisions</h2>
           <p class="lead">
-            Across <strong>640 matched handoffs</strong> (64 ordered LIBERO-Goal pairs &times; 10 states) on frozen &pi;<sub>0.5</sub>, skills succeed
-            at <strong>98.0%</strong> solo but drop to <strong>14.2%</strong> when chained directly. Re-homing recovers pose shift
-            (<strong>82.8%</strong>), leaving a <strong>15.2-point</strong> gap. Three matched interventions isolate why.
+            Why do re-homed skills still fail (<strong>82.8%</strong> vs. <strong>98.0%</strong> solo)? Three matched counterfactual interventions
+            across <strong>640 LIBERO-Goal handoffs</strong> separate arm pose, camera pixels, and physical obstacles.
           </p>
 
           <!-- Counterfactual Triplet -->
@@ -601,14 +721,13 @@
       </section>
 
       <!-- ==================== 3. DISTRIBUTION SHIFT MANIFOLD ==================== -->
-      <section class="section" id="shift">
+      <section class="section section-soft" id="shift">
         <div class="wrap-wide">
-          <div class="sec-kicker">Mechanism · Distribution Shift</div>
+          <div class="sec-kicker">Mechanism</div>
           <h2 class="sec-title">Two Failure Modes: Start-State Drift and Mid-Path Obstacles</h2>
           <p class="lead">
-            Direct chaining drops skill B outside its training start states <i>p</i><sub>train</sub>(<i>s</i><sub>0</sub>), causing compounding drift
-            (<strong>14.2%</strong>). Re-homing puts the arm back at the start of its training tube, but leftover objects still block the path
-            mid-rollout.
+            Direct chaining drops the arm outside its training start states (<strong>14.2%</strong>). Resetting the arm returns it to the entrance
+            (<strong>82.8%</strong>), but objects left behind by earlier steps still intrude mid-trajectory.
           </p>
 
           <div class="anim-stage" id="stage-ds" style="margin-top: 26px">
@@ -802,24 +921,24 @@
               <b>Full Story:</b> Start-state drift → arm re-homing → mid-path obstacle collision → 1-object code clearing (no policy finetuning).
             </div>
             <div class="seg" role="group" aria-label="Distribution Shift Stages" data-ds-ctl="ds">
-              <button data-ds="0" aria-pressed="true">Full Story</button>
-              <button data-ds="1">1. Manifold</button>
-              <button data-ds="2">2. OOD Drift</button>
-              <button data-ds="3">3. Mid-Tube Hit</button>
-              <button data-ds="4">4. Code Clear</button>
+              <button type="button" data-ds="0" aria-pressed="true">Full Story</button>
+              <button type="button" data-ds="1" aria-pressed="false">1. Manifold</button>
+              <button type="button" data-ds="2" aria-pressed="false">2. OOD Drift</button>
+              <button type="button" data-ds="3" aria-pressed="false">3. Mid-Tube Hit</button>
+              <button type="button" data-ds="4" aria-pressed="false">4. Code Clear</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==================== 4. METHOD & LIVING FIG 3 ==================== -->
-      <section class="section section-soft" id="method">
+      <section class="section" id="method">
         <div class="wrap-wide">
-          <div class="sec-kicker">Part II · Method</div>
+          <div class="sec-kicker">Method</div>
           <h2 class="sec-title">3D Skill Envelopes: Profile Once, Gate Online, Clear with Code</h2>
           <p class="lead">
-            Instead of finetuning policies or asking VLMs to guess unseen robot paths, we record each skill's 3D swept volume offline in
-            <strong>O(n)</strong> solo rollouts and query it online with <code>CHECK</code> and <code>FREE</code>.
+            Rather than finetuning policies or asking VLMs to guess unseen robot paths, we measure each skill's 3D swept volume from solo rollouts and
+            expose it as two classical 3D tools: <code>CHECK</code> and <code>FREE</code>.
           </p>
 
           <!-- LIVING ANIMATED FIGURE 3 (HTML Photo Underlay + Vector SVG Overlay) -->
@@ -1148,52 +1267,289 @@
               recovery + re-check) → (3) CHECK and FREE 3D tools.
             </div>
             <div class="seg" role="group" aria-label="Figure 3 Focus Steps" data-anim-ctl="fig3">
-              <button data-step="0" aria-pressed="true">Overview</button>
-              <button data-step="1">1. Offline</button>
-              <button data-step="2">2. Online Loop</button>
-              <button data-step="3">3. 3D Tools</button>
+              <button type="button" data-step="0" aria-pressed="true">Overview</button>
+              <button type="button" data-step="1" aria-pressed="false">1. Offline</button>
+              <button type="button" data-step="2" aria-pressed="false">2. Online Loop</button>
+              <button type="button" data-step="3" aria-pressed="false">3. 3D Tools</button>
             </div>
           </div>
 
-          <!-- SPLIT ROW A: Profiling + Detector-Free RGB-D -->
-          <div class="split-row" style="margin-top: 52px">
-            <div class="photo-card">
-              <div class="photo-frame">
-                <img src="assets/img/env_overlay.jpg" alt="1 cm 3D Skill Envelope voxel occupancy overlay" />
-                <span class="photo-badge t-good">Solo rollouts → 1 cm voxel occupancy map</span>
+          <!-- FULL-WIDTH HERO VISUAL: MULTI-ROLLOUT 3D SKILL ENVELOPE ACCUMULATION -->
+          <div class="method-block" style="margin-top: 52px">
+            <div class="exp-head">
+              <h3 class="sec-subhead">Building the 3D Skill Envelope from Solo Rollouts</h3>
+              <span class="rq-tag">Offline Profiling · O(n)</span>
+            </div>
+            <p class="lead" style="font-size: 0.96rem; margin-bottom: 18px">
+              Averaging swept arm and held-object volumes across solo rollouts estimates an
+              <strong>empirical 3D occupancy probability field</strong> <i>E</i><sub>k</sub>(<b>x</b>) &isin; [0, 1]—from low-probability
+              generalization fringes (ice cyan) to the high-occupancy habitual core (deep teal).
+            </p>
+
+            <div class="env-build-stage">
+              <div class="reel-toolbar">
+                <div class="reel-cap" id="cap-envbuild">
+                  <strong>Stage 1:</strong> A single solo rollout projects robot links, gripper, and held-plate voxels onto the 1 cm grid.
+                </div>
+                <div class="seg" role="group" aria-label="3D Skill Envelope accumulation stages" data-reel-ctl="envbuild">
+                  <button
+                    type="button"
+                    data-seek="0"
+                    data-end="3.0"
+                    data-cap="<strong>Stage 1:</strong> A single solo rollout projects robot links, gripper, and held-plate voxels onto the 1 cm grid."
+                    aria-pressed="true"
+                  >
+                    1. Single Rollout
+                  </button>
+                  <button
+                    type="button"
+                    data-seek="3.0"
+                    data-end="14.6"
+                    data-cap="<strong>Stage 2:</strong> Aggregating rollouts 2→5 separates the empirical 3D occupancy field—core toward 1.0 (deep teal), fringe toward 0.05 (ice cyan)."
+                    aria-pressed="false"
+                  >
+                    2. Rollouts 2→5
+                  </button>
+                  <button
+                    type="button"
+                    data-seek="14.6"
+                    data-end="99"
+                    data-cap="<strong>Stage 3:</strong> The converged 3D envelope meets an open-drawer seam (grey)—the red intersection immediately flags collision before execution (m<sub>e</sub> = 1.00, o<sub>e</sub> = 389 cm³)."
+                    aria-pressed="false"
+                  >
+                    3. Converged → Collision Alert
+                  </button>
+                </div>
+              </div>
+              <div class="env-build-frame">
+                <video
+                  id="vid-envbuild"
+                  src="assets/media/envelope_build_anim.mp4"
+                  poster="assets/media/envelope_build_anim_poster.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                  controls
+                  data-smart-play
+                ></video>
+              </div>
+              <div class="grid-3 env-build-notes">
+                <div class="micro-note" style="border-left-color: var(--c-good)">
+                  <strong class="t-good">1 · Solo Rollouts Only</strong>
+                  <span>Profile each skill from solo successes—no extra demos or failure logs.</span>
+                </div>
+                <div class="micro-note" style="border-left-color: #1e9282">
+                  <strong style="color: #165680">2 · 3D Occupancy Probability Field</strong>
+                  <span>High-occupancy core &rarr; 1.0 (deep teal); fringe &rarr; 0.05 (ice cyan).</span>
+                </div>
+                <div class="micro-note" style="border-left-color: var(--c-world)">
+                  <strong class="t-world">3 · Pre-Execution Alert</strong>
+                  <span>Displaced drawer voxels entering <i>E</i><sub>k</sub> ignite red before execution (<i>m</i><sub>e</sub> = 1.00).</span>
+                </div>
               </div>
             </div>
-            <div>
-              <h3 class="sec-subhead">O(n) Profiling &amp; Single-View RGB&#8209;D</h3>
-              <p class="lead" style="font-size: 0.96rem">
-                For each frozen skill &pi;<sub>k</sub>, we run <i>N</i> solo rollouts and project robot links, gripper, and held objects onto a
-                <strong>1 cm voxel grid</strong> via forward kinematics—no extra demonstrations or failure logs needed. Online, single-view depth
-                differencing (&gt;1 cm from the initial scene) with a 2 cm FK self-mask extracts displaced obstacles <i>V</i><sub>depth</sub> without
-                an object detector.
-              </p>
-              <div class="eq-box">
-                <img src="assets/math/eq1_envelope.svg" alt="E_k(x) = (1/N) sum 1[x in sweep_i] in [0,1]" />
-                <span class="eq-num">Eq. (1)</span>
+          </div>
+
+          <!-- METHOD PROFILING (INTERACTIVE 3D VOXEL + EQ 1-2) & DETECTOR-FREE RGB-D 4-STEP FLOW -->
+          <div class="method-prof-grid" style="margin-top: 48px">
+            <!-- LEFT: Interactive 3D Probabilistic Voxel Field + Eq. (1)–(2) -->
+            <div class="method-col">
+              <div class="voxel-card">
+                <div class="voxel-stage">
+                  <canvas
+                    id="p20-voxel-canvas"
+                    class="voxel-canvas"
+                    aria-label="Interactive 360-degree 3D probabilistic voxel skill envelope turntable"
+                  ></canvas>
+                  <img
+                    id="p20-env-img"
+                    class="voxel-img"
+                    src="assets/img/env_prob_slice.png"
+                    alt="Measured 1 cm probabilistic voxel slice"
+                    style="display: none"
+                  />
+                  <button id="p20-v3d-toggle" class="voxel-pause-btn" type="button" aria-pressed="false">⏸ Pause</button>
+                  <div class="seg voxel-view-seg" role="group" aria-label="3D Skill Envelope view switcher" data-p20-view="p20v">
+                    <button type="button" data-mode="3d" aria-pressed="true">Interactive 3D</button>
+                    <button type="button" data-mode="img" data-src="assets/img/env_prob_slice.png" aria-pressed="false">1 cm Slice</button>
+                    <button type="button" data-mode="img" data-src="assets/img/env_prob_scene.png" aria-pressed="false">Scene Overlay</button>
+                  </div>
+                </div>
+                <div class="voxel-legend">
+                  <div class="voxel-cbar-wrap">
+                    <div class="voxel-cbar-head">
+                      <span>Occupancy Field <i>E</i><sub>k</sub>(<b>x</b>) &isin; [0, 1]</span>
+                      <span class="voxel-cbar-scale num"><span>0.05 Fringe</span><span>0.50</span><strong>1.00 Core</strong></span>
+                    </div>
+                    <div class="voxel-cbar"></div>
+                  </div>
+                  <div class="voxel-keys">
+                    <span><i style="background: #1e9282"></i><b>Ice Cyan → Deep Teal:</b> Occupancy</span>
+                    <span
+                      ><i style="background: #e03131"></i><b>Red <i>V</i><sub>e</sub> &cap; <i>E</i><sub>k</sub>:</b> Collision</span
+                    >
+                    <span
+                      ><i style="background: #9a9288"></i><b>Grey <i>V</i><sub>e</sub> \ <i>E</i><sub>k</sub>:</b> Safe exterior</span
+                    >
+                  </div>
+                  <div class="voxel-subtag" id="p20-env-tag">Drag to orbit 360° · Switch tabs for measured 1 cm voxel views</div>
+                </div>
               </div>
-              <div class="eq-box">
-                <img src="assets/math/eq2_overlap.svg" alt="m_e = max_{x in V_e} E_k(x), o_e = sum_{x in V_e} E_k(x)" />
-                <span class="eq-num">Eq. (2)</span>
+
+              <div class="eq-card" style="border-left-color: var(--c-good)">
+                <div class="eq-box eq-box-clean">
+                  <img src="assets/math/eq1_envelope.svg" alt="E_k(x) = (1/N) sum 1[x in sweep_i] in [0,1]" />
+                  <span class="eq-num">Eq. (1)</span>
+                </div>
+                <p>Solo rollouts project arm links, gripper, and held objects onto a 1 cm voxel grid—linear <strong>O(n)</strong> profiling.</p>
+              </div>
+
+              <div class="eq-card" style="border-left-color: var(--c-world)">
+                <div class="eq-box eq-box-clean">
+                  <img src="assets/math/eq2_overlap.svg" alt="m_e = max_{x in V_e} E_k(x), o_e = sum_{x in V_e} E_k(x)" />
+                  <span class="eq-num">Eq. (2)</span>
+                </div>
+                <p>
+                  Peak occupancy <strong class="t-world"><i>m</i><sub>e</sub></strong> flags intrusion; expected volume
+                  <strong class="t-world"><i>o</i><sub>e</sub></strong> (cm³) ranks blocking severity.
+                </p>
+              </div>
+            </div>
+
+            <!-- RIGHT: Detector-Free Single-View RGB-D 4-Step Pipeline -->
+            <div class="card rgbd-card">
+              <div class="rgbd-head">
+                <div>
+                  <div class="rgbd-kicker">Online Sensing · Single-View Depth</div>
+                  <h3 class="sec-subhead" style="margin-bottom: 0; font-size: 1.22rem">Detector-Free RGB&#8209;D Sensing</h3>
+                </div>
+                <span class="rgbd-badge">Zero YOLO · Zero Mesh</span>
+              </div>
+
+              <svg
+                class="rgbd-svg"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 510 222"
+                role="img"
+                aria-label="Four-step detector-free single-view RGB-D depth differencing pipeline"
+              >
+                <defs>
+                  <marker id="ar-rgbd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#245b9e" />
+                  </marker>
+                  <marker id="ar-rgbd-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#c04e2a" />
+                  </marker>
+                  <marker id="ar-rgbd-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#436e36" />
+                  </marker>
+                </defs>
+
+                <!-- Step 1: Dual Depth Frames -->
+                <rect x="4" y="6" width="224" height="92" rx="10" fill="#F6F9FD" stroke="#B8CEE8" stroke-width="1.3" />
+                <rect x="14" y="14" width="52" height="19" rx="9.5" fill="#245b9e" />
+                <text x="40" y="27" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #fff">Step 1</text>
+                <text x="74" y="28" style="font-size: 12.8px; font-weight: 700; fill: #222320">Dual Depth Frames</text>
+                <rect x="14" y="42" width="94" height="45" rx="6" fill="#FFFFFF" stroke="#D3CDBE" />
+                <text x="61" y="60" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #4b4d47">
+                  Ref D
+                  <tspan dy="2.5" font-size="9">R</tspan>
+                </text>
+                <text x="61" y="77" text-anchor="middle" style="font-size: 10px; fill: #70726a">Initial scene</text>
+                <text x="116" y="68" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #70726a">vs</text>
+                <rect x="124" y="42" width="94" height="45" rx="6" fill="#EAF1FA" stroke="#245b9e" />
+                <text x="171" y="60" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #245b9e">
+                  Now D
+                  <tspan dy="2.5" font-size="9">
+                    S
+                    <tspan dy="1.5" font-size="7.5">h</tspan>
+                  </tspan>
+                </text>
+                <text x="171" y="77" text-anchor="middle" style="font-size: 10px; fill: #245b9e">Current seam</text>
+
+                <!-- Arrow 1 -> 2 -->
+                <path d="M 230 52 H 264" fill="none" stroke="#c04e2a" stroke-width="2" class="flow-fast" marker-end="url(#ar-rgbd-w)" />
+
+                <!-- Step 2: Closer Surface Diff -->
+                <rect x="270" y="6" width="236" height="92" rx="10" fill="#FDF3EF" stroke="#E6B8A8" stroke-width="1.3" />
+                <rect x="280" y="14" width="52" height="19" rx="9.5" fill="#c04e2a" />
+                <text x="306" y="27" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #fff">Step 2</text>
+                <text x="340" y="28" style="font-size: 12.8px; font-weight: 700; fill: #b8382a">Closer Surface Diff</text>
+                <text x="388" y="60" text-anchor="middle" style="font-size: 14.5px; font-weight: 700; fill: #c04e2a">
+                  D
+                  <tspan dy="2.5" font-size="9.5">
+                    S
+                    <tspan dy="1.5" font-size="7.5">h</tspan>
+                  </tspan>
+                  <tspan dy="-4">&lt; D</tspan>
+                  <tspan dy="2.5" font-size="9.5">R</tspan>
+                  <tspan dy="-2.5">− 1 cm</tspan>
+                </text>
+                <text x="388" y="83" text-anchor="middle" style="font-size: 10.4px; fill: #4b4d47">Surfaces &gt;1 cm closer = new obstacle</text>
+
+                <!-- Down arrow 2 -> 3 -->
+                <path d="M 388 100 V 120" fill="none" stroke="#245b9e" stroke-width="2" class="flow-fast" marker-end="url(#ar-rgbd-b)" />
+
+                <!-- Step 3: FK Self-Masking -->
+                <rect x="270" y="126" width="236" height="90" rx="10" fill="#F6F9FD" stroke="#B8CEE8" stroke-width="1.3" />
+                <rect x="280" y="134" width="52" height="19" rx="9.5" fill="#245b9e" />
+                <text x="306" y="147" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #fff">Step 3</text>
+                <text x="340" y="148" style="font-size: 12.8px; font-weight: 700; fill: #245b9e">FK Self-Mask</text>
+                <text x="388" y="177" text-anchor="middle" style="font-size: 13px; font-weight: 700; fill: #222320">2 cm Inflated FK Arm OBB</text>
+                <text x="388" y="199" text-anchor="middle" style="font-size: 10.8px; fill: #4b4d47">Masks robot arm pixels in both frames</text>
+
+                <!-- Left arrow 3 -> 4 -->
+                <path d="M 268 171 H 234" fill="none" stroke="#436e36" stroke-width="2" class="flow-fast" marker-end="url(#ar-rgbd-g)" />
+
+                <!-- Step 4: Back-project -> V_depth -->
+                <rect x="4" y="126" width="224" height="90" rx="10" fill="#EDF4EA" stroke="#436e36" stroke-width="1.6" />
+                <rect x="14" y="134" width="52" height="19" rx="9.5" fill="#436e36" />
+                <text x="40" y="147" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #fff">Step 4</text>
+                <text x="74" y="148" style="font-size: 12.8px; font-weight: 700; fill: #355a2a">
+                  Back-Project → V
+                  <tspan dy="2.5" font-size="9">depth</tspan>
+                </text>
+                <text x="116" y="177" text-anchor="middle" style="font-size: 13px; font-weight: 700; fill: #2b4922">
+                  π
+                  <tspan dy="-4" font-size="9.5">−1</tspan>
+                  <tspan dy="4">onto 1 cm Grid</tspan>
+                </text>
+                <text x="116" y="199" text-anchor="middle" style="font-size: 10.8px; fill: #436e36">
+                  Class-agnostic voxels queried against E
+                  <tspan dy="2" font-size="8.5">k</tspan>
+                </text>
+              </svg>
+
+              <div class="eq-box rgbd-eq">
+                <img
+                  src="assets/math/eq_depth.svg"
+                  alt="V_depth definition via camera back-projection, depth difference > 1 cm, and 2 cm FK self-mask"
+                />
+              </div>
+
+              <div class="rgbd-foot">
+                <strong class="t-good">Matches simulator truth without a detector:</strong> <strong>0.944 AUROC</strong> (vs. 0.946 sim truth) and
+                <strong>656/656 exact online gating match</strong> in <strong>~0.35 s</strong>.
               </div>
             </div>
           </div>
 
           <!-- SPLIT ROW B: CHECK & FREE Tools -->
-          <div class="grid-2" style="margin-top: 44px">
+          <div class="grid-2" style="margin-top: 40px">
             <article class="photo-card" style="border-top: 3px solid var(--c-world)">
               <div class="photo-frame">
                 <img src="assets/img/env_tools_check.jpg" alt="CHECK tool intersecting red residue voxels with green skill envelope" />
-                <span class="photo-badge t-world">CHECK(k, s) · Collision Check &amp; 0-Param Gating</span>
+                <span class="photo-badge t-world">CHECK(k, s) · Collision Check &amp; Gating</span>
               </div>
               <div class="photo-meta">
-                <h4>Instant collision check</h4>
+                <div class="tool-eq-strip world">
+                  <img src="assets/math/eq_check.svg" alt="Blocked(k,s) iff exists e: m_e(k,s) >= tau with tau = 0.05" />
+                </div>
+                <h4>Instant collision check (zero training)</h4>
                 <p>
-                  Intersects obstacle voxels <i>V</i><sub>e</sub> (red) with the next skill's envelope <i>E</i><sub>k</sub> (green). Overlap <i>m</i
-                  ><sub>e</sub> &ge; 0.05 flags the blocker; clear seams skip the LLM/VLM and run the frozen VLA directly.
+                  Intersects obstacle voxels (red) with the next skill's envelope (green). Any overlap &ge; 0.05 flags a blocker; clear seams skip the
+                  LLM and run the frozen VLA directly.
                 </p>
               </div>
             </article>
@@ -1203,10 +1559,13 @@
                 <span class="photo-badge t-good">FREE(K, s) · Safe Placement Search</span>
               </div>
               <div class="photo-meta">
-                <h4>Move obstacles out of future paths</h4>
+                <div class="tool-eq-strip good">
+                  <img src="assets/math/eq_free.svg" alt="p* = argmin ||p - p_e||_2 subject to V_e(p) disjoint from union E_j and scene occupancy" />
+                </div>
+                <h4>Move obstacles outside future sweeps</h4>
                 <p>
-                  Unions envelopes of all remaining skills &bigcup;<sub>j&isin;K</sub> <i>E</i><sub>j</sub> (green + blue), masks out occupied cells
-                  to find the teal safe grid, and picks the nearest reachable spot for code clearing.
+                  Unions envelopes of all remaining skills (green + blue), masks out occupied cells to find the teal safe grid, and picks the nearest
+                  reachable spot for code clearing.
                 </p>
               </div>
             </article>
@@ -1216,8 +1575,8 @@
           <div style="margin-top: 48px">
             <h3 class="sec-subhead">5-Parameter Readiness Model (Eq. 3)</h3>
             <p class="lead" style="font-size: 0.96rem; margin-bottom: 18px">
-              Online gating uses 0-parameter <code>CHECK</code> alone. When continuous scores are needed for step ordering or VLM comparison, a
-              5-parameter model multiplies pose readiness by per-obstacle collision survival:
+              Online gating uses threshold-based <code>CHECK</code> alone. When continuous probabilities are needed for step ordering or VLM
+              comparison, a 5-parameter survival model multiplies arm alignment by per-obstacle survival:
             </p>
 
             <div class="eq3-stage" id="stage-eq3">
@@ -1247,9 +1606,9 @@
                 <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px">
                   <span style="font-size: 0.82rem; font-weight: 600; color: var(--ink-2)">Try real handoffs:</span>
                   <div class="seg" role="group" aria-label="Readiness Model Examples" data-eq3-ctl="eq3">
-                    <button data-case="0" aria-pressed="true">Clear (Drawer → Stove)</button>
-                    <button data-case="1">Grazing Edge</button>
-                    <button data-case="2">Blocked (Drawer → Plate)</button>
+                    <button type="button" data-case="0" aria-pressed="true">Clear (Drawer → Stove)</button>
+                    <button type="button" data-case="1" aria-pressed="false">Grazing Edge</button>
+                    <button type="button" data-case="2" aria-pressed="false">Blocked (Drawer → Plate)</button>
                   </div>
                 </div>
                 <div class="eq3-calc num">
@@ -1290,32 +1649,149 @@
               </div>
             </div>
           </div>
+
+          <!-- ONLINE CONSTRAINED PLANNING & DUAL-LANE GATING -->
+          <div style="margin-top: 48px">
+            <div class="exp-head">
+              <h3 class="sec-subhead">Online Architecture: Constrained Ordering &amp; Dual-Lane Gating</h3>
+              <span class="rq-tag">Online Gating · 5.60&times; Speedup</span>
+            </div>
+            <div class="grid-2" style="align-items: stretch">
+              <div class="card gate-card" style="border-left: 4px solid var(--c-body)">
+                <div class="gate-card-head">
+                  <h4 class="t-body">1 · Constrained Ordering (<code>Plan</code> / <code>forecast</code>)</h4>
+                  <span class="metric-chip blue">Avoids Redos</span>
+                </div>
+                <div class="eq-box eq-box-clean" style="margin-top: 10px; justify-content: center">
+                  <img src="assets/math/eq_plan.svg" alt="Constrained sequence planning objective argmax product p_k" style="height: 40px" />
+                </div>
+                <div class="grid-2" style="gap: 10px; margin-top: 12px">
+                  <div class="goal-pill world">
+                    <strong>Persistent Goals</strong>
+                    <span>Must remain true at the end (e.g., <em>open drawer</em>) &rarr; scheduled last.</span>
+                  </div>
+                  <div class="goal-pill good">
+                    <strong>Transient Actions</strong>
+                    <span>Only needed briefly (e.g., <em>put bowl in drawer</em>) &rarr; safe to close afterward.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card gate-card" style="border-left: 4px solid var(--c-good)">
+                <div class="gate-card-head">
+                  <h4 class="t-good">2 · Online Dual-Lane Gating</h4>
+                  <span class="metric-chip">~0.35 s · 100% Sim Match</span>
+                </div>
+                <svg
+                  class="gate-svg"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 560 148"
+                  role="img"
+                  aria-label="Online Dual-Lane Gating: 87.8% clear seams take the fast lane straight to the frozen VLA; 12.2% blocked seams wake LLM and code repair"
+                >
+                  <defs>
+                    <marker id="ar-gate-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0 1 L9 5 L0 9z" fill="#436e36" />
+                    </marker>
+                    <marker id="ar-gate-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0 1 L9 5 L0 9z" fill="#c04e2a" />
+                    </marker>
+                  </defs>
+                  <rect x="4" y="40" width="134" height="68" rx="10" fill="#FBF5E8" stroke="#C9821E" stroke-width="1.8" />
+                  <text x="71" y="64" text-anchor="middle" style="font-size: 12.5px; font-weight: 700; fill: #9e630f">HOME + RGB-D</text>
+                  <text x="71" y="83" text-anchor="middle" style="font-size: 12.2px; font-weight: 700; fill: #222320">CHECK(k, s)</text>
+                  <text x="71" y="99" text-anchor="middle" style="font-size: 10px; fill: #70726a">100% sim agreement</text>
+
+                  <path
+                    d="M 140 58 C 174 58, 178 31, 210 31"
+                    fill="none"
+                    stroke="#436e36"
+                    stroke-width="3.2"
+                    class="flow-fast"
+                    marker-end="url(#ar-gate-g)"
+                  />
+                  <rect x="216" y="4" width="340" height="56" rx="10" fill="#EDF4EA" stroke="#436e36" stroke-width="1.7" />
+                  <rect x="226" y="13" width="58" height="21" rx="10.5" fill="#436e36" />
+                  <text x="255" y="27.5" text-anchor="middle" class="num" style="font-size: 11.6px; font-weight: 700; fill: #fff">87.8%</text>
+                  <text x="292" y="27.5" style="font-size: 12.8px; font-weight: 700; fill: #2b4922">Clear → Fast Lane (Bypass LLM)</text>
+                  <text x="228" y="49" style="font-size: 10.8px; fill: #436e36">288/328 clear seams · 0 VLM calls · direct VLA</text>
+
+                  <path
+                    d="M 140 91 C 174 91, 178 116, 210 116"
+                    fill="none"
+                    stroke="#c04e2a"
+                    stroke-width="2.2"
+                    class="flow-fast"
+                    marker-end="url(#ar-gate-w)"
+                  />
+                  <rect x="216" y="86" width="340" height="58" rx="10" fill="#FDF3EF" stroke="#c04e2a" stroke-width="1.6" />
+                  <rect x="226" y="95" width="58" height="21" rx="10.5" fill="#c04e2a" />
+                  <text x="255" y="109.5" text-anchor="middle" class="num" style="font-size: 11.6px; font-weight: 700; fill: #fff">12.2%</text>
+                  <text x="292" y="109.5" style="font-size: 12.8px; font-weight: 700; fill: #b8382a">Blocked → Slow Lane (Repair)</text>
+                  <text x="228" y="132" style="font-size: 10.8px; fill: #8c3e24">40/328 blocked · Code / FREE → re-home &amp; re-check</text>
+                </svg>
+                <p class="gate-summary">
+                  Waking the LLM only on colliding seams cuts API calls by <strong>70.4%</strong> and runs <strong>5.60&times;</strong> faster.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- ==================== 5. SIMULATION ROLLOUT GALLERY ==================== -->
-      <section class="section" id="demos">
+      <section class="section section-soft" id="demos">
         <div class="wrap-wide">
-          <div class="sec-kicker">Part III · Simulation Rollouts</div>
+          <div class="sec-kicker">Simulation Rollouts</div>
           <h2 class="sec-title">Side-by-Side Rollout Gallery</h2>
           <p class="lead">
-            Unedited rollouts comparing baselines against 3D Skill Envelopes, <code>FREE</code> clearing, and code recovery on
+            Matched-start rollouts comparing baselines against 3D Skill Envelopes, <code>FREE</code> clearing, and cross-kinematics code recovery on
             <strong>LIBERO-Goal</strong> (&pi;<sub>0.5</sub>) and <strong>BOSS-44</strong> (<code>BC-ViT-T</code>).
           </p>
 
           <div class="gallery-filters" role="group" aria-label="Filter demonstrations">
-            <button class="filter-tab" data-gallery-filter="all" aria-pressed="true">All Rollouts (4)</button>
-            <button class="filter-tab" data-gallery-filter="boss">BOSS-44 Hinged Door</button>
-            <button class="filter-tab" data-gallery-filter="free">LIBERO FREE Clearing</button>
-            <button class="filter-tab" data-gallery-filter="code">Code Primitives</button>
+            <button type="button" class="filter-tab" data-gallery-filter="all" aria-pressed="true">All Rollouts (4)</button>
+            <button type="button" class="filter-tab" data-gallery-filter="boss" aria-pressed="false">BOSS-44 (BC-ViT-T)</button>
+            <button type="button" class="filter-tab" data-gallery-filter="free" aria-pressed="false">LIBERO FREE Clearing</button>
+            <button type="button" class="filter-tab" data-gallery-filter="code" aria-pressed="false">Code Recovery</button>
           </div>
 
           <div class="video-grid">
             <article class="video-card" data-demo-cat="boss">
               <div class="video-frame">
                 <video
-                  src="assets/media/boss_microwave_compare.mp4"
-                  poster="assets/media/boss_microwave_compare_poster.jpg"
+                  src="assets/media/boss_s1_chain_compare.mp4"
+                  poster="assets/media/boss_s1_chain_compare_poster.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  controls
+                  data-smart-play
+                  data-rate="1.35"
+                ></video>
+              </div>
+              <div class="video-body">
+                <span class="video-tag">BOSS-44 · BC-ViT-T · 1.35×</span>
+                <h4>3-Step Cabinet Chain: Tool-Free Myopia vs. 3D Envelope Planning</h4>
+                <p>
+                  Three-step task (open two drawers + place bowl on cabinet). Left: The tool-free agent opens drawers first and gets trapped in a VLM
+                  false-alarm loop (1,235 steps · 5 repairs · FAIL). Right: 3D envelopes place the bowl first, then open both drawers in one pass (371
+                  steps · 0 repairs · OK).
+                </p>
+                <div class="video-metrics">
+                  <span class="metric-chip">+34.3 pts (25.7% → 60.0%)</span>
+                  <span class="metric-chip blue">371 vs. 1,235 steps</span>
+                  <span class="metric-chip clay">0 repairs · 0 redos</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card" data-demo-cat="code">
+              <div class="video-frame">
+                <video
+                  src="assets/media/drawer_inverse_vs_code_compare.mp4"
+                  poster="assets/media/drawer_inverse_vs_code_compare_poster.jpg"
                   muted
                   loop
                   playsinline
@@ -1325,16 +1801,16 @@
                 ></video>
               </div>
               <div class="video-body">
-                <span class="video-tag">BOSS-44 · BC-ViT-T</span>
-                <h4>Hinged Microwave Door: Tool-Free vs. 3D Envelope Planning</h4>
+                <span class="video-tag">LIBERO-Goal · Same Start State</span>
+                <h4>Drawer Recovery: Frozen &pi;<sub>0.5</sub> Inverse Prompt (0.4%) vs. Code (98.6%)</h4>
                 <p>
-                  Left: Tool-free agent opens the microwave first, gets blocked, retries, and knocks the bowl over at 954 steps. Right: 3D Skill
-                  Envelopes pick a conflict-free order and finish in 348 steps.
+                  From the exact same open-drawer state: Left, asking frozen &pi;<sub>0.5</sub> to <em>“close the middle drawer”</em> fails
+                  out-of-distribution and drops the bowl inside (<strong>0.4%</strong>). Right, a ~30-line slide primitive closes it cleanly with zero
+                  side effects (<strong>98.6%</strong>).
                 </p>
                 <div class="video-metrics">
-                  <span class="metric-chip">+34.3 pts (25.7% → 60.0%)</span>
-                  <span class="metric-chip blue">−38% steps</span>
-                  <span class="metric-chip clay">0/5 → 3/5 hinged door</span>
+                  <span class="metric-chip">98.6% vs. 0.4%</span>
+                  <span class="metric-chip blue">Zero side effects</span>
                 </div>
               </div>
             </article>
@@ -1353,52 +1829,24 @@
                 ></video>
               </div>
               <div class="video-body">
-                <span class="video-tag">LIBERO-Goal · FREE(K, s)</span>
+                <span class="video-tag">LIBERO-Goal · FREE Clearing</span>
                 <h4>Tabletop Clearing: Re-homed Only vs. FREE Safe Push</h4>
                 <p>
-                  Left: Re-homing leaves the plate inside &pi;<sub>0.5</sub>'s path, causing failure. Right: <code>FREE</code> picks a clear spot
-                  outside <i>E</i><sub>k</sub> &cup; <i>E</i><sub>k+1</sub>, pushes the plate aside, and &pi;<sub>0.5</sub> succeeds.
+                  Left: Re-homing alone leaves the plate blocking &pi;<sub>0.5</sub>'s path. Right: <code>FREE</code> pushes the plate outside future
+                  skill sweeps, and frozen &pi;<sub>0.5</sub> succeeds cleanly.
                 </p>
                 <div class="video-metrics">
-                  <span class="metric-chip">Plate: 45% → 80%</span>
-                  <span class="metric-chip blue">All tabletop: 94.4% (n=71)</span>
+                  <span class="metric-chip">Plate: 45.0% → 80.0%</span>
+                  <span class="metric-chip blue">All tabletop: 94.4%</span>
                 </div>
               </div>
             </article>
 
-            <article class="video-card" data-demo-cat="code">
+            <article class="video-card" data-demo-cat="boss code">
               <div class="video-frame">
                 <video
-                  src="assets/media/close_drawer.mp4"
-                  poster="assets/media/close_poster.jpg"
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  controls
-                  data-smart-play
-                  data-rate="0.5"
-                ></video>
-              </div>
-              <div class="video-body">
-                <span class="video-tag">0.5× Slow-Mo · ~30-Line Code</span>
-                <h4>Drawer Recovery: Code (98.6%) vs. Inverse VLA (0.4%)</h4>
-                <p>
-                  Prompting frozen &pi;<sub>0.5</sub> with “close the drawer” works only <strong>1/280 (0.4%)</strong>. A 30-line geometric primitive
-                  closes it cleanly at <strong>138/140 (98.6%)</strong>.
-                </p>
-                <div class="video-metrics">
-                  <span class="metric-chip">98.6% vs. 0.4%</span>
-                  <span class="metric-chip blue">No VLA finetuning</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="video-card" data-demo-cat="boss">
-              <div class="video-frame">
-                <video
-                  src="assets/media/boss_code_close_microwave.mp4"
-                  poster="assets/media/boss_code_close_microwave_poster.jpg"
+                  src="assets/media/boss_code_close_microwave_fast.mp4"
+                  poster="assets/media/boss_code_close_microwave_fast_poster.jpg"
                   muted
                   loop
                   playsinline
@@ -1408,15 +1856,16 @@
                 ></video>
               </div>
               <div class="video-body">
-                <span class="video-tag">BOSS-44 · Revolute Door Code</span>
-                <h4>Hinged Microwave Door Recovery</h4>
+                <span class="video-tag">BOSS-44 · Cross-Kinematics · 2.2×</span>
+                <h4>Cross-Kinematics Transfer: Sliding Drawers → Hinged Microwave Door</h4>
                 <p>
-                  A short two-stage revolute closing primitive clears swinging microwave doors whenever <code>CHECK</code> flags overlap with the next
-                  <code>BC-ViT-T</code> skill.
+                  <em>Code Recovers</em> is not hard-coded for sliding drawers. On a hinged microwave door, a short arc-closing primitive clears the
+                  door flagged by <code>CHECK</code> before handing back to frozen <code>BC-ViT-T</code>.
                 </p>
                 <div class="video-metrics">
-                  <span class="metric-chip">Repairs −92.2% (51 → 4)</span>
-                  <span class="metric-chip clay">VLM calls −87.8% (49 → 6)</span>
+                  <span class="metric-chip">Hinged door: 0/5 → 3/5</span>
+                  <span class="metric-chip blue">Repairs −92.2%</span>
+                  <span class="metric-chip clay">VLM calls −87.8%</span>
                 </div>
               </div>
             </article>
@@ -1424,161 +1873,331 @@
         </div>
       </section>
 
-      <!-- ==================== 6. QUANTITATIVE EXPERIMENTS (RQ1-RQ5) ==================== -->
-      <section class="section section-soft" id="experiments">
+      <!-- ==================== 6. QUANTITATIVE RESULTS ==================== -->
+      <section class="section" id="experiments">
         <div class="wrap-wide">
-          <div class="sec-kicker">Part IV · Experiments</div>
-          <h2 class="sec-title">Quantitative Results (RQ1–RQ5)</h2>
+          <div class="sec-kicker">Results</div>
+          <h2 class="sec-title">Quantitative Evaluation</h2>
           <p class="lead">
-            Hover any bar or point for exact numbers. Across five questions, 3D Skill Envelopes match sim truth from one RGB-D camera, beat frontier
-            VLMs, lift two LLM planners to the same ceiling, run <strong>5.60&times;</strong> faster live, and transfer to a non-VLA policy.
+            Hover any bar for exact numbers. Across LIBERO-Goal (&pi;<sub>0.5</sub>) and BOSS-44 (<code>BC-ViT-T</code>), 3D Skill Envelopes match
+            simulator truth from single-view RGB-D, outperform frontier VLMs, unify LLM planners, and run <strong>5.60&times;</strong> faster.
           </p>
 
-          <!-- RQ1 -->
+          <!-- Detection & Transfer -->
           <div class="exp-block">
             <div class="exp-head">
-              <h3 class="sec-subhead">Single-View RGB-D Matches Sim Truth (0.944) &amp; Transfers Zero-Drawer</h3>
-              <span class="rq-tag">RQ1 · Detection &amp; Transfer</span>
+              <h3 class="sec-subhead">Single-View RGB-D Matches Simulator Truth &amp; Transfers Across Categories</h3>
+              <span class="rq-tag">Detection &amp; Transfer</span>
             </div>
             <div class="rq1-grid">
               <div class="chart-card">
-                <div class="chart-caption">0-Parameter 3D Overlap Detection &amp; 5-Parameter Cross-Category AUROC</div>
+                <div class="chart-caption">Zero-Shot 3D Overlap Detection &amp; Cross-Category Transfer (AUROC)</div>
                 <div class="chart-box" data-chart="rq1_full"></div>
               </div>
               <div class="rq1-kpis">
                 <div class="kpi-tile" style="border-left: 3px solid var(--c-good)">
                   <div class="v t-good">140 / 140</div>
-                  <div class="d">Exact gating match between single-view RGB-D and sim state (426 ms)</div>
+                  <div class="d">Exact gating match between single-view RGB-D and simulator state</div>
                 </div>
                 <div class="kpi-tile" style="border-left: 3px solid var(--c-body)">
                   <div class="v t-body">0.944 vs 0.946</div>
-                  <div class="d">Detector-free RGB-D AUROC sits within 0.002 of sim truth</div>
+                  <div class="d">Detector-free RGB-D AUROC sits within 0.002 of simulator truth</div>
                 </div>
                 <div class="kpi-tile" style="border-left: 3px solid var(--c-world)">
                   <div class="v t-world">0.912 vs 0.681</div>
-                  <div class="d">Zero-drawer training transfers to open drawers; no-geometry drops to 0.499</div>
+                  <div class="d">Zero-drawer training transfers to drawers; no-geometry drops to 0.499</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- RQ2a -->
+          <!-- vs. Frontier VLMs -->
           <div class="exp-block">
             <div class="exp-head">
-              <h3 class="sec-subhead">Frontier VLMs Miss Seams Because They Cannot See 3D Arm Sweeps</h3>
-              <span class="rq-tag">RQ2(a) · vs. Frontier VLMs</span>
+              <h3 class="sec-subhead">Frontier VLMs Over-Flag Seams Because They Cannot See 3D Arm Sweeps</h3>
+              <span class="rq-tag">vs. Frontier VLMs</span>
             </div>
             <div class="grid-2">
               <div class="chart-card">
-                <div class="chart-caption">429 Test Handoffs: 3 VLMs &times; 3 Prompt Styles</div>
+                <div class="chart-caption">Readiness &amp; Collision Prediction Across Three Frontier VLMs</div>
                 <div class="chart-box" data-chart="rq2_vlm"></div>
               </div>
               <div class="chart-card">
-                <div class="chart-caption">Same Open Middle Drawer → 9 Next Skills (Qwen4-Max Over-Flags 7/7)</div>
+                <div class="chart-caption">Same Open Drawer → 9 Next Skills (Qwen4-Max False-Flags 20/21)</div>
                 <div class="chart-box" data-chart="rq2_matrix"></div>
               </div>
             </div>
           </div>
 
-          <!-- RQ2b -->
+          <!-- Code Recovery & FREE -->
           <div class="exp-block">
             <div class="exp-head">
-              <h3 class="sec-subhead">VLAs Fail at OOD Repair (0.4%); Code &amp; FREE Recover Reliably</h3>
-              <span class="rq-tag">RQ2(b) · Code Recovery &amp; FREE</span>
+              <h3 class="sec-subhead">Frozen VLAs Fail at OOD Repair (0.4%); Short Code Recovers Reliably</h3>
+              <span class="rq-tag">Code Recovery &amp; FREE</span>
             </div>
-            <div class="chart-card">
-              <div class="chart-caption">Inverse VLA Prompting vs. Reactive Repair vs. Proactive Code Recovery &amp; FREE Clearing</div>
+
+            <div class="card atomic-card">
+              <div class="atomic-head">
+                <strong>Atomic Recovery · Closing an Open Drawer</strong>
+                <span>Frozen &pi;<sub>0.5</sub> inverse prompt vs. ~30-line analytic slide primitive</span>
+              </div>
+              <div class="grid-2" style="gap: 14px; margin-top: 10px">
+                <div class="atomic-bar-box fail">
+                  <div class="atomic-bar-row">
+                    <span>Frozen &pi;<sub>0.5</sub> Inverse Prompt</span>
+                    <strong class="num t-muted">0.4%</strong>
+                  </div>
+                  <div class="atomic-track"><div class="atomic-fill fail" data-bar-w="1.5%" style="width: 1.5%"></div></div>
+                  <div class="atomic-sub">1 / 280 attempts succeed (out-of-distribution command)</div>
+                </div>
+                <div class="atomic-bar-box good">
+                  <div class="atomic-bar-row">
+                    <span><strong>~30-Line Analytic Code Primitive</strong></span>
+                    <strong class="num t-good">98.6%</strong>
+                  </div>
+                  <div class="atomic-track good"><div class="atomic-fill good" data-bar-w="98.6%" style="width: 98.6%"></div></div>
+                  <div class="atomic-sub t-good">138 / 140 clean repairs (90 / 90 on middle drawer)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-card" style="margin-top: 16px">
+              <div class="chart-caption">Post-Recovery Two-Step Success (Overall: 82.8% → 92.3%, matching 92.8% Privileged World Reset)</div>
               <div class="chart-box" data-chart="rq2_recovery"></div>
+              <p class="chart-footnote">
+                Proactive code clearing (<strong>95.6%</strong>) outperforms reactive repair after contact (84.4%) and matches
+                <strong>Privileged World Reset (Oracle)</strong> (93.3%). On free tabletop items, <code>FREE</code> reaches
+                <strong>94.4%</strong> versus <strong>78.9%</strong> for <strong>Placebo Wait (no clearing)</strong>. <em>Boundary:</em> elevated
+                cabinet-top bottles near reach limits yield feasible plans in <strong>43.5%</strong> of cases.
+              </p>
             </div>
           </div>
 
-          <!-- RQ3 & RQ4 -->
+          <!-- Multi-Step Chains & Cross-LLM -->
           <div class="exp-block">
             <div class="exp-head">
-              <h3 class="sec-subhead">Two LLM Planners Reach 91.4%; Live RGB-D Gating Runs 5.60&times; Faster</h3>
-              <span class="rq-tag">RQ3 &amp; RQ4 · Multi-Step &amp; Latency</span>
+              <h3 class="sec-subhead">Both LLM Backends Converge to 91.4% Once Given 3D Tools</h3>
+              <span class="rq-tag">Multi-Step &amp; Cross-LLM</span>
             </div>
-            <div class="grid-2">
-              <div class="chart-card">
-                <div class="chart-caption">128 Drawer-Bearing 3–4 Step LIBERO-Goal Chains</div>
-                <div class="chart-box" data-chart="rq3_chains"></div>
+            <div class="grid-2" style="align-items: start">
+              <div>
+                <div class="chart-card">
+                  <div class="chart-caption">128 Drawer-Bearing 3–4 Step LIBERO-Goal Chains</div>
+                  <div class="chart-box" data-chart="rq3_chains"></div>
+                  <p class="chart-footnote">
+                    Averaged across both autonomous LLMs, 3D tools lift completion from <strong>84.0%</strong> (mean of tool-free
+                    <code>GLM-5.3-Flash</code> 82.0% and <code>Qwen4-Max</code> 85.9%) to <strong>91.4%</strong>.
+                  </p>
+                </div>
+                <div class="grid-2" style="gap: 12px; margin-top: 12px">
+                  <div class="kpi-tile" style="border-left: 3px solid var(--c-good)">
+                    <div class="v t-good">0 → 28 / 32</div>
+                    <div class="d">Two-drawer conflict chains solved with 0 redos</div>
+                  </div>
+                  <div class="kpi-tile" style="border-left: 3px solid var(--c-world)">
+                    <div class="v t-world">27 / 16 → 0</div>
+                    <div class="d">Chain-end redos eliminated (GLM / Qwen4)</div>
+                  </div>
+                </div>
               </div>
+
+              <div class="insight-stack">
+                <div class="card insight-panel" style="border-left: 4px solid var(--c-world)">
+                  <div class="insight-kicker t-world">INSIGHT 1 · GEOMETRIC FORESIGHT VS. LOCAL MYOPIA</div>
+                  <h4>3D envelopes move conflict resolution from reactive patching into planning</h4>
+                  <p>
+                    Without 3D tools, LLMs patch each seam reactively—often undoing earlier goals and triggering redo loops (two-drawer chains:
+                    <strong>0/32</strong>; redos: <strong>27</strong> GLM, <strong>16</strong> Qwen4). Exposing 3D conflicts upfront lifts two-drawer
+                    chains to <strong>28/32</strong>, cuts GLM repairs by <strong>80.6%</strong>, and eliminates redos.
+                  </p>
+                </div>
+
+                <div class="card insight-panel" style="border-left: 4px solid var(--c-good); background: var(--c-good-soft)">
+                  <div class="insight-kicker t-good">INSIGHT 2 · RIGHT GEOMETRIC TOOL &gt; SCALING LLMS</div>
+                  <h4>A lightweight model with 3D tools matches a flagship model—and beats it tool-free</h4>
+                  <p>
+                    With 3D tools, lightweight <code>GLM-5.3-Flash</code> (<strong>82.0% &rarr; 91.4%</strong>) <strong>matches</strong> flagship
+                    <code>Qwen4-Max + 3D Tools</code> (<strong>91.4%</strong>) and beats tool-free <code>Qwen4-Max</code> (<strong>85.9%</strong>) by
+                    <strong>+5.5 pts</strong>—while cutting Qwen4 latency (<strong>&minus;26.8%</strong>) and API cost
+                    (<strong>&minus;12.3%</strong>).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live RGB-D & Latency -->
+          <div class="exp-block">
+            <div class="exp-head">
+              <h3 class="sec-subhead">Live Single-View RGB-D Holds 93.8% &amp; Runs 5.60&times; Faster</h3>
+              <span class="rq-tag">Live RGB-D &amp; Latency</span>
+            </div>
+            <div class="grid-2" style="align-items: start">
               <div class="chart-card">
-                <div class="chart-caption">Live Single-View RGB-D Wall-Clock Breakdown (Matched n = 88)</div>
+                <div class="chart-caption">Wall-Clock Time per 3–4 Step Chain (Matched Succeeding Chains, n = 88)</div>
                 <div class="chart-box" data-chart="rq4_latency"></div>
               </div>
-            </div>
-            <div class="kpi-strip">
-              <div class="kpi-tile">
-                <div class="v t-good">656 / 656</div>
-                <div class="d">Online RGB-D gating matches sim state on every step across live chains (93.8% success)</div>
-              </div>
-              <div class="kpi-tile">
-                <div class="v t-body">87.8% skipped</div>
-                <div class="d">Clear seams bypass LLM/VLM straight to the VLA (0.0 VLM calls; 88/88 chains faster)</div>
-              </div>
-              <div class="kpi-tile">
-                <div class="v t-world">0 → 28 / 32</div>
-                <div class="d">Two-drawer conflict chains jump from 0/32 to 28/32 with 0 redos (tool-free LLM: 27)</div>
+
+              <div class="insight-stack">
+                <div class="grid-3" style="gap: 10px">
+                  <div class="kpi-tile" style="border-left: 3px solid var(--c-good)">
+                    <div class="v t-good" style="font-size: 1.32rem">93.8%</div>
+                    <div class="d">Live RGB-D matches sim truth (+20.3 pts)</div>
+                  </div>
+                  <div class="kpi-tile" style="border-left: 3px solid var(--c-body)">
+                    <div class="v t-body" style="font-size: 1.32rem">656 / 656</div>
+                    <div class="d">100% RGB-D vs. sim gating agreement</div>
+                  </div>
+                  <div class="kpi-tile" style="border-left: 3px solid var(--c-world)">
+                    <div class="v t-world" style="font-size: 1.32rem">87.8%</div>
+                    <div class="d">Clear seams skip LLM (0 VLM calls)</div>
+                  </div>
+                </div>
+
+                <div class="card insight-panel" style="border-left: 4px solid var(--c-good)">
+                  <div class="insight-kicker t-good">TWO-STAGE SPEEDUP · RGB-D INSPECT (~0.35 s)</div>
+                  <h4>Structured 3D output replaces slow VLM polling &amp; gates idle LLM calls</h4>
+                  <div class="payload-chips">
+                    <span class="metric-chip blue">Obstacle displacement</span>
+                    <span class="metric-chip clay">Collision danger</span>
+                    <span class="metric-chip">Code recovery primitive</span>
+                  </div>
+                  <ul class="stage-list">
+                    <li>
+                      <strong>Stage 1 · Drop VLM Polling (950 s → 406 s, 2.34&times;):</strong> Compact 3D reports let the LLM abandon slow 3-image
+                      VLM checks (<strong>327 → 5</strong> calls).
+                    </li>
+                    <li>
+                      <strong>Stage 2 · Gate Clear Seams (406 s → 170 s, 5.60&times;):</strong> Bypassing the LLM on <strong>87.8%</strong> clear
+                      seams cuts external API calls by <strong>70.4%</strong>—faster on every matched chain.
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- RQ5 -->
+          <!-- Cross-Policy & Hinged Doors -->
           <div class="exp-block">
             <div class="exp-head">
               <h3 class="sec-subhead">Beyond VLAs &amp; Drawers: BOSS-44 (BC-ViT-T + Microwave) Gains +34.3 pts</h3>
-              <span class="rq-tag">RQ5 · Cross-Policy &amp; Benchmark</span>
+              <span class="rq-tag">Cross-Policy &amp; Hinged Doors</span>
             </div>
             <div class="split-row">
               <div class="chart-card">
-                <div class="chart-caption">BOSS-44 Held-Out Test Suite (35 Multi-Step Chains · Non-VLA BC-ViT-T)</div>
+                <div class="chart-caption">BOSS-44 Held-Out Test Suite (35 Chains · Non-VLA BC-ViT-T)</div>
                 <div class="chart-box" data-chart="rq5_boss"></div>
               </div>
               <div>
-                <h4 class="sec-subhead" style="font-size: 1.3rem">Works Beyond VLAs and Drawers</h4>
+                <h4 class="sec-subhead" style="font-size: 1.3rem">Transfers Across Policy Families and Door Kinematics</h4>
                 <p class="lead" style="font-size: 0.95rem">
-                  Swapping &pi;<sub>0.5</sub> for an independent Transformer BC policy (<code>BC-ViT-T</code>) on a kitchen benchmark with hinged
-                  microwave doors shows the same pattern. 3D Skill Envelopes lift completion from <strong>25.7% (9/35)</strong> to
-                  <strong>60.0% (21/35)</strong> (<i>p</i> = 0.0075), cutting repairs by <strong>92.2%</strong>, VLM calls by <strong>87.8%</strong>,
-                  execution steps by <strong>38.0%</strong>, and chain-end redos from <strong>18 → 0</strong>.
+                  Replacing &pi;<sub>0.5</sub> with an independent Transformer-BC policy (<code>BC-ViT-T</code>) across cabinets and a hinged
+                  microwave door lifts completion from <strong>25.7% to 60.0%</strong> (<i>p</i> = 0.0075), cutting repairs by <strong>92.2%</strong>,
+                  VLM calls by <strong>87.8%</strong>, steps by <strong>38.0%</strong>, and redos from <strong>18 &rarr; 0</strong>.
                 </p>
+                <div class="scene-breakdown">
+                  <div class="scene-tile">
+                    <div class="scene-lbl">Cabinet Two-Drawer</div>
+                    <div class="scene-val num t-good">1/5 → 5/5</div>
+                  </div>
+                  <div class="scene-tile">
+                    <div class="scene-lbl">Cabinet 3-Step Chain</div>
+                    <div class="scene-val num t-body">0/5 → 3/5</div>
+                  </div>
+                  <div class="scene-tile">
+                    <div class="scene-lbl">Microwave Hinged Door</div>
+                    <div class="scene-val num t-world">0/5 → 3/5</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 7. STAGE-2 OPEN QUESTIONS ==================== -->
+      <!-- ==================== 6B. CORE TAKEAWAYS ==================== -->
+      <section class="section section-soft" id="takeaways">
+        <div class="wrap-wide">
+          <div class="sec-kicker">Core Takeaways</div>
+          <h2 class="sec-title">Four Principles to Take Away</h2>
+
+          <div class="grid-2 takeaways-grid" style="margin-top: 24px">
+            <article class="card takeaway-card" style="border-top: 3px solid var(--c-world)">
+              <div class="takeaway-idx t-world">01 · CAUSAL DIAGNOSIS</div>
+              <h3>Seam failures are primarily physical, rather than visual</h3>
+              <p>
+                In long-horizon manipulation over a shared physical workspace with coupled subtasks, visual shift is not the dominant bottleneck for
+                strongly pretrained frozen VLAs (such as &pi;<sub>0.5</sub>)—physical collision with displaced scene residue is (<em
+                  >primarily physical, rather than visual</em
+                >).
+              </p>
+            </article>
+
+            <article class="card takeaway-card" style="border-top: 3px solid var(--c-good)">
+              <div class="takeaway-idx t-good">02 · RIGIDITY &rarr; MEASURABILITY</div>
+              <h3>The rigidity that causes fragility also enables measurement</h3>
+              <p>
+                Frozen policies fail at seams because they rigidly replay habitual 3D sweeps. That same rigidity lets us measure their
+                <strong>3D Skill Envelope</strong> offline from solo successes alone—no finetuning, no failure data, and single-view RGB-D online.
+              </p>
+            </article>
+
+            <article class="card takeaway-card" style="border-top: 3px solid var(--c-warn)">
+              <div class="takeaway-idx t-warn">03 · GEOMETRIC FORESIGHT &gt; LOCAL MYOPIA</div>
+              <h3>3D geometric foresight replaces reactive, myopic patching</h3>
+              <p>
+                Pure language agents fix obstacles locally at the immediate seam, often undoing earlier goals and triggering redo loops. 3D Skill
+                Envelopes expose cross-step conflicts upfront during planning.
+              </p>
+            </article>
+
+            <article class="card takeaway-card" style="border-top: 3px solid var(--c-body)">
+              <div class="takeaway-idx t-body">04 · RIGHT GEOMETRIC TOOL &gt; SCALING LLMS</div>
+              <h3>Information-dense 3D tools close backbone gaps</h3>
+              <p>
+                Embodied orchestration is often bottlenecked by the missing physical interface, not LLM scale. Exact 3D tools let lightweight models
+                match frontier backends while gating idle LLM calls for low latency and cost.
+              </p>
+            </article>
+          </div>
+
+          <div class="principle-banner" style="margin-top: 22px">
+            <div class="principle-head">Design Principle · <em>VLAs Execute, Code Recovers</em></div>
+            <p class="principle-quote">
+              “Let VLAs execute in-distribution, delegate out-of-distribution recovery to code, and let policy-measured 3D geometry draw the
+              boundary.”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. OPEN QUESTIONS ==================== -->
       <section class="section" id="roadmap">
         <div class="wrap-wide">
-          <div class="sec-kicker">Part V · Limitations &amp; Next Steps</div>
+          <div class="sec-kicker">Limitations &amp; Next Steps</div>
           <h2 class="sec-title">Open Questions</h2>
           <p class="lead">Three open questions remain for deploying policy-measured 3D preconditions at scale.</p>
 
           <div class="grid-3" style="margin-top: 26px">
             <div class="card" style="border-top: 3px solid var(--c-good)">
-              <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--c-good)">Q1 · REAL HARDWARE</div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--c-good)">REAL HARDWARE</div>
               <h4 style="margin: 6px 0 8px; font-family: var(--font-serif); font-size: 1.2rem">Real-Robot RGB-D Loop</h4>
               <p style="font-size: 0.88rem; color: var(--ink-2)">
-                Run the single-view RGB-D loop on a dual-arm PiPER + Pika + RealSense cell to test depth noise, calibration drift, and physical
-                contact.
+                Deploy the single-view RGB-D gating loop on physical hardware to test depth noise, calibration drift, and contact compliance.
               </p>
             </div>
             <div class="card" style="border-top: 3px solid var(--c-body)">
-              <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--c-body)">Q2 · SCALE &amp; CROSS-VLA</div>
-              <h4 style="margin: 6px 0 8px; font-family: var(--font-serif); font-size: 1.2rem">Dense Clutter &amp; OpenVLA-OFT</h4>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--c-body)">SCALE &amp; CROSS-VLA</div>
+              <h4 style="margin: 6px 0 8px; font-family: var(--font-serif); font-size: 1.2rem">Dense Clutter &amp; More VLAs</h4>
               <p style="font-size: 0.88rem; color: var(--ink-2)">
-                Scale to 6–10 step cluttered scenes (BEHAVIOR-1K, BOSS CH3) to test free-space limits of &bigcup;<sub>j</sub> <i>E</i><sub>j</sub> and
-                cross-VLA specificity with <code>OpenVLA-OFT</code>.
+                Scale to 6–10 step cluttered scenes to probe free-space limits and verify policy-specific envelopes on additional VLA backbones.
               </p>
             </div>
             <div class="card" style="border-top: 3px solid var(--c-view)">
-              <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--c-view)">Q3 · CODE SYNTHESIS</div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--c-view)">CODE SYNTHESIS</div>
               <h4 style="margin: 6px 0 8px; font-family: var(--font-serif); font-size: 1.2rem">Envelope-Verified Recovery Code</h4>
               <p style="font-size: 0.88rem; color: var(--ink-2)">
-                Use <code>CHECK</code> and <code>FREE</code> to verify LLM-written recovery routines on unseen articulated or stacked obstacles and
-                save passing code.
+                Use <code>CHECK</code> and <code>FREE</code> to verify LLM-synthesized recovery routines on unseen articulated or stacked obstacles.
               </p>
             </div>
           </div>
@@ -1624,6 +2243,7 @@
     </main>
 
     <script src="assets/lib/d3.min.js"></script>
+    <script src="js/voxel3d.js"></script>
     <script src="js/charts.js"></script>
     <script src="js/app.js"></script>
   </body>

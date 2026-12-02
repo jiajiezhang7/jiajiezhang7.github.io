@@ -31,28 +31,37 @@
     sections.forEach((s) => secIO.observe(s));
   }
 
-  /* 3. Interactive Living Diagrams (Fig. 1 & Fig. 3) */
+  /* 3. Interactive Living Diagrams (Fig. 1 & Fig. 3) with Dynamic Caption Updates */
   const ANIM_FIGS = {
     fig1: {
       attr: "data-f1-grp",
       notes: {
         0: "<b>Overview:</b> Why compose skills → seam collision → causal attribution → 3D Skill Envelope → closed-loop 3D tools for the LLM agent.",
-        1: "<b>1. Seam Failure:</b> Open Drawer finishes (Done ✓), but Push Plate hits the open drawer at <b>0/10</b> (Not Ready ✗), blocking steps 3–4.",
-        2: "<b>2. Causal Diagnosis:</b> Re-homing (Body) recovers <b>+68.6 pts</b>; hiding the drawer from pixels (View) adds <b>+1.7 (n.s.)</b>; closing it in physics (World) adds <b>+10.0 pts</b> and cuts hits to <b>2.0%</b>.",
+        1: "<b>1. Seam Failure:</b> Open Drawer finishes (Done ✓), but Push Plate hits the open drawer at <b>0/10</b> (Not Ready ✗), halting steps 3–4.",
+        2: "<b>2. Causal Diagnosis:</b> Re-homing (Body) recovers <b>+68.6 pts</b>; hiding the drawer from pixels (View) adds <b>+1.7 (n.s.)</b>; closing it in physics (World) adds <b>+10.0 pts</b> and cuts collisions to <b>2.0%</b>.",
         3: "<b>3. 3D Skill Envelope:</b> Solo rollouts record the 3D volume the frozen arm sweeps. Red voxel overlap flags collisions before execution.",
-        4: "<b>4. Tools &amp; Closed Loop:</b> <code>CHECK</code> + <code>FREE</code> raise 3–4 step chains from <b>29.7% → 93.8%</b> and drawer recovery from <b>0.4% → 98.6%</b>.",
+        4: "<b>4. Tools &amp; Closed Loop:</b> <code>CHECK</code> + <code>FREE</code> raise 3–4 step chains from <b>29.7% → 93.8%</b> and drawer recovery from <b>0.4% → 98.6%</b>, feeding measured 3D preconditions back to the LLM.",
       },
     },
     fig3: {
       attr: "data-f3-grp",
       notes: {
         0: "<b>Full Pipeline:</b> (1) Offline O(n) voxel profiling → (2) Online routing (clear seams go straight to VLA; blocked seams trigger code recovery + re-check) → (3) CHECK and FREE 3D tools.",
-        1: "<b>1. Offline Profiling O(n):</b> Solo successful rollouts project arm links and held objects onto a 1 cm voxel grid <i>E</i><sub>k</sub>(x)—no extra demos or failure logs.",
-        2: "<b>2. Online Loop:</b> Plan order → re-home + single-view RGB-D → <code>CHECK(k, s)</code> sends clear seams straight to the VLA (skipping LLM/VLM) and routes blocked seams to code recovery.",
-        3: "<b>3. CHECK &amp; FREE Tools:</b> Red voxels mark blocking obstacles; the teal grid stays outside <i>E</i><sub>k</sub> ∪ <i>E</i><sub>k+1</sub> so moved objects do not block later steps.",
+        1: "<b>1. Offline Profiling O(n):</b> Solo successful rollouts project arm links, gripper, and held objects onto a 1 cm voxel grid <i>E</i><sub>k</sub>(<b>x</b>)—zero extra demonstrations or failure logs.",
+        2: "<b>2. Online Loop:</b> Constrained ordering → re-home + single-view RGB-D → <code>CHECK(k, s)</code> dispatches clear seams straight to the frozen VLA (bypassing LLM/VLM) and routes blocked seams to code recovery + re-check.",
+        3: "<b>3. CHECK &amp; FREE Tools:</b> Red voxels mark blocking obstacles in <i>E</i><sub>k</sub>; the teal safe grid stays outside <i>E</i><sub>k</sub> ∪ <i>E</i><sub>k+1</sub> so moved objects never block later steps.",
       },
     },
   };
+
+  function flashNote(el) {
+    if (!el) return;
+    el.classList.remove("fig-note-flash");
+    void el.offsetWidth;
+    el.classList.add("fig-note-flash");
+    clearTimeout(el._flashTimer);
+    el._flashTimer = setTimeout(() => el.classList.remove("fig-note-flash"), 480);
+  }
 
   function setAnimFig(key, step) {
     const cfg = ANIM_FIGS[key];
@@ -65,8 +74,15 @@
       const active = step === 0 || g.includes(String(step));
       el.classList.toggle("a-dim", !active);
     });
-    if (note && cfg.notes[step]) note.innerHTML = cfg.notes[step];
-    if (ctl) ctl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.step) === step));
+    if (note && cfg.notes[step]) {
+      note.innerHTML = cfg.notes[step];
+      flashNote(note);
+    }
+    if (ctl) {
+      ctl.querySelectorAll("button").forEach((b) => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.step) === step));
+      });
+    }
   }
 
   document.querySelectorAll("[data-anim-ctl]").forEach((ctl) => {
@@ -130,15 +146,140 @@
       setCls(L("obs"), "ds-obs-lifted");
       setCls(L("recover"), "");
     }
-    if (note && DS_NOTES[mode]) note.innerHTML = DS_NOTES[mode];
-    if (ctl) ctl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.ds) === mode));
+    if (note && DS_NOTES[mode]) {
+      note.innerHTML = DS_NOTES[mode];
+      flashNote(note);
+    }
+    if (ctl) {
+      ctl.querySelectorAll("button").forEach((b) => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.ds) === mode));
+      });
+    }
   }
 
   document.querySelectorAll('[data-ds-ctl="ds"] button').forEach((btn) => {
     btn.addEventListener("click", () => setDistShift(Number(btn.dataset.ds)));
   });
 
-  /* 5. Interactive Eq. (3) Readiness Model Simulator + Card Hover Linkage */
+  /* 5. Multi-Rollout 3D Envelope Growth Animation Chapter Sync (data-reel-ctl) */
+  document.querySelectorAll("[data-reel-ctl]").forEach((ctl) => {
+    const id = ctl.dataset.reelCtl;
+    const vid = document.getElementById(`vid-${id}`);
+    const cap = document.getElementById(`cap-${id}`);
+    const btns = Array.from(ctl.querySelectorAll("button"));
+    if (!vid || !btns.length) return;
+
+    let manualLockUntil = 0;
+    let lastTime = -1;
+
+    const setActive = (btn, flash) => {
+      btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      if (cap && btn.dataset.cap) {
+        cap.innerHTML = btn.dataset.cap;
+        if (flash) flashNote(cap);
+      }
+    };
+
+    const seekTo = (t) => {
+      const apply = () => {
+        try {
+          if (vid.seekable && vid.seekable.length > 0) {
+            const maxSeek = vid.seekable.end(vid.seekable.length - 1);
+            vid.currentTime = Math.min(t, maxSeek);
+          } else {
+            vid.currentTime = t;
+          }
+        } catch (err) {
+          /* ignore unbuffered seek */
+        }
+      };
+      if (vid.readyState >= 1) {
+        apply();
+      } else {
+        vid.addEventListener("loadedmetadata", apply, { once: true });
+        vid.load();
+      }
+    };
+
+    vid.addEventListener("timeupdate", () => {
+      if (vid.seeking || Date.now() < manualLockUntil) return;
+      const t = vid.currentTime || 0;
+      if (Math.abs(t - lastTime) < 0.08) return;
+      lastTime = t;
+      const hit = btns.find((b) => t < Number(b.dataset.end || 999)) || btns[btns.length - 1];
+      if (hit && hit.getAttribute("aria-pressed") !== "true") setActive(hit, false);
+    });
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = Number(btn.dataset.seek || 0);
+        manualLockUntil = Date.now() + 900;
+        lastTime = target;
+        setActive(btn, true);
+        seekTo(target);
+        vid.play().catch(() => {});
+      });
+    });
+  });
+
+  /* 6. Interactive 3D Probabilistic Voxel Canvas & 3-View Switcher */
+  if (typeof window.initP20Voxel3D === "function") {
+    window.initP20Voxel3D();
+  }
+
+  let voxelInView = false;
+  let voxelModeIs3d = true;
+
+  function syncVoxelSpin() {
+    if (!window.P20Voxel3D) return;
+    if (voxelInView && voxelModeIs3d) window.P20Voxel3D.start();
+    else window.P20Voxel3D.stop();
+  }
+
+  const voxelCanvas = document.getElementById("p20-voxel-canvas");
+  if (voxelCanvas && "IntersectionObserver" in window) {
+    const v3dIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          voxelInView = e.isIntersecting;
+          syncVoxelSpin();
+        });
+      },
+      { threshold: 0.1 }
+    );
+    v3dIO.observe(voxelCanvas.parentElement || voxelCanvas);
+  } else if (voxelCanvas) {
+    voxelInView = true;
+    syncVoxelSpin();
+  }
+
+  const P20_VIEW_TAGS = [
+    "Drag to orbit 360° · Switch tabs for measured 1 cm voxel views",
+    "Measured push-plate envelope · 1 cm horizontal slice at drawer height",
+    "Measured push-plate envelope · 1 cm probabilistic voxel scene overlay",
+  ];
+
+  document.querySelectorAll('[data-p20-view="p20v"] button').forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      const ctl = btn.parentElement;
+      const cv = document.getElementById("p20-voxel-canvas");
+      const img = document.getElementById("p20-env-img");
+      const tog = document.getElementById("p20-v3d-toggle");
+      const tag = document.getElementById("p20-env-tag");
+      ctl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      voxelModeIs3d = btn.dataset.mode === "3d";
+      if (cv) cv.style.display = voxelModeIs3d ? "block" : "none";
+      if (tog) tog.style.display = voxelModeIs3d ? "inline-block" : "none";
+      if (img) {
+        if (!voxelModeIs3d && btn.dataset.src) img.setAttribute("src", btn.dataset.src);
+        img.style.display = voxelModeIs3d ? "none" : "block";
+      }
+      if (tag && P20_VIEW_TAGS[idx]) tag.innerHTML = P20_VIEW_TAGS[idx];
+      syncVoxelSpin();
+    });
+  });
+
+  /* 7. Interactive Eq. (3) Readiness Model Simulator + Card Hover Linkage */
   const EQ3_CASES = [
     { body: "0.96", world: "1.00", out: "96%", cls: "ok", note: "0 cm³ overlap · e<sup>0</sup> = 1 (zero penalty)" },
     { body: "0.96", world: "0.46", out: "44%", cls: "mid", note: "Grazing overlap · smooth exponential decay" },
@@ -149,7 +290,7 @@
     btn.addEventListener("click", () => {
       const c = EQ3_CASES[Number(btn.dataset.case || 0)];
       if (!c) return;
-      btn.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+      btn.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       document.getElementById("eq3-v-body").textContent = c.body;
       document.getElementById("eq3-v-world").textContent = c.world;
       const vo = document.getElementById("eq3-v-out");
@@ -166,13 +307,14 @@
     term.addEventListener("mouseleave", () => cards.forEach((c) => c.classList.remove("lit")));
   });
 
-  /* 6. Rollout Video Gallery Filter & Smart Viewport Autoplay */
+  /* 8. Rollout Video Gallery Filter & Smart Viewport Autoplay */
   document.querySelectorAll("[data-gallery-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const cat = btn.dataset.galleryFilter;
-      document.querySelectorAll("[data-gallery-filter]").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+      document.querySelectorAll("[data-gallery-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       document.querySelectorAll("[data-demo-cat]").forEach((card) => {
-        const match = cat === "all" || card.dataset.demoCat === cat;
+        const cats = (card.dataset.demoCat || "").split(/\s+/).filter(Boolean);
+        const match = cat === "all" || cats.includes(cat);
         card.classList.toggle("hidden-by-filter", !match);
       });
     });
@@ -202,7 +344,7 @@
     });
   }
 
-  /* 7. One-Click BibTeX Copy */
+  /* 9. One-Click BibTeX Copy */
   const copyBtn = document.getElementById("copy-bibtex");
   const bibEl = document.getElementById("bibtex-content");
   if (copyBtn && bibEl) {
@@ -222,6 +364,6 @@
     });
   }
 
-  /* 8. Initialize D3 Charts */
+  /* 10. Pre-render All D3 Charts Immediately on Load */
   if (window.PageCharts) window.PageCharts.init();
 })();
