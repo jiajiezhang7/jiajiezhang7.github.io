@@ -1351,58 +1351,62 @@
             </div>
           </div>
 
-          <!-- METHOD PROFILING (INTERACTIVE 3D VOXEL + EQ 1-2) & DETECTOR-FREE RGB-D 4-STEP FLOW -->
+          <!-- INTERACTIVE 3D VOXEL FIELD & FORMAL DEFINITION (EQ. 1–2) -->
           <div class="method-prof-grid" style="margin-top: 48px">
-            <!-- LEFT: Interactive 3D Probabilistic Voxel Field + Eq. (1)–(2) -->
-            <div class="method-col">
-              <div class="voxel-card">
-                <div class="voxel-stage">
-                  <canvas
-                    id="p20-voxel-canvas"
-                    class="voxel-canvas"
-                    aria-label="Interactive 360-degree 3D probabilistic voxel skill envelope turntable"
-                  ></canvas>
-                  <img
-                    id="p20-env-img"
-                    class="voxel-img"
-                    src="assets/img/env_prob_slice.png"
-                    alt="Measured 1 cm probabilistic voxel slice"
-                    style="display: none"
-                  />
-                  <button id="p20-v3d-toggle" class="voxel-pause-btn" type="button" aria-pressed="false">⏸ Pause</button>
-                  <div class="seg voxel-view-seg" role="group" aria-label="3D Skill Envelope view switcher" data-p20-view="p20v">
-                    <button type="button" data-mode="3d" aria-pressed="true">Interactive 3D</button>
-                    <button type="button" data-mode="img" data-src="assets/img/env_prob_slice.png" aria-pressed="false">1 cm Slice</button>
-                    <button type="button" data-mode="img" data-src="assets/img/env_prob_scene.png" aria-pressed="false">Scene Overlay</button>
-                  </div>
-                </div>
-                <div class="voxel-legend">
-                  <div class="voxel-cbar-wrap">
-                    <div class="voxel-cbar-head">
-                      <span>Occupancy Field <i>E</i><sub>k</sub>(<b>x</b>) &isin; [0, 1]</span>
-                      <span class="voxel-cbar-scale num"><span>0.05 Fringe</span><span>0.50</span><strong>1.00 Core</strong></span>
-                    </div>
-                    <div class="voxel-cbar"></div>
-                  </div>
-                  <div class="voxel-keys">
-                    <span><i style="background: #1e9282"></i><b>Ice Cyan → Deep Teal:</b> Occupancy</span>
-                    <span
-                      ><i style="background: #e03131"></i><b>Red <i>V</i><sub>e</sub> &cap; <i>E</i><sub>k</sub>:</b> Collision</span
-                    >
-                    <span
-                      ><i style="background: #9a9288"></i><b>Grey <i>V</i><sub>e</sub> \ <i>E</i><sub>k</sub>:</b> Safe exterior</span
-                    >
-                  </div>
-                  <div class="voxel-subtag" id="p20-env-tag">Drag to orbit 360° · Switch tabs for measured 1 cm voxel views</div>
+            <!-- LEFT: Interactive 3D Probabilistic Voxel Field -->
+            <div class="voxel-card">
+              <div class="voxel-stage">
+                <canvas
+                  id="p20-voxel-canvas"
+                  class="voxel-canvas"
+                  aria-label="Interactive 360-degree 3D probabilistic voxel skill envelope turntable"
+                ></canvas>
+                <img
+                  id="p20-env-img"
+                  class="voxel-img"
+                  src="assets/img/env_prob_slice.png"
+                  alt="Measured 1 cm probabilistic voxel slice"
+                  style="display: none"
+                />
+                <button id="p20-v3d-toggle" class="voxel-pause-btn" type="button" aria-pressed="false">⏸ Pause</button>
+                <div class="seg voxel-view-seg" role="group" aria-label="3D Skill Envelope view switcher" data-p20-view="p20v">
+                  <button type="button" data-mode="3d" aria-pressed="true">Interactive 3D</button>
+                  <button type="button" data-mode="img" data-src="assets/img/env_prob_slice.png" aria-pressed="false">1 cm Slice</button>
+                  <button type="button" data-mode="img" data-src="assets/img/env_prob_scene.png" aria-pressed="false">Scene Overlay</button>
                 </div>
               </div>
+              <div class="voxel-legend">
+                <div class="voxel-cbar-wrap">
+                  <div class="voxel-cbar-head">
+                    <span>Occupancy Field <i>E</i><sub>k</sub>(<b>x</b>) &isin; [0, 1]</span>
+                    <span class="voxel-cbar-scale num"><span>0.05 Fringe</span><span>0.50</span><strong>1.00 Core</strong></span>
+                  </div>
+                  <div class="voxel-cbar"></div>
+                </div>
+                <div class="voxel-keys">
+                  <span><i style="background: #1e9282"></i><b>Ice Cyan → Deep Teal:</b> Occupancy</span>
+                  <span
+                    ><i style="background: #e03131"></i><b>Red <i>V</i><sub>e</sub> &cap; <i>E</i><sub>k</sub>:</b> Collision</span
+                  >
+                  <span
+                    ><i style="background: #9a9288"></i><b>Grey <i>V</i><sub>e</sub> \ <i>E</i><sub>k</sub>:</b> Safe exterior</span
+                  >
+                </div>
+                <div class="voxel-subtag" id="p20-env-tag">Drag to orbit 360° · Switch tabs for measured 1 cm voxel views</div>
+              </div>
+            </div>
 
+            <!-- RIGHT: Eq. (1)–(2) + Online Deployment Bridge -->
+            <div class="method-col method-eq-col">
               <div class="eq-card" style="border-left-color: var(--c-good)">
                 <div class="eq-box eq-box-clean">
                   <img src="assets/math/eq1_envelope.svg" alt="E_k(x) = (1/N) sum 1[x in sweep_i] in [0,1]" />
                   <span class="eq-num">Eq. (1)</span>
                 </div>
-                <p>Solo rollouts project arm links, gripper, and held objects onto a 1 cm voxel grid—linear <strong>O(n)</strong> profiling.</p>
+                <p>
+                  Solo rollouts project arm links, gripper, and held objects onto a 1 cm voxel grid—linear <strong>O(n)</strong> profiling with zero
+                  failure logs.
+                </p>
               </div>
 
               <div class="eq-card" style="border-left-color: var(--c-world)">
@@ -1415,122 +1419,159 @@
                   <strong class="t-world"><i>o</i><sub>e</sub></strong> (cm³) ranks blocking severity.
                 </p>
               </div>
+
+              <div class="method-bridge-card">
+                <div class="rgbd-kicker">Next · Online Sensing</div>
+                <p>
+                  Offline envelopes live on a 1 cm 3D grid. At test time—without simulator state, YOLO, SAM, or object meshes—how do we obtain
+                  obstacle voxels <strong><i>V</i><sub>e</sub></strong
+                  >? Single-view RGB&#8209;D differencing below.
+                </p>
+              </div>
             </div>
+          </div>
 
-            <!-- RIGHT: Detector-Free Single-View RGB-D 4-Step Pipeline -->
-            <div class="card rgbd-card">
-              <div class="rgbd-head">
-                <div>
-                  <div class="rgbd-kicker">Online Sensing · Single-View Depth</div>
-                  <h3 class="sec-subhead" style="margin-bottom: 0; font-size: 1.22rem">Detector-Free RGB&#8209;D Sensing</h3>
+          <!-- FULL-WIDTH INTERACTIVE 4-STEP DETECTOR-FREE SINGLE-VIEW RGB-D PIPELINE -->
+          <div class="method-block" id="rgbd-pipeline-stage" style="margin-top: 52px">
+            <div class="exp-head">
+              <h3 class="sec-subhead">Detector-Free Single-View RGB&#8209;D Sensing</h3>
+              <span class="rq-tag">Online Sensing · Zero YOLO · Zero SAM · Zero Mesh</span>
+            </div>
+            <p class="lead" style="font-size: 0.96rem; margin-bottom: 18px">
+              Subtracting a single seam depth frame from the task-start reference and masking the robot arm via forward kinematics lifts newly
+              intruding surfaces straight onto the same 1 cm voxel grid as <i>E</i><sub>k</sub>. Click any stage or equation term to jump.
+            </p>
+
+            <div class="env-build-stage rgbd-stage">
+              <!-- 4-Step Interactive Arrow Flowchart Strip (synced 1:1 with video & Eq.) -->
+              <div class="rgbd-flow" role="group" aria-label="Detector-free single-view RGB-D 4-step pipeline" data-reel-ctl="rgbdpipe">
+                <button type="button" class="rgbd-node" style="--nc: #245b9e" data-seek="0" data-end="6.0" data-step="1" aria-pressed="true">
+                  <span class="rgbd-num">1</span>
+                  <span class="rgbd-meta">
+                    <span class="rgbd-t">Dual Metric Depth</span>
+                    <span class="rgbd-sub"
+                      >Reference <i>D</i><sub>R</sub> vs. seam <i>D</i><sub>S<sub>h</sub></sub></span
+                    >
+                  </span>
+                </button>
+                <svg class="rgbd-arrow" data-arrow-to="2" style="--ac: #c04e2a" viewBox="0 0 26 18" aria-hidden="true">
+                  <line x1="2" y1="9" x2="18" y2="9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M15 3.5 L23.5 9 L15 14.5 Z" fill="currentColor" />
+                </svg>
+                <button type="button" class="rgbd-node" style="--nc: #c04e2a" data-seek="6.0" data-end="10.0" data-step="2" aria-pressed="false">
+                  <span class="rgbd-num">2</span>
+                  <span class="rgbd-meta">
+                    <span class="rgbd-t">Pixelwise Depth Diff</span>
+                    <span class="rgbd-sub"
+                      ><i>D</i><sub>S<sub>h</sub></sub> &lt; <i>D</i><sub>R</sub> &minus; 1 cm (+ arm FP)</span
+                    >
+                  </span>
+                </button>
+                <svg class="rgbd-arrow" data-arrow-to="3" style="--ac: #245b9e" viewBox="0 0 26 18" aria-hidden="true">
+                  <line x1="2" y1="9" x2="18" y2="9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M15 3.5 L23.5 9 L15 14.5 Z" fill="currentColor" />
+                </svg>
+                <button type="button" class="rgbd-node" style="--nc: #245b9e" data-seek="10.0" data-end="14.5" data-step="3" aria-pressed="false">
+                  <span class="rgbd-num">3</span>
+                  <span class="rgbd-meta">
+                    <span class="rgbd-t">2 cm FK Self-Mask</span>
+                    <span class="rgbd-sub">Erase arm residual via <code>qpos</code></span>
+                  </span>
+                </button>
+                <svg class="rgbd-arrow" data-arrow-to="4" style="--ac: #436e36" viewBox="0 0 26 18" aria-hidden="true">
+                  <line x1="2" y1="9" x2="18" y2="9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M15 3.5 L23.5 9 L15 14.5 Z" fill="currentColor" />
+                </svg>
+                <button type="button" class="rgbd-node" style="--nc: #436e36" data-seek="14.5" data-end="99" data-step="4" aria-pressed="false">
+                  <span class="rgbd-num">4</span>
+                  <span class="rgbd-meta">
+                    <span class="rgbd-t">Back-Project &pi;<sup>&minus;1</sup></span>
+                    <span class="rgbd-sub">Voxels &rarr; <i>E</i><sub>k</sub> (<i>m</i><sub>e</sub> = 1.00)</span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Full-width Synchronized 4-Step Pipeline Animation -->
+              <div class="env-build-frame">
+                <video
+                  id="vid-rgbdpipe"
+                  src="assets/media/rgbd_pipeline_anim.mp4"
+                  poster="assets/media/rgbd_pipeline_poster.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                  controls
+                  data-smart-play
+                ></video>
+              </div>
+
+              <!-- Synchronized Equation Callout + Lossless Ground-Truth Equivalence Strip -->
+              <div class="rgbd-bottom-grid">
+                <div class="rgbd-eq-card">
+                  <div class="rgbd-eq-box">
+                    <div class="eq-pin-box">
+                      <img
+                        src="assets/math/eq_depth.svg"
+                        class="math-svg"
+                        alt="V_depth definition via camera back-projection, depth difference greater than 1 cm, and 2 cm FK arm self-mask"
+                      />
+                      <button
+                        type="button"
+                        class="eq-hl good"
+                        data-rgbd-hl="4"
+                        style="left: 28%; width: 19.6%"
+                        aria-label="Jump to Step 4: Camera back-projection onto 1 cm grid"
+                      >
+                        <span class="eq-callout">④ Back-project &pi;⁻¹ &rarr; 1 cm voxels</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="eq-hl world"
+                        data-rgbd-hl="2"
+                        style="left: 49.5%; width: 28.5%"
+                        aria-label="Jump to Step 2: Closer surface depth difference"
+                      >
+                        <span class="eq-callout">② Closer surface &gt; 1 cm</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="eq-hl body"
+                        data-rgbd-hl="3"
+                        style="left: 78.6%; width: 17.6%"
+                        aria-label="Jump to Step 3: 2 cm FK arm self-mask"
+                      >
+                        <span class="eq-callout align-right">③ 2 cm FK arm mask</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p>
+                    <strong class="t-body">No object recognition required:</strong> The robot already knows its joint angles <code>qpos</code>;
+                    forward kinematics removes the arm, and all remaining closer depth pixels project directly into the 1 cm voxel grid of <i>E</i
+                    ><sub>k</sub>.
+                  </p>
                 </div>
-                <span class="rgbd-badge">Zero YOLO · Zero Mesh</span>
-              </div>
 
-              <svg
-                class="rgbd-svg"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 510 222"
-                role="img"
-                aria-label="Four-step detector-free single-view RGB-D depth differencing pipeline"
-              >
-                <defs>
-                  <marker id="ar-rgbd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M0 1 L9 5 L0 9z" fill="#245b9e" />
-                  </marker>
-                  <marker id="ar-rgbd-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M0 1 L9 5 L0 9z" fill="#c04e2a" />
-                  </marker>
-                  <marker id="ar-rgbd-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M0 1 L9 5 L0 9z" fill="#436e36" />
-                  </marker>
-                </defs>
-
-                <!-- Step 1: Dual Depth Frames -->
-                <rect x="4" y="6" width="224" height="92" rx="10" fill="#F6F9FD" stroke="#B8CEE8" stroke-width="1.3" />
-                <rect x="14" y="14" width="52" height="19" rx="9.5" fill="#245b9e" />
-                <text x="40" y="27" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #fff">Step 1</text>
-                <text x="74" y="28" style="font-size: 12.8px; font-weight: 700; fill: #222320">Dual Depth Frames</text>
-                <rect x="14" y="42" width="94" height="45" rx="6" fill="#FFFFFF" stroke="#D3CDBE" />
-                <text x="61" y="60" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #4b4d47">
-                  Ref D
-                  <tspan dy="2.5" font-size="9">R</tspan>
-                </text>
-                <text x="61" y="77" text-anchor="middle" style="font-size: 10px; fill: #70726a">Initial scene</text>
-                <text x="116" y="68" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #70726a">vs</text>
-                <rect x="124" y="42" width="94" height="45" rx="6" fill="#EAF1FA" stroke="#245b9e" />
-                <text x="171" y="60" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #245b9e">
-                  Now D
-                  <tspan dy="2.5" font-size="9">
-                    S
-                    <tspan dy="1.5" font-size="7.5">h</tspan>
-                  </tspan>
-                </text>
-                <text x="171" y="77" text-anchor="middle" style="font-size: 10px; fill: #245b9e">Current seam</text>
-
-                <!-- Arrow 1 -> 2 -->
-                <path d="M 230 52 H 264" fill="none" stroke="#c04e2a" stroke-width="2" class="flow-fast" marker-end="url(#ar-rgbd-w)" />
-
-                <!-- Step 2: Closer Surface Diff -->
-                <rect x="270" y="6" width="236" height="92" rx="10" fill="#FDF3EF" stroke="#E6B8A8" stroke-width="1.3" />
-                <rect x="280" y="14" width="52" height="19" rx="9.5" fill="#c04e2a" />
-                <text x="306" y="27" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #fff">Step 2</text>
-                <text x="340" y="28" style="font-size: 12.8px; font-weight: 700; fill: #b8382a">Closer Surface Diff</text>
-                <text x="388" y="60" text-anchor="middle" style="font-size: 14.5px; font-weight: 700; fill: #c04e2a">
-                  D
-                  <tspan dy="2.5" font-size="9.5">
-                    S
-                    <tspan dy="1.5" font-size="7.5">h</tspan>
-                  </tspan>
-                  <tspan dy="-4">&lt; D</tspan>
-                  <tspan dy="2.5" font-size="9.5">R</tspan>
-                  <tspan dy="-2.5">− 1 cm</tspan>
-                </text>
-                <text x="388" y="83" text-anchor="middle" style="font-size: 10.4px; fill: #4b4d47">Surfaces &gt;1 cm closer = new obstacle</text>
-
-                <!-- Down arrow 2 -> 3 -->
-                <path d="M 388 100 V 120" fill="none" stroke="#245b9e" stroke-width="2" class="flow-fast" marker-end="url(#ar-rgbd-b)" />
-
-                <!-- Step 3: FK Self-Masking -->
-                <rect x="270" y="126" width="236" height="90" rx="10" fill="#F6F9FD" stroke="#B8CEE8" stroke-width="1.3" />
-                <rect x="280" y="134" width="52" height="19" rx="9.5" fill="#245b9e" />
-                <text x="306" y="147" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #fff">Step 3</text>
-                <text x="340" y="148" style="font-size: 12.8px; font-weight: 700; fill: #245b9e">FK Self-Mask</text>
-                <text x="388" y="177" text-anchor="middle" style="font-size: 13px; font-weight: 700; fill: #222320">2 cm Inflated FK Arm OBB</text>
-                <text x="388" y="199" text-anchor="middle" style="font-size: 10.8px; fill: #4b4d47">Masks robot arm pixels in both frames</text>
-
-                <!-- Left arrow 3 -> 4 -->
-                <path d="M 268 171 H 234" fill="none" stroke="#436e36" stroke-width="2" class="flow-fast" marker-end="url(#ar-rgbd-g)" />
-
-                <!-- Step 4: Back-project -> V_depth -->
-                <rect x="4" y="126" width="224" height="90" rx="10" fill="#EDF4EA" stroke="#436e36" stroke-width="1.6" />
-                <rect x="14" y="134" width="52" height="19" rx="9.5" fill="#436e36" />
-                <text x="40" y="147" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #fff">Step 4</text>
-                <text x="74" y="148" style="font-size: 12.8px; font-weight: 700; fill: #355a2a">
-                  Back-Project → V
-                  <tspan dy="2.5" font-size="9">depth</tspan>
-                </text>
-                <text x="116" y="177" text-anchor="middle" style="font-size: 13px; font-weight: 700; fill: #2b4922">
-                  π
-                  <tspan dy="-4" font-size="9.5">−1</tspan>
-                  <tspan dy="4">onto 1 cm Grid</tspan>
-                </text>
-                <text x="116" y="199" text-anchor="middle" style="font-size: 10.8px; fill: #436e36">
-                  Class-agnostic voxels queried against E
-                  <tspan dy="2" font-size="8.5">k</tspan>
-                </text>
-              </svg>
-
-              <div class="eq-box rgbd-eq">
-                <img
-                  src="assets/math/eq_depth.svg"
-                  alt="V_depth definition via camera back-projection, depth difference > 1 cm, and 2 cm FK self-mask"
-                />
-              </div>
-
-              <div class="rgbd-foot">
-                <strong class="t-good">Matches simulator truth without a detector:</strong> <strong>0.944 AUROC</strong> (vs. 0.946 sim truth) and
-                <strong>656/656 exact online gating match</strong> in <strong>~0.35 s</strong>.
+                <div class="rgbd-proof-card">
+                  <div class="rgbd-kpis">
+                    <div class="rgbd-kpi">
+                      <div class="rgbd-kpi-val t-good num">0.944</div>
+                      <div class="rgbd-kpi-lbl">AUROC (sim GT: 0.946)</div>
+                    </div>
+                    <div class="rgbd-kpi">
+                      <div class="rgbd-kpi-val num">656 / 656</div>
+                      <div class="rgbd-kpi-lbl">Exact gating match</div>
+                    </div>
+                    <div class="rgbd-kpi">
+                      <div class="rgbd-kpi-val t-body num">341–426 ms</div>
+                      <div class="rgbd-kpi-lbl">End-to-end sensing</div>
+                    </div>
+                  </div>
+                  <p>
+                    <strong class="t-good">Lossless replacement for simulator truth:</strong> Single-view front-surface voxels alone hit <i>m</i
+                    ><sub>e</sub> = <strong>1.00</strong>, matching privileged simulator AUROC within <strong>0.002</strong>.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

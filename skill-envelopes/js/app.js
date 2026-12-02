@@ -161,13 +161,17 @@
     btn.addEventListener("click", () => setDistShift(Number(btn.dataset.ds)));
   });
 
-  /* 5. Multi-Rollout 3D Envelope Growth Animation Chapter Sync (data-reel-ctl) */
+  /* 5. Multi-Chapter Video Reels (3D Envelope Growth & 4-Step RGB-D Sensing Pipeline) */
   document.querySelectorAll("[data-reel-ctl]").forEach((ctl) => {
     const id = ctl.dataset.reelCtl;
     const vid = document.getElementById(`vid-${id}`);
     const cap = document.getElementById(`cap-${id}`);
     const btns = Array.from(ctl.querySelectorAll("button"));
     if (!vid || !btns.length) return;
+
+    const rgbdStage = id === "rgbdpipe" ? document.getElementById("rgbd-pipeline-stage") : null;
+    const rgbdArrows = rgbdStage ? Array.from(rgbdStage.querySelectorAll(".rgbd-arrow")) : [];
+    const rgbdHls = rgbdStage ? Array.from(rgbdStage.querySelectorAll("[data-rgbd-hl]")) : [];
 
     let manualLockUntil = 0;
     let lastTime = -1;
@@ -177,6 +181,15 @@
       if (cap && btn.dataset.cap) {
         cap.innerHTML = btn.dataset.cap;
         if (flash) flashNote(cap);
+      }
+      if (id === "rgbdpipe") {
+        const st = Number(btn.dataset.step || 1);
+        rgbdArrows.forEach((ar) => {
+          ar.classList.toggle("lit", Number(ar.dataset.arrowTo) <= st);
+        });
+        rgbdHls.forEach((el) => {
+          el.classList.toggle("on", Number(el.dataset.rgbdHl) === st);
+        });
       }
     };
 
@@ -201,6 +214,16 @@
       }
     };
 
+    const jumpToButton = (btn) => {
+      if (!btn) return;
+      const target = Number(btn.dataset.seek || 0);
+      manualLockUntil = Date.now() + 900;
+      lastTime = target;
+      setActive(btn, true);
+      seekTo(target);
+      vid.play().catch(() => {});
+    };
+
     vid.addEventListener("timeupdate", () => {
       if (vid.seeking || Date.now() < manualLockUntil) return;
       const t = vid.currentTime || 0;
@@ -211,15 +234,18 @@
     });
 
     btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = Number(btn.dataset.seek || 0);
-        manualLockUntil = Date.now() + 900;
-        lastTime = target;
-        setActive(btn, true);
-        seekTo(target);
-        vid.play().catch(() => {});
-      });
+      btn.addEventListener("click", () => jumpToButton(btn));
     });
+
+    if (rgbdHls.length) {
+      rgbdHls.forEach((el) => {
+        el.addEventListener("click", () => {
+          const st = Number(el.dataset.rgbdHl || 1);
+          const matchBtn = btns.find((b) => Number(b.dataset.step) === st);
+          jumpToButton(matchBtn);
+        });
+      });
+    }
   });
 
   /* 6. Interactive 3D Probabilistic Voxel Canvas & 3-View Switcher */
