@@ -165,6 +165,10 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  - assets/img/institutions/SOURCES.md
+  - assets/img/institutions/tu-darmstadt.png
+  - assets/img/institutions/tu-darmstadt.svg
+  - assets/pdf/PEARL_SIREN_Application_Jiajie_Zhang.pdf
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
