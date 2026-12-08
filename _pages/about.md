@@ -32,4 +32,4 @@ I am fascinated by the essence of intelligence, and representation learning may 
 
 <!-- intro_end -->
 
-For more details, please visit my [publications](/publications/), [projects](/projects/), or [CV]({{ site.cv_pdf | relative_url }}).
+For more details, please visit my [publications](/publications/), [projects](/projects/), [talks](/talks/), or [CV]({{ site.cv_pdf | relative_url }}).

@@ -1,0 +1,47 @@
+# Talks & Seminars Index
+# Add new talks at the top (sorted newest-first by year/date).
+# Supported optional fields:
+#   title, subtitle, date, year, venue, type (Paper Seminar | Literature Review | Invited Talk | Workshop),
+#   slides_url, paper_url, video_url, code_url, thumbnail, slide_count, language, tags, summary
+
+- id: skill-envelopes-2026
+  title: "VLAs Execute, Code Recovers"
+  subtitle: "3D Skill Envelopes Bridge the Compositional Gap in Agentic Manipulation"
+  date: "Dec 2026"
+  year: 2026
+  venue: "PEAK Lab, HKUST-GZ"
+  type: "Paper Seminar"
+  featured: true
+  slides_url: "/skill-envelopes/slides/"
+  thumbnail: "assets/img/talks/talk_skill_envelopes.jpg"
+  slide_count: 34
+  language: "ZH / EN"
+  tags:
+    - "Agentic Manipulation"
+    - "3D Skill Envelopes"
+    - "VLA Composition"
+  summary: >-
+    Why strong frozen VLA skills still break when composed into long-horizon agentic tasks, and how
+    empirically swept 3D Skill Envelopes detect workspace occlusion before execution so lightweight
+    code primitives can clear the path and recover.
+
+- id: moma-review-2026
+  title: "Mobile Manipulation (2023–2026)"
+  subtitle: "Modular Pipelines, End-to-End Policies, Hybrid Control, and Agentic Systems"
+  date: "Oct 2026"
+  year: 2026
+  venue: "PEAK Lab, HKUST-GZ"
+  type: "Literature Review"
+  featured: false
+  slides_url: "/slides/moma-review/"
+  thumbnail: "assets/img/talks/talk_moma_review.jpg"
+  slide_count: 37
+  language: "ZH / EN"
+  tags:
+    - "Mobile Manipulation"
+    - "Whole-Body Control"
+    - "Embodied Agents"
+  summary: >-
+    A top-down technical survey of open-world mobile manipulation from 2023 to 2026: problem
+    formulation, four irreducible couplings, benchmark reality checks, a two-axis taxonomy across
+    four paradigms, and open research opportunities at the agent-skill seam.

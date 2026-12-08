@@ -1,0 +1,85 @@
+{% comment %}
+  Cream Paper Editorial Talk Card.
+  Expects: talk (object from site.data.talks).
+{% endcomment %}
+{% assign deck_url = talk.slides_url %}
+{% unless deck_url contains '://' %}
+  {% assign deck_url = deck_url | relative_url %}
+{% endunless %}
+
+<article class="talk-entry" data-talk-type="{{ talk.type }}" data-talk-reveal>
+  <a
+    class="talk-media"
+    href="{{ deck_url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Open interactive slides: {{ talk.title }}"
+  >
+    <span class="talk-media-frame">
+      {% if talk.thumbnail %}
+        <img
+          src="{{ talk.thumbnail | relative_url }}"
+          alt="{{ talk.title }} slide deck cover"
+          loading="lazy"
+          decoding="async"
+        >
+      {% endif %}
+      {% if talk.slide_count %}
+        <span class="talk-deck-badge">{{ talk.slide_count }} Slides · Interactive HTML</span>
+      {% endif %}
+      <span class="talk-hover-cta" aria-hidden="true">Open Deck ↗</span>
+    </span>
+  </a>
+
+  <div class="talk-copy">
+    <p class="talk-kicker">
+      <span class="talk-kicker-type">{{ talk.type }}</span>
+      {% if talk.date %}
+        <span aria-hidden="true">·</span>
+        <span>{{ talk.date }}</span>
+      {% endif %}
+      {% if talk.venue %}
+        <span aria-hidden="true">·</span>
+        <span>{{ talk.venue }}</span>
+      {% endif %}
+    </p>
+
+    <h2 class="talk-title">
+      <a href="{{ deck_url }}" target="_blank" rel="noopener noreferrer">{{ talk.title }}</a>
+    </h2>
+
+    {% if talk.subtitle %}
+      <p class="talk-subtitle">{{ talk.subtitle }}</p>
+    {% endif %}
+
+    {% if talk.summary %}
+      <p class="talk-summary">{{ talk.summary }}</p>
+    {% endif %}
+
+    {% if talk.tags and talk.tags.size > 0 %}
+      <div class="talk-tags">
+        {% for tag in talk.tags %}
+          <span class="talk-tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="talk-actions">
+      <a class="talk-btn-primary" href="{{ deck_url }}" target="_blank" rel="noopener noreferrer">
+        Launch Slides <span aria-hidden="true">↗</span>
+      </a>
+      {% if talk.paper_url %}
+        <a class="talk-link" href="{{ talk.paper_url }}" target="_blank" rel="noopener noreferrer">Paper</a>
+      {% endif %}
+      {% if talk.video_url %}
+        <a class="talk-link" href="{{ talk.video_url }}" target="_blank" rel="noopener noreferrer">Video</a>
+      {% endif %}
+      {% if talk.code_url %}
+        <a class="talk-link" href="{{ talk.code_url }}" target="_blank" rel="noopener noreferrer">Code</a>
+      {% endif %}
+      {% if talk.language %}
+        <span class="talk-hint">{{ talk.language }} · Press S for notes</span>
+      {% endif %}
+    </div>
+  </div>
+</article>
