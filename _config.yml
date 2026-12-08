@@ -224,6 +224,10 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: "skill-envelopes/slides"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
