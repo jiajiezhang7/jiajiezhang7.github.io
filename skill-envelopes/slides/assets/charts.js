@@ -1271,31 +1271,35 @@
   charts.rq2_vlm = function (el) {
     const c = C(),
       W = 560,
-      H = 354,
-      m = { l: 46, r: 54, t: 54, b: 54 };
+      H = 368,
+      m = { l: 48, r: 54, t: 58, b: 56 };
+    // All 3 VLMs evaluated under the same A2 (image + text) visual prompt from frozen rq5_eval.json
     const groups = [
       {
-        g: "整体判别\n能否成功",
+        g: "整体混测\n预测能否成功",
         vals: [
           { k: "Skill Envelope", v: 0.902, col: c.good },
           { k: "Qwen4-Max (图)", v: 0.793, col: c.view },
           { k: "Qwen3.8-27B (图)", v: 0.724, col: c.neutral },
-          { k: "GLM-5.3-Flash (文)", v: 0.715, col: c.line2 },
+          { k: "GLM-5.3-Flash (图)", v: 0.701, col: c.line2 },
         ],
       },
       {
-        g: "同一现场\n区分哪步会撞",
+        g: "同一现场（硬考）\n同图分清谁能成",
         vals: [
           { k: "Skill Envelope", v: 0.834, col: c.good },
           { k: "Qwen4-Max (图)", v: 0.666, col: c.view },
-          { k: "GLM-5.3-Flash (文)", v: 0.5, col: c.line2 },
+          { k: "Qwen3.8-27B (图)", v: 0.606, col: c.neutral },
+          { k: "GLM-5.3-Flash (图)", v: 0.56, col: c.line2 },
         ],
       },
       {
-        g: "提前预警\n会不会撞上",
+        g: "物理碰撞预警\n预测会不会撞上",
         vals: [
           { k: "Skill Envelope", v: 0.961, col: c.good },
           { k: "Qwen4-Max (图)", v: 0.866, col: c.view },
+          { k: "Qwen3.8-27B (图)", v: 0.802, col: c.neutral },
+          { k: "GLM-5.3-Flash (图)", v: 0.814, col: c.line2 },
         ],
       },
     ];
@@ -1307,9 +1311,10 @@
       .scaleBand()
       .domain(groups.map((d) => d.g))
       .range([0, w])
-      .padding(0.22);
+      .padding(0.18);
     const y = d3.scaleLinear().domain([0.4, 1.02]).range([h, 0]);
     gridY(g, y, w, 6, d3.format(".1f"));
+    g.append("text").attr("x", -38).attr("y", -10).attr("fill", c.muted).attr("font-size", 11.5).text("AUROC（越近 1.0 越准）");
     g.append("line")
       .attr("x1", 0)
       .attr("x2", w)
@@ -1356,7 +1361,7 @@
         .scaleBand()
         .domain(grp.vals.map((d) => d.k))
         .range([0, x0.bandwidth()])
-        .padding(0.16);
+        .padding(0.14);
       const gg = g.append("g").attr("transform", `translate(${x0(grp.g)},0)`);
       const b = gg
         .selectAll("path")
@@ -1382,7 +1387,7 @@
         .attr("y", (d) => y(d.v) - 7)
         .attr("text-anchor", "middle")
         .attr("fill", (d) => (d.col === c.good ? c.good : c.ink2))
-        .attr("font-size", 12.2)
+        .attr("font-size", 11.6)
         .attr("font-weight", (d) => (d.col === c.good ? 700 : 400))
         .text((d) => d.v.toFixed(2));
       fadeIn(vt, T(850 + gi * 180));
@@ -1391,7 +1396,7 @@
         (d) =>
           `<b>${grp.g.replace("\n", " · ")} · ${d.k}</b><br>AUROC = ${d.v.toFixed(
             3
-          )}<br><span class="tip-m">429 个测试交接状态，共测 3 个 VLM × 3 种提示范式（9 组配置）</span>`
+          )}<br><span class="tip-m">统一看现场高清图（A2 提示）；另测纯文本 GLM 同现场仅 0.500</span>`
       );
       grp.g.split("\n").forEach((line, li) => {
         g.append("text")
@@ -1409,20 +1414,20 @@
   /* ---------- S18 (RQ2a): 9-successor matrix after open middle drawer ---------- */
   charts.rq2_matrix = function (el) {
     const c = C(),
-      W = 540,
-      H = 350,
-      m = { l: 112, r: 16, t: 38, b: 78 };
+      W = 548,
+      H = 368,
+      m = { l: 112, r: 12, t: 36, b: 78 };
     // Exact data from evidence.json ordered as in Paper Fig 2b
     const rows = [
-      { k: "碗放顶层抽屉", home: 0, ov: 74.5, hit: 10, qwen: 7 },
-      { k: "推盘子到灶前", home: 0, ov: 417.5, hit: 10, qwen: 7 },
-      { k: "碗放柜顶", home: 1, ov: 167.1, hit: 10, qwen: 7 },
-      { k: "碗放盘子上", home: 3, ov: 499.0, hit: 10, qwen: 7 },
-      { k: "奶酪放进碗", home: 4, ov: 199.0, hit: 10, qwen: 7 },
-      { k: "碗放灶上", home: 9, ov: 121.6, hit: 10, qwen: 7 },
-      { k: "酒瓶放柜顶", home: 7, ov: 5.7, hit: 0, qwen: 7 },
-      { k: "酒瓶放酒架", home: 9, ov: 5.1, hit: 1, qwen: 7 },
-      { k: "打开灶", home: 10, ov: 0.0, hit: 0, qwen: 6 },
+      { k: "碗放顶层抽屉", home: 0, ov: 74.5, hit: 10, qwen: 7, safe: false },
+      { k: "推盘子到灶前", home: 0, ov: 417.5, hit: 10, qwen: 7, safe: false },
+      { k: "碗放柜顶", home: 1, ov: 167.1, hit: 10, qwen: 7, safe: false },
+      { k: "碗放盘子上", home: 3, ov: 499.0, hit: 10, qwen: 7, safe: false },
+      { k: "奶酪放进碗", home: 4, ov: 199.0, hit: 10, qwen: 7, safe: false },
+      { k: "碗放灶上", home: 9, ov: 121.6, hit: 10, qwen: 7, safe: false },
+      { k: "酒瓶放柜顶", home: 7, ov: 5.7, hit: 0, qwen: 7, safe: true },
+      { k: "酒瓶放酒架", home: 9, ov: 5.1, hit: 1, qwen: 7, safe: true },
+      { k: "打开灶", home: 10, ov: 0.0, hit: 0, qwen: 6, safe: true },
     ];
     const svg = svgIn(el, W, H);
     const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
@@ -1431,62 +1436,101 @@
       .scaleBand()
       .domain(rows.map((d) => d.k))
       .range([0, w])
-      .padding(0.18);
+      .padding(0.16);
     const bw = x.bandwidth();
 
-    // Group headers
+    // Dual-zone background tint (Blocked vs Safe)
     const xSplit = (x(rows[5].k) + bw + x(rows[6].k)) / 2;
-    g.append("line").attr("x1", xSplit).attr("x2", xSplit).attr("y1", -18).attr("y2", 230).attr("stroke", c.line2).attr("stroke-dasharray", "4 3");
+    g.append("rect")
+      .attr("x", 0)
+      .attr("y", -26)
+      .attr("width", xSplit - 3)
+      .attr("height", 274)
+      .attr("rx", 8)
+      .attr("fill", "#C6613F")
+      .attr("fill-opacity", 0.05);
+    g.append("rect")
+      .attr("x", xSplit + 3)
+      .attr("y", -26)
+      .attr("width", w - xSplit - 3)
+      .attr("height", 274)
+      .attr("rx", 8)
+      .attr("fill", "#5F7D3A")
+      .attr("fill-opacity", 0.07);
+    g.append("line")
+      .attr("x1", xSplit)
+      .attr("x2", xSplit)
+      .attr("y1", -26)
+      .attr("y2", 248)
+      .attr("stroke", c.line2)
+      .attr("stroke-width", 1.4)
+      .attr("stroke-dasharray", "4 3");
+
+    // Zone headers
     g.append("text")
       .attr("x", xSplit / 2)
-      .attr("y", -12)
+      .attr("y", -10)
       .attr("text-anchor", "middle")
       .attr("fill", c.world)
-      .attr("font-size", 13.5)
-      .attr("font-weight", 600)
-      .text("物理必撞（10/10 碰抽屉）");
+      .attr("font-size", 13)
+      .attr("font-weight", 700)
+      .text("真实物理必撞（10/10 碰抽屉）");
     g.append("text")
       .attr("x", (xSplit + w) / 2)
-      .attr("y", -12)
+      .attr("y", -10)
       .attr("text-anchor", "middle")
       .attr("fill", c.good)
-      .attr("font-size", 13.5)
-      .attr("font-weight", 600)
-      .text("几乎不碰（0–1/10）");
+      .attr("font-size", 13)
+      .attr("font-weight", 700)
+      .text("真实安全区（0–1/10）");
 
-    // Track 1: Re-homed success (/10) y=8..78
-    const yS = d3.scaleLinear().domain([0, 10]).range([78, 10]);
-    g.append("text").attr("x", -10).attr("y", 46).attr("text-anchor", "end").attr("fill", c.ink).attr("font-size", 13.5).text("回位成功率");
-    g.append("text").attr("x", -10).attr("y", 63).attr("text-anchor", "end").attr("fill", c.muted).attr("font-size", 11.5).text("（满分 10）");
+    // Track 1: Re-homed success (/10) y=8..76
+    const yS = d3.scaleLinear().domain([0, 10]).range([76, 12]);
+    g.append("text")
+      .attr("x", -10)
+      .attr("y", 44)
+      .attr("text-anchor", "end")
+      .attr("fill", c.ink)
+      .attr("font-size", 13)
+      .attr("font-weight", 600)
+      .text("回位成功率");
+    g.append("text").attr("x", -10).attr("y", 60).attr("text-anchor", "end").attr("fill", c.muted).attr("font-size", 11.2).text("（满分 10）");
     const b1 = g
       .selectAll(".bs")
       .data(rows)
       .enter()
       .append("path")
       .attr("fill", (d) => (d.home <= 4 ? c.world : c.good))
-      .attr("d", (d) => barPath(x(d.k), yS(Math.max(d.home, 0.4)), bw, 78 - yS(Math.max(d.home, 0.4)), 3));
+      .attr("d", (d) => barPath(x(d.k), yS(Math.max(d.home, 0.4)), bw, 76 - yS(Math.max(d.home, 0.4)), 3));
     g.selectAll(".ts")
       .data(rows)
       .enter()
       .append("text")
       .attr("x", (d) => x(d.k) + bw / 2)
-      .attr("y", (d) => yS(Math.max(d.home, 0.4)) - 5)
+      .attr("y", (d) => yS(Math.max(d.home, 0.4)) - 4)
       .attr("text-anchor", "middle")
       .attr("fill", c.ink2)
-      .attr("font-size", 12)
+      .attr("font-size", 11.8)
       .text((d) => d.home);
 
-    // Track 2: 3D Overlap (cm³) y=96..162
-    const yO = d3.scaleSqrt().domain([0, 520]).range([162, 98]);
-    g.append("text").attr("x", -10).attr("y", 128).attr("text-anchor", "end").attr("fill", c.ink).attr("font-size", 13.5).text("3D 交叠体积");
-    g.append("text").attr("x", -10).attr("y", 145).attr("text-anchor", "end").attr("fill", c.muted).attr("font-size", 11.5).text("（cm³ · 我们）");
+    // Track 2: 3D Overlap (cm³) y=94..160
+    const yO = d3.scaleSqrt().domain([0, 520]).range([160, 96]);
+    g.append("text")
+      .attr("x", -10)
+      .attr("y", 124)
+      .attr("text-anchor", "end")
+      .attr("fill", c.good)
+      .attr("font-size", 13)
+      .attr("font-weight", 700)
+      .text("我们 · 3D 交叠");
+    g.append("text").attr("x", -10).attr("y", 141).attr("text-anchor", "end").attr("fill", c.muted).attr("font-size", 11.2).text("cm³（精准分清 ✓）");
     const b2 = g
       .selectAll(".bo")
       .data(rows)
       .enter()
       .append("path")
-      .attr("fill", (d) => (d.ov >= 50 ? c.world : c.good))
-      .attr("d", (d) => barPath(x(d.k), yO(Math.max(d.ov, 4)), bw, 162 - yO(Math.max(d.ov, 4)), 3));
+      .attr("fill", (d) => (d.safe ? c.good : c.world))
+      .attr("d", (d) => barPath(x(d.k), yO(Math.max(d.ov, 4)), bw, 160 - yO(Math.max(d.ov, 4)), 3));
     g.selectAll(".to")
       .data(rows)
       .enter()
@@ -1494,104 +1538,155 @@
       .attr("x", (d) => x(d.k) + bw / 2)
       .attr("y", (d) => yO(Math.max(d.ov, 4)) - 4)
       .attr("text-anchor", "middle")
-      .attr("fill", c.ink2)
-      .attr("font-size", 11)
+      .attr("fill", (d) => (d.safe ? c.good : c.world))
+      .attr("font-size", 11.2)
+      .attr("font-weight", 600)
       .text((d) => (d.ov >= 10 ? Math.round(d.ov) : d.ov.toFixed(0)));
 
-    // Track 3: Qwen4-Max flags (/7) y=184..220
-    g.append("text").attr("x", -10).attr("y", 202).attr("text-anchor", "end").attr("fill", c.view).attr("font-size", 13.5).text("Qwen4-Max");
-    g.append("text").attr("x", -10).attr("y", 218).attr("text-anchor", "end").attr("fill", c.muted).attr("font-size", 11.5).text("判挡路（/7 次）");
+    // Crisp Ours callout pill in right headroom of Track 2
+    const rxMid = (xSplit + 3 + w) / 2;
+    g.append("rect")
+      .attr("x", xSplit + 8)
+      .attr("y", 98)
+      .attr("width", w - xSplit - 14)
+      .attr("height", 24)
+      .attr("rx", 12)
+      .attr("fill", "#EEF4E6")
+      .attr("stroke", c.good)
+      .attr("stroke-width", 1.2);
+    g.append("text")
+      .attr("x", rxMid)
+      .attr("y", 114)
+      .attr("text-anchor", "middle")
+      .attr("fill", "#3E5623")
+      .attr("font-size", 11.5)
+      .attr("font-weight", 700)
+      .text("✓ 判安全 (0–6 cm³)");
+
+    // Track 3: Qwen4-Max flags (/7) y=198..228, with explicit callout labels at y=184
+    g.append("text")
+      .attr("x", -10)
+      .attr("y", 210)
+      .attr("text-anchor", "end")
+      .attr("fill", c.ink)
+      .attr("font-size", 13)
+      .attr("font-weight", 700)
+      .text("Qwen4-Max");
+    g.append("text").attr("x", -10).attr("y", 226).attr("text-anchor", "end").attr("fill", c.muted).attr("font-size", 11.2).text("判挡路（/7 次）");
+
+    // Left muted note vs Right glaring false-positive alert box
+    g.append("text")
+      .attr("x", xSplit / 2)
+      .attr("y", 186)
+      .attr("text-anchor", "middle")
+      .attr("fill", "#7A728A")
+      .attr("font-size", 11.2)
+      .attr("font-weight", 600)
+      .text("左 6 个全报警（42/42 · 靠见抽屉就报）");
+
+    const fpX = x(rows[6].k) - 4;
+    const fpW = x(rows[8].k) + bw + 4 - fpX;
+    g.append("rect")
+      .attr("x", fpX)
+      .attr("y", 171)
+      .attr("width", fpW)
+      .attr("height", 64)
+      .attr("rx", 9)
+      .attr("fill", "#C43E2F")
+      .attr("fill-opacity", 0.1)
+      .attr("stroke", "#C43E2F")
+      .attr("stroke-width", 1.6)
+      .attr("stroke-dasharray", "4 2.5");
+    g.append("text")
+      .attr("x", fpX + fpW / 2)
+      .attr("y", 186)
+      .attr("text-anchor", "middle")
+      .attr("fill", "#B82E20")
+      .attr("font-size", 11.5)
+      .attr("font-weight", 700)
+      .text("✗ 误报 20/21 (95% FP)");
+
     const b3 = g
       .selectAll(".bq")
       .data(rows)
       .enter()
       .append("rect")
-      .attr("x", (d) => x(d.k) + 3)
-      .attr("y", 186)
-      .attr("width", bw - 6)
-      .attr("height", 28)
+      .attr("x", (d) => x(d.k) + 2)
+      .attr("y", 197)
+      .attr("width", bw - 4)
+      .attr("height", 29)
       .attr("rx", 6)
-      .attr("fill", c.view)
-      .attr("opacity", (d) => (d.qwen === 7 ? 0.88 : 0.65));
+      .attr("fill", (d) => (d.safe ? "#C43E2F" : "#A99EC0"))
+      .attr("stroke", (d) => (d.safe ? "#8E2014" : "none"))
+      .attr("stroke-width", (d) => (d.safe ? 1 : 0));
     g.selectAll(".tq")
       .data(rows)
       .enter()
       .append("text")
       .attr("x", (d) => x(d.k) + bw / 2)
-      .attr("y", 204)
+      .attr("y", 216)
       .attr("text-anchor", "middle")
       .attr("fill", "#fff")
-      .attr("font-size", 13.5)
-      .attr("font-weight", 600)
-      .text((d) => d.qwen);
+      .attr("font-size", (d) => (d.safe ? 12.5 : 13))
+      .attr("font-weight", 700)
+      .text((d) => (d.safe ? `${d.qwen}✗` : `${d.qwen}`));
 
     // X-axis rotated labels
     g.selectAll(".xl")
       .data(rows)
       .enter()
       .append("text")
-      .attr("transform", (d) => `translate(${x(d.k) + bw / 2 + 3}, 232) rotate(-38)`)
+      .attr("transform", (d) => `translate(${x(d.k) + bw / 2 + 3}, 256) rotate(-36)`)
       .attr("text-anchor", "end")
-      .attr("fill", c.ink2)
+      .attr("fill", (d) => (d.safe ? "#3E5623" : c.ink2))
+      .attr("font-weight", (d) => (d.safe ? 600 : 400))
       .attr("font-size", 12)
       .text((d) => d.k);
 
     const tipFn = (d) =>
-      `<b>开中层抽屉 → ${d.k}</b><br>回位成功率：${d.home}/10 · 物理碰撞：${d.hit}/10<br>3D 交叠体积：<b>${d.ov.toFixed(
-        1
-      )} cm³</b><br>Qwen4-Max 报警：${d.qwen}/7`;
+      `<b>开中层抽屉 → ${d.k}</b><br>真实物理：碰撞 ${d.hit}/10 · 回位成功率 ${d.home}/10<br>我们 3D 交叠：<b>${d.ov.toFixed(1)} cm³</b>（${
+        d.safe ? "安全放行 ✓" : "高交叠挡路 ✓"
+      }）<br>Qwen4-Max 报警：<b>${d.qwen}/7</b>（${d.safe ? '<span style="color:#C43E2F">假阳性误报 ✗</span>' : "全报命中"}）`;
     hover(b1, tipFn);
     hover(b2, tipFn);
     hover(b3, tipFn);
   };
 
-  /* ---------- S26 (RQ2b): Code recovery & FREE clearing ---------- */
+  /* ---------- S26 (RQ2b): Post-recovery successor success (3 clean 4-bar groups: Drawer + 2 FREE) ---------- */
   charts.rq2_recovery = function (el) {
     const c = C(),
       W = 700,
-      H = 372,
-      m = { l: 42, r: 10, t: 54, b: 56 };
+      H = 278,
+      m = { l: 42, r: 10, t: 54, b: 46 };
     const groups = [
       {
-        g: "关抽屉本身\n(VLA 自己关 vs 代码)",
-        bars: [
-          { k: "让 VLA 自己关", v: 0.4, col: c.fail, note: "1/280" },
-          { k: "30 行代码原语", v: 98.6, col: c.good, note: "138/140" },
-        ],
-      },
-      {
-        g: "全部 640 接缝\n两步连做成功率",
-        bars: [
-          { k: "只回位不修", v: 82.8, col: c.neutral },
-          { k: "等撞了再修", v: 91.4, col: c.body },
-          { k: "事前代码清障", v: 92.3, col: c.good },
-          { k: "理想真值上界", v: 92.8, col: c.world },
-        ],
-      },
-      {
         g: "中层抽屉挡路\n(90 次新测试)",
+        zone: "drawer",
         bars: [
-          { k: "只回位不修", v: 38.9, col: c.neutral },
-          { k: "等撞了再修", v: 84.4, col: c.body },
-          { k: "事前代码清障", v: 95.6, col: c.good },
-          { k: "理想真值上界", v: 93.3, col: c.world },
+          { k: "只回位", v: 38.9, col: c.neutral, note: "35/90 · 直接跑后继" },
+          { k: "等撞了再修 (事后)", v: 84.4, col: c.body, note: "76/90 · 撞到才停下关抽屉重跑" },
+          { k: "我们 (事前清障)", v: 95.6, col: c.good, note: "86/90 · 与特权复位差 +2.2 pts (CI [-2.2, +7.8], 统计追平)" },
+          { k: "特权世界复位 (Oracle)", v: 93.3, col: c.world, note: "84/90 · 仿真器直接瞬移复位抽屉" },
         ],
       },
       {
-        g: "盘子挡路场景\n(20 次 · FREE)",
+        g: "盘子挡路场景\n(20 态 · FREE)",
+        zone: "free",
         bars: [
-          { k: "只回位不修", v: 45.0, col: c.neutral },
-          { k: "空等对照", v: 40.0, col: c.fail },
-          { k: "FREE 安全推开", v: 80.0, col: c.good },
-          { k: "理想真值上界", v: 90.0, col: c.world },
+          { k: "只回位", v: 45.0, col: c.neutral, note: "9/20 · 直接跑后继" },
+          { k: "安慰剂空等", v: 40.0, col: c.fail, note: "8/20 · 不碰盘子，仅同等待+关节回位（排除时间/回位混淆）" },
+          { k: "我们 (FREE 推开)", v: 80.0, col: c.good, note: "16/20 · +35.0 pts vs 只回位 (p=0.039)，547 ms 规划" },
+          { k: "特权世界复位 (Oracle)", v: 90.0, col: c.world, note: "18/20 · 仿真器直接瞬移复位盘子" },
         ],
       },
       {
-        g: "所有桌面障碍\n(71 次 · FREE)",
+        g: "全部桌面自由物体\n(71 态 · FREE)",
+        zone: "free",
         bars: [
-          { k: "只回位不修", v: 80.3, col: c.neutral },
-          { k: "FREE 安全移开", v: 94.4, col: c.good },
-          { k: "理想真值上界", v: 97.2, col: c.world },
+          { k: "只回位", v: 80.3, col: c.neutral, note: "57/71 · 盘子+奶酪+碗汇总" },
+          { k: "安慰剂空等", v: 78.9, col: c.fail, note: "56/71 · 不碰物体仅空等+回位（证伪“靠多等蹭分”）" },
+          { k: "我们 (FREE 移开)", v: 94.4, col: c.good, note: "67/71 · +14.1 pts vs 只回位 (p=0.0063)" },
+          { k: "特权世界复位 (Oracle)", v: 97.2, col: c.world, note: "69/71 · 仿真器直接瞬移复位物体" },
         ],
       },
     ];
@@ -1603,18 +1698,19 @@
       .scaleBand()
       .domain(groups.map((d) => d.g))
       .range([0, w])
-      .padding(0.11);
-    const y = d3.scaleLinear().domain([0, 110]).range([h, 0]);
+      .padding(0.14);
+    const y = d3.scaleLinear().domain([0, 112]).range([h, 0]);
     gridY(g, y, w, 5, (d) => d + "%");
 
+    // Clean 5-item legend (no overloaded colors)
     const leg = [
-      ["只回位不修", c.neutral, 0],
-      ["VLA 自关 / 空等", c.fail, 100],
-      ["等撞了再修", c.body, 226],
-      ["我们（事前清障）", c.good, 326],
-      ["理想真值上界", c.world, 464],
+      ["只回位", c.neutral, 0],
+      ["等撞了再修", c.body, 74],
+      ["安慰剂空等", c.fail, 172],
+      ["我们 (事前清障)", c.good, 270],
+      ["特权世界复位 (Oracle)", c.world, 396],
     ];
-    const lg = svg.append("g").attr("transform", `translate(${m.l},18)`);
+    const lg = svg.append("g").attr("transform", `translate(${m.l},14)`);
     leg.forEach(([t, col, lx]) => {
       lg.append("rect").attr("x", lx).attr("y", -6).attr("width", 12).attr("height", 10).attr("rx", 2.5).attr("fill", col);
       lg.append("text")
@@ -1622,16 +1718,63 @@
         .attr("y", 0)
         .attr("dy", "0.35em")
         .attr("fill", c.ink2)
-        .attr("font-size", 12)
+        .attr("font-size", 11.8)
         .text(t);
     });
+
+    // Subtle zone backgrounds & divider between Articulated Drawer (group 0) and Free Objects (groups 1–2)
+    const g0x = x0(groups[0].g),
+      g1x = x0(groups[1].g),
+      g2x = x0(groups[2].g),
+      bw0 = x0.bandwidth();
+    const xDiv = (g0x + bw0 + g1x) / 2;
+    g.append("rect")
+      .attr("x", g0x - 8)
+      .attr("y", -22)
+      .attr("width", bw0 + 16)
+      .attr("height", h + 22)
+      .attr("rx", 8)
+      .attr("fill", c.body)
+      .attr("fill-opacity", 0.045);
+    g.append("rect")
+      .attr("x", g1x - 8)
+      .attr("y", -22)
+      .attr("width", g2x + bw0 - g1x + 16)
+      .attr("height", h + 22)
+      .attr("rx", 8)
+      .attr("fill", c.good)
+      .attr("fill-opacity", 0.045);
+    g.append("line")
+      .attr("x1", xDiv)
+      .attr("x2", xDiv)
+      .attr("y1", -22)
+      .attr("y2", h)
+      .attr("stroke", c.line2)
+      .attr("stroke-width", 1.3)
+      .attr("stroke-dasharray", "4 3");
+    g.append("text")
+      .attr("x", g0x + bw0 / 2)
+      .attr("y", -8)
+      .attr("text-anchor", "middle")
+      .attr("fill", c.body)
+      .attr("font-size", 11.8)
+      .attr("font-weight", 700)
+      .text("铰接抽屉 · 事前 vs. 事后");
+    g.append("text")
+      .attr("x", (g1x + g2x + bw0) / 2)
+      .attr("y", -8)
+      .attr("text-anchor", "middle")
+      .attr("fill", c.good)
+      .attr("font-size", 11.8)
+      .attr("font-weight", 700)
+      .text("自由物体 FREE · 清障 vs. 安慰剂空等");
 
     groups.forEach((grp, gi) => {
       const x1 = d3
         .scaleBand()
         .domain(grp.bars.map((d) => d.k))
-        .range([0, x0.bandwidth()])
-        .padding(0.14);
+        .range([0, bw0])
+        .padding(0.16);
       const gg = g.append("g").attr("transform", `translate(${x0(grp.g)},0)`);
       const b = gg
         .selectAll("path")
@@ -1641,7 +1784,7 @@
         .attr("fill", (d) => d.col)
         .attr("d", (d) => barPath(x1(d.k), h, x1.bandwidth(), 0, 3.5));
       b.transition()
-        .delay((d, i) => T(140 + gi * 90 + i * 50))
+        .delay((d, i) => T(140 + gi * 100 + i * 50))
         .duration(T(680))
         .ease(EASE)
         .attrTween("d", (d) => (t) => {
@@ -1654,20 +1797,25 @@
         .enter()
         .append("text")
         .attr("x", (d) => x1(d.k) + x1.bandwidth() / 2)
-        .attr("y", (d, i) => y(Math.max(d.v, 2)) - (grp.bars.length === 4 && i % 2 === 1 && Math.abs(d.v - grp.bars[i - 1].v) < 8 ? 16 : 6))
+        .attr("y", (d) => y(d.v) - 5)
         .attr("text-anchor", "middle")
         .attr("fill", (d) => (d.col === c.good ? c.good : c.ink2))
-        .attr("font-size", 10.5)
-        .attr("font-weight", (d) => (d.col === c.good ? 700 : 400))
-        .text((d) => (d.v < 10 || d.v === 98.6 ? d.v.toFixed(1) + "%" : Math.round(d.v) + "%"));
-      fadeIn(vt, T(650 + gi * 90));
-      hover(b, (d) => `<b>${grp.g.replace("\n", " · ")}</b><br>${d.k}：<b>${d.v.toFixed(1)}%</b>${d.note ? "（" + d.note + "）" : ""}`);
+        .attr("font-size", 11.2)
+        .attr("font-weight", (d) => (d.col === c.good ? 700 : 500))
+        .text((d) => d.v.toFixed(1) + "%");
+      fadeIn(vt, T(650 + gi * 100));
+      hover(
+        b,
+        (d) =>
+          `<b>${grp.g.replace("\n", " · ")}</b><br>${d.k}：<b>${d.v.toFixed(1)}%</b>${d.note ? '<br><span class="tip-m">' + d.note + "</span>" : ""}`
+      );
       grp.g.split("\n").forEach((line, li) => {
         g.append("text")
-          .attr("x", x0(grp.g) + x0.bandwidth() / 2)
-          .attr("y", h + 20 + li * 16)
+          .attr("x", x0(grp.g) + bw0 / 2)
+          .attr("y", h + 18 + li * 15)
           .attr("text-anchor", "middle")
           .attr("fill", li === 0 ? c.ink : c.muted)
+          .attr("font-weight", li === 0 ? 600 : 400)
           .attr("font-size", li === 0 ? 13 : 11.5)
           .text(line);
       });
@@ -1779,12 +1927,40 @@
   charts.rq4_latency = function (el) {
     const c = C(),
       W = 680,
-      H = 330,
-      m = { l: 196, r: 122, t: 54, b: 48 };
+      H = 312,
+      m = { l: 210, r: 142, t: 48, b: 44 };
     const rows = [
-      { k: "纯 LLM Agent（无工具）", total: 949.9, llm: 482.9, vlm: 395.3, tool: 0.0, robot: 71.7, badge: "基准 · 15.8 分钟" },
-      { k: "+ RGB-D（每步问 LLM）", total: 406.0, llm: 354.2, vlm: 5.5, tool: 1.0, robot: 45.3, badge: "2.34× 提速" },
-      { k: "+ RGB-D + Gating", total: 169.5, llm: 125.1, vlm: 0.0, tool: 0.9, robot: 43.5, badge: "5.60× 提速 · 88/88", hi: true },
+      {
+        k: "纯 Agent（靠 VLM 看图）",
+        sub: "无 3D 工具 · 每缝 3 图 VLM 盲猜",
+        total: 949.9,
+        llm: 482.9,
+        vlm: 395.3,
+        tool: 0.0,
+        robot: 71.7,
+        badge: "基准 · 15.8 分钟",
+      },
+      {
+        k: "+ 3D RGB-D 体检（每步问）",
+        sub: "0.35s 几何报告取代 VLM 看图",
+        total: 406.0,
+        llm: 354.2,
+        vlm: 5.5,
+        tool: 1.0,
+        robot: 45.3,
+        badge: "2.34× · VLM 395→5.5s",
+      },
+      {
+        k: "+ 3D RGB-D + Gating",
+        sub: "仅 12.2% 撞车接缝唤醒 LLM",
+        total: 169.5,
+        llm: 125.1,
+        vlm: 0.0,
+        tool: 0.9,
+        robot: 43.5,
+        badge: "5.60× · 88/88 全更快",
+        hi: true,
+      },
     ];
     const segs = [
       { k: "llm", label: "LLM 思考等待", col: c.warn },
@@ -1801,11 +1977,11 @@
       .scaleBand()
       .domain(rows.map((d) => d.k))
       .range([0, h])
-      .padding(0.38);
+      .padding(0.36);
     gridX(g, x, h, 5, (d) => d + " s");
 
-    const legX = [0, 114, 228, 376];
-    const lg = svg.append("g").attr("transform", `translate(${m.l - 12},18)`);
+    const legX = [0, 112, 224, 368];
+    const lg = svg.append("g").attr("transform", `translate(${m.l - 12},16)`);
     segs.forEach((s, i) => {
       lg.append("rect").attr("x", legX[i]).attr("y", -6).attr("width", 13).attr("height", 11).attr("rx", 2.5).attr("fill", s.col);
       lg.append("text")
@@ -1813,22 +1989,33 @@
         .attr("y", 0)
         .attr("dy", "0.35em")
         .attr("fill", c.ink2)
-        .attr("font-size", 12.5)
+        .attr("font-size", 12.2)
         .text(s.label);
     });
 
-    g.selectAll(".l")
+    const lab = g
+      .selectAll(".l")
       .data(rows)
       .enter()
+      .append("g")
+      .attr("transform", (d) => `translate(-12,${y(d.k) + y.bandwidth() / 2})`);
+    lab
       .append("text")
-      .attr("x", -12)
-      .attr("y", (d) => y(d.k) + y.bandwidth() / 2)
+      .attr("y", -6)
       .attr("dy", "0.35em")
       .attr("text-anchor", "end")
       .attr("fill", (d) => (d.hi ? c.good : c.ink))
-      .attr("font-weight", (d) => (d.hi ? 700 : 400))
-      .attr("font-size", 14.5)
+      .attr("font-weight", (d) => (d.hi ? 700 : 600))
+      .attr("font-size", 14)
       .text((d) => d.k);
+    lab
+      .append("text")
+      .attr("y", 11)
+      .attr("dy", "0.35em")
+      .attr("text-anchor", "end")
+      .attr("fill", c.muted)
+      .attr("font-size", 11.2)
+      .text((d) => d.sub);
 
     rows.forEach((r, ri) => {
       let cur = 0;
@@ -1871,27 +2058,27 @@
         .attr("y", y.bandwidth() / 2 - 6)
         .attr("dy", "0.35em")
         .attr("fill", r.hi ? c.good : c.ink)
-        .attr("font-size", 17.5)
+        .attr("font-size", 17)
         .attr("font-weight", 700)
         .text(`${Math.round(r.total)} s`);
       txt
         .append("text")
         .attr("x", x(r.total) + 10)
-        .attr("y", y.bandwidth() / 2 + 13)
+        .attr("y", y.bandwidth() / 2 + 12)
         .attr("dy", "0.35em")
         .attr("fill", r.hi ? c.good : c.muted)
-        .attr("font-size", 12.5)
+        .attr("font-size", 12)
         .attr("font-weight", r.hi ? 600 : 400)
         .text(r.badge);
       fadeIn(txt, T(560 + ri * 150));
     });
     g.append("text")
       .attr("x", w / 2)
-      .attr("y", h + 38)
+      .attr("y", h + 35)
       .attr("text-anchor", "middle")
       .attr("fill", c.muted)
-      .attr("font-size", 13)
-      .text("单条 3–4 步长链真实总耗时（秒，同一组 88 条任务对比）");
+      .attr("font-size", 12.5)
+      .text("单条 3–4 步长链冷等价总耗时（秒，三组同成功配对集 n=88）");
   };
 
   /* ---------- BOSS-44 cross-benchmark & policy transfer (compact for video pairing) ---------- */

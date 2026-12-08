@@ -1212,7 +1212,22 @@
         font-variant-numeric: lining-nums tabular-nums;
         transition:
           background 0.25s,
-          color 0.25s;
+          color 0.25s,
+          transform 0.25s var(--ease);
+      }
+      .eq3-badge.pop {
+        animation: eq3Pop 0.42s var(--ease);
+      }
+      @keyframes eq3Pop {
+        0% {
+          transform: scale(0.86);
+        }
+        55% {
+          transform: scale(1.14);
+        }
+        100% {
+          transform: scale(1);
+        }
       }
       .eq3-badge.ok {
         background: var(--good-soft);
@@ -1242,6 +1257,437 @@
         width: auto;
         vertical-align: -0.22em;
         margin: 0 2px;
+      }
+      /* Publication-grade LaTeX formula boxes for Method slides (P20, P21, P23) */
+      .latex-box {
+        position: relative;
+        background: var(--paper-2);
+        border: 1px solid var(--line-2);
+        border-radius: 10px;
+        padding: 9px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .latex-box.white {
+        background: #ffffff;
+      }
+      .latex-box img.math-svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        user-select: none;
+      }
+      .latex-box .eq-num {
+        position: absolute;
+        right: 11px;
+        top: 7px;
+        font-size: 11.5px;
+        color: var(--muted);
+        letter-spacing: 0.03em;
+      }
+      .m-step {
+        display: flex;
+        gap: 9px;
+        align-items: baseline;
+        font-size: 15px;
+        line-height: 1.46;
+        color: var(--ink-2);
+      }
+      .m-step .m-dot {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .mode-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14.8px;
+      }
+      .mode-tbl th {
+        text-align: left;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+        border-bottom: 1.5px solid var(--ink-2);
+        padding: 6px 10px;
+      }
+      .mode-tbl td {
+        border-bottom: 1px solid var(--line);
+        padding: 7.5px 10px;
+        color: var(--ink-2);
+        line-height: 1.38;
+        vertical-align: middle;
+      }
+      .mode-tbl tr.us td {
+        background: color-mix(in srgb, var(--c-good) 10%, transparent);
+        color: var(--ink);
+        font-weight: 500;
+        border-bottom-color: color-mix(in srgb, var(--c-good) 38%, transparent);
+      }
+      /* Animated Formula Spotlight Callouts (P20) */
+      .eq-pin-box {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+        line-height: 0;
+      }
+      .eq-hl {
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        border-radius: 7px;
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.92);
+        transition:
+          opacity 0.35s var(--ease),
+          transform 0.38s var(--ease);
+        z-index: 12;
+      }
+      .eq-hl.on {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .eq-hl.good {
+        background: rgba(95, 125, 58, 0.14);
+        border: 2px solid var(--c-good);
+        box-shadow: 0 0 0 4px rgba(95, 125, 58, 0.12);
+      }
+      .eq-hl.world {
+        background: rgba(198, 97, 63, 0.13);
+        border: 2px solid var(--c-world);
+        box-shadow: 0 0 0 4px rgba(198, 97, 63, 0.12);
+      }
+      .eq-hl.body {
+        background: rgba(63, 123, 191, 0.13);
+        border: 2px solid var(--c-body);
+        box-shadow: 0 0 0 4px rgba(63, 123, 191, 0.12);
+      }
+      .eq-hl.on {
+        animation: eqPulse 2s ease-in-out infinite;
+      }
+      @keyframes eqPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 3px rgba(0, 0, 0, 0);
+        }
+        50% {
+          box-shadow: 0 0 0 6px rgba(198, 97, 63, 0.16);
+        }
+      }
+      .eq-hl.good.on {
+        animation: eqPulseG 2s ease-in-out infinite;
+      }
+      @keyframes eqPulseG {
+        0%,
+        100% {
+          box-shadow: 0 0 0 3px rgba(95, 125, 58, 0.08);
+        }
+        50% {
+          box-shadow: 0 0 0 7px rgba(95, 125, 58, 0.22);
+        }
+      }
+      .eq-hl.body.on {
+        animation: eqPulseB 2s ease-in-out infinite;
+      }
+      @keyframes eqPulseB {
+        0%,
+        100% {
+          box-shadow: 0 0 0 3px rgba(63, 123, 191, 0.08);
+        }
+        50% {
+          box-shadow: 0 0 0 7px rgba(63, 123, 191, 0.22);
+        }
+      }
+      .eq-callout {
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 11px);
+        transform: translateX(-50%) translateY(6px);
+        white-space: nowrap;
+        padding: 5px 12px;
+        border-radius: 99px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #fff;
+        box-shadow: 0 8px 20px -6px rgba(31, 30, 27, 0.36);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.35s var(--ease),
+          transform 0.42s var(--ease);
+        z-index: 20;
+      }
+      .eq-hl.on .eq-callout {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .eq-callout::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        transform: translateX(-50%);
+        border: 6px solid transparent;
+      }
+      .eq-callout.align-left {
+        left: 0;
+        transform: translateX(0) translateY(6px);
+      }
+      .eq-hl.on .eq-callout.align-left {
+        transform: translateX(0) translateY(0);
+      }
+      .eq-callout.align-left::after {
+        left: 22px;
+        transform: none;
+      }
+      .eq-callout.align-right {
+        left: auto;
+        right: 0;
+        transform: translateX(0) translateY(6px);
+      }
+      .eq-hl.on .eq-callout.align-right {
+        transform: translateX(0) translateY(0);
+      }
+      .eq-callout.align-right::after {
+        left: auto;
+        right: 24px;
+        transform: none;
+      }
+      .eq-callout.below {
+        bottom: auto;
+        top: calc(100% + 11px);
+        transform: translateX(-50%) translateY(-6px);
+      }
+      .eq-hl.on .eq-callout.below {
+        transform: translateX(-50%) translateY(0);
+      }
+      .eq-callout.below::after {
+        top: auto;
+        bottom: 100%;
+      }
+      .eq-callout.align-right.below {
+        transform: translateX(0) translateY(-6px);
+      }
+      .eq-hl.on .eq-callout.align-right.below {
+        transform: translateX(0) translateY(0);
+      }
+      .eq-hl.good .eq-callout {
+        background: #4a6b29;
+      }
+      .eq-hl.good .eq-callout::after {
+        border-top-color: #4a6b29;
+      }
+      .eq-hl.good .eq-callout.below::after {
+        border-top-color: transparent;
+        border-bottom-color: #4a6b29;
+      }
+      .eq-hl.world .eq-callout {
+        background: #b8492a;
+      }
+      .eq-hl.world .eq-callout::after {
+        border-top-color: #b8492a;
+      }
+      .eq-hl.world .eq-callout.below::after {
+        border-top-color: transparent;
+        border-bottom-color: #b8492a;
+      }
+      .eq-hl.body .eq-callout {
+        background: #2e6eb5;
+      }
+      .eq-hl.body .eq-callout::after {
+        border-top-color: #2e6eb5;
+      }
+      .eq-hl.body .eq-callout.below::after {
+        border-top-color: transparent;
+        border-bottom-color: #2e6eb5;
+      }
+      .p20-card {
+        transition:
+          opacity 0.35s var(--ease),
+          box-shadow 0.35s var(--ease);
+      }
+      .p20-card.dim {
+        opacity: 0.48;
+      }
+      .p20-card.lit {
+        box-shadow: 0 10px 28px -14px rgba(60, 40, 20, 0.42);
+      }
+      .p20-svg-step {
+        transition:
+          filter 0.35s var(--ease),
+          opacity 0.35s var(--ease);
+      }
+      .p20-svg-step.lit {
+        filter: drop-shadow(0 0 8px rgba(198, 97, 63, 0.4));
+      }
+      .p20-svg-step.lit-b {
+        filter: drop-shadow(0 0 8px rgba(63, 123, 191, 0.42));
+      }
+      .p20-svg-step.lit-g {
+        filter: drop-shadow(0 0 8px rgba(95, 125, 58, 0.44));
+      }
+      .eq-pin-inline {
+        position: relative;
+        display: inline-block;
+        padding: 0 3px;
+        border-radius: 5px;
+      }
+      .eq-pin-inline .eq-hl {
+        top: -2px;
+        bottom: -2px;
+        left: -3px;
+        right: -3px;
+        width: auto;
+      }
+      .eq-callout.auroc-pos {
+        left: 50%;
+        transform: translateX(-66%) translateY(6px);
+      }
+      .eq-hl.on .eq-callout.auroc-pos {
+        transform: translateX(-66%) translateY(0);
+      }
+      /* P22 Interactive 4-Step RGB-D Pipeline Flowchart */
+      .rgbd-flow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        max-width: 1080px;
+        margin: 3px auto 8px;
+      }
+      .rgbd-node {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        border: 1.5px solid var(--line-2);
+        background: var(--card);
+        color: var(--ink);
+        text-align: left;
+        cursor: pointer;
+        font-family: var(--f-serif);
+        transition:
+          border-color 0.24s,
+          background 0.24s,
+          box-shadow 0.24s,
+          transform 0.24s;
+      }
+      .rgbd-node:hover {
+        border-color: color-mix(in srgb, var(--nc) 65%, transparent);
+      }
+      .rgbd-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 99px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: var(--nc);
+        background: color-mix(in srgb, var(--nc) 12%, transparent);
+        border: 1.3px solid color-mix(in srgb, var(--nc) 38%, transparent);
+        transition:
+          background 0.24s,
+          color 0.24s;
+      }
+      .rgbd-meta {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .rgbd-t {
+        font-size: 13.8px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .rgbd-sub {
+        font-size: 11.4px;
+        line-height: 1.25;
+        color: var(--muted);
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .rgbd-node[aria-pressed="true"] {
+        border-color: var(--nc);
+        background: color-mix(in srgb, var(--nc) 9%, #ffffff);
+        box-shadow: 0 7px 20px -9px color-mix(in srgb, var(--nc) 62%, transparent);
+        transform: translateY(-1px);
+      }
+      .rgbd-node[aria-pressed="true"] .rgbd-num {
+        background: var(--nc);
+        color: #ffffff;
+        border-color: var(--nc);
+      }
+      .rgbd-node[aria-pressed="true"] .rgbd-t {
+        color: var(--nc);
+      }
+      .rgbd-node[aria-pressed="true"] .rgbd-sub {
+        color: var(--ink-2);
+      }
+      .rgbd-arrow {
+        width: 26px;
+        height: 18px;
+        flex-shrink: 0;
+        color: #b8b1a3;
+        transition:
+          color 0.24s,
+          transform 0.24s;
+      }
+      .rgbd-arrow.lit {
+        color: var(--ac);
+        transform: translateX(1px);
+      }
+      .eq-callout.auroc-pos::after {
+        left: 66%;
+      }
+      /* Research-question opening banner for Experiment slides (P25-P30) */
+      .rq-q {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 2px 0 6px;
+        padding: 3px 12px 3px 4px;
+        background: var(--paper-2);
+        border: 1px solid var(--line-2);
+        border-radius: 99px;
+        font-size: 14.5px;
+        color: var(--ink-2);
+        line-height: 1.38;
+      }
+      .rq-q .rq-pill {
+        flex-shrink: 0;
+        background: var(--clay);
+        color: #fff;
+        font-size: 11.8px;
+        font-weight: 700;
+        padding: 1px 9px;
+        border-radius: 99px;
+        letter-spacing: 0.04em;
+      }
+      .rq-q b {
+        color: var(--ink);
+        font-weight: 600;
       }
       @media (prefers-reduced-motion: reduce) {
         .ds-svg .pulse-ring,
@@ -1321,7 +1767,7 @@
         <section class="divider" data-part="I · Introduction">
           <div class="roman enter">I</div>
           <h2 class="enter" style="--d: 90">Introduction &amp; Motivation</h2>
-          <p class="enter" style="--d: 180">从两条热门趋势出发，以 3D 结构先验集两家之长，直面技能组合的接缝鸿沟。</p>
+          <p class="enter" style="--d: 180">从端到端组合瓶颈直面 Compositional Gap，再以 3D 结构先验集 VLA 与 Code 两家之长。</p>
           <div class="rule enter" style="--d: 250"></div>
         </section>
 
@@ -1391,7 +1837,364 @@
           </aside>
         </section>
 
-        <!-- ==================== S04: TREND 2 — AGENTIC ROBOTICS ==================== -->
+        <!-- ==================== S04: COMBINATORIAL EXPLOSION ==================== -->
+        <section class="vc" data-part="I · Introduction">
+          <div class="eyebrow">Motivation · 组合泛化</div>
+          <h2>长程任务数不过来，端到端模型只能背模板</h2>
+          <div class="grid g-55 mt">
+            <div class="card enter" data-chart="combo">
+              <div class="grid g2" style="gap: 16px">
+                <label class="small" for="combo-n"
+                  >技能库：<b class="num" id="combo-n-v">10</b> 个原子技能<br /><input
+                    id="combo-n"
+                    type="range"
+                    min="4"
+                    max="40"
+                    value="10"
+                    style="width: 100%"
+                /></label>
+                <label class="small" for="combo-l"
+                  >任务长度：<b class="num" id="combo-l-v">4</b> 步<br /><input
+                    id="combo-l"
+                    type="range"
+                    min="1"
+                    max="8"
+                    value="4"
+                    style="width: 100%"
+                /></label>
+              </div>
+              <div class="combo-out mt-s">
+                <div class="grid g2" style="gap: 16px">
+                  <div>
+                    <div class="big num t-clay combo-task" style="font-size: 46px">5,040</div>
+                    <div class="small">种不同长程任务<br /><span class="tiny">端到端需逐一录演示</span></div>
+                  </div>
+                  <div>
+                    <div class="big num t-good combo-skill" style="font-size: 46px">10</div>
+                    <div class="small">个原子技能<br /><span class="tiny">其余靠组合覆盖</span></div>
+                  </div>
+                </div>
+                <div class="combo-bar chart mt-s"></div>
+              </div>
+            </div>
+            <div class="enter" style="--d: 160">
+              <div class="chart-title">端到端模型换个组合即失效（RoboCombine）</div>
+              <div class="chart" data-chart="e2e" data-label="见过与没见过的组合成功率对比"></div>
+              <p class="small mt-s">仅靠完整长程演示训练：见过的序列 <b>40.0%</b>，换成<b>新组合</b>暴跌至 <b>7.7%</b>。</p>
+            </div>
+          </div>
+          <p class="takeaway mt fragment">因此，用 <b>LLM Agent 编排冻结 VLA 技能库</b>（Agentic Composition）成为主流范式——只需线性成本 O(n)。</p>
+          <aside class="notes">
+            拖滑块演示：10 个原子技能拼 4 步就有 5040 种有序排列，且中间世界状态各不相同。端到端演示无法穷举，RoboCombine 也证明换组合后掉到
+            7.7%。因此自然走向 Agentic Composition——但把单个 98% 的冻结技能串起来，真这么简单吗？来看下一页实测。
+          </aside>
+        </section>
+
+        <!-- ==================== S05: COMPOSITIONAL GAP PHENOMENON ==================== -->
+        <section class="vc" data-part="I · Introduction">
+          <div class="eyebrow">Phenomenon · Compositional Gap</div>
+          <h2>单独 98%，串起来就垮：Done ≠ Ready</h2>
+          <div class="grid g-46 mt">
+            <div class="enter">
+              <div class="chart" data-chart="gap" data-label="单独执行、直接串联与回位后的成功率"></div>
+              <p class="tiny mt-xs">LIBERO-Goal · 冻结 π<sub>0.5</sub> · 64 任务对 × 10 交接态（640 态）</p>
+            </div>
+            <div class="enter" style="--d: 160">
+              <div class="chart-title">每个接缝打一次折：多步长链的连乘衰变</div>
+              <div class="chart" data-chart="compound" data-label="多步连乘整链成功率"></div>
+            </div>
+          </div>
+          <p class="takeaway mt fragment">
+            即便先让手臂回位（Re-homing），仍残余 <b>15.2 点</b>缺口；5 步长链里连乘只剩 <b>46%</b>——前序“做完”不等于后继“就绪”。
+          </p>
+          <aside class="notes">
+            注意我们不拿直接串联 14.2% 当稻草人：手臂回位是工程标配，可把成功率拉到 82.8%。但剩下的 15.2 点顽固缺口，在长程链里会被指数放大。
+          </aside>
+        </section>
+
+        <!-- ==================== S06: DISTRIBUTION SHIFT & DAGGER INTUITION ==================== -->
+        <section class="vc" data-part="I · Introduction">
+          <div class="eyebrow">Mechanism Intuition · Start-State Distribution Shift（类 DAgger）</div>
+          <h2>为什么会垮？起步落出策略训练管线，误差级联发散</h2>
+          <div class="grid mt-xs" style="grid-template-columns: 1.42fr 0.58fr; gap: 18px; align-items: stretch">
+            <div class="ds-card enter" id="stage-ds" data-ds-stage="0">
+              <svg
+                class="dg ds-svg"
+                viewBox="0 0 740 416"
+                width="100%"
+                role="img"
+                aria-label="策略训练数据管线、起步分布偏移（类 DAgger）与物理清障恢复原理图"
+              >
+                <defs>
+                  <linearGradient id="g-tube" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5F7D3A" stop-opacity=".22" />
+                    <stop offset="55%" stop-color="#5F7D3A" stop-opacity=".14" />
+                    <stop offset="100%" stop-color="#5F7D3A" stop-opacity=".22" />
+                  </linearGradient>
+                  <linearGradient id="g-core" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5F7D3A" stop-opacity=".20" />
+                    <stop offset="100%" stop-color="#5F7D3A" stop-opacity=".14" />
+                  </linearGradient>
+                  <linearGradient id="g-bell" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5F7D3A" stop-opacity=".36" />
+                    <stop offset="100%" stop-color="#5F7D3A" stop-opacity=".08" />
+                  </linearGradient>
+                  <linearGradient id="g-ood" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#A63D2F" stop-opacity=".20" />
+                    <stop offset="100%" stop-color="#A63D2F" stop-opacity=".02" />
+                  </linearGradient>
+                  <marker id="ar-ds-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#8A867B" />
+                  </marker>
+                  <marker id="ar-ds-ood" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#A63D2F" />
+                  </marker>
+                  <marker id="ar-ds-body" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#3F7BBF" />
+                  </marker>
+                  <marker id="ar-ds-world" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#C6613F" />
+                  </marker>
+                  <marker id="ar-ds-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#5F7D3A" />
+                  </marker>
+                  <path id="ds-flow-1" d="M 96 258 C 210 212, 330 206, 455 224 C 545 236, 610 236, 666 234" />
+                  <path id="ds-flow-2" d="M 96 276 C 210 234, 330 228, 455 242 C 545 250, 610 250, 666 248" />
+                  <path id="ds-flow-3" d="M 96 294 C 210 258, 330 252, 455 260 C 545 264, 610 264, 666 262" />
+                  <path id="ds-ood-center" d="M 96 92 C 165 90, 232 78, 326 56" />
+                </defs>
+
+                <!-- Subtle coordinate grid & OOD band -->
+                <rect x="96" y="28" width="576" height="146" fill="#A63D2F" fill-opacity=".035" rx="6" />
+                <text x="664" y="45" text-anchor="end" style="font-size: 11.5px; fill: #a63d2f; opacity: 0.78; letter-spacing: 0.04em">
+                  OOD 状态空间（Out-of-Distribution）
+                </text>
+                <g stroke="#E6E2D7" stroke-width="0.8" stroke-dasharray="3 4">
+                  <line x1="210" y1="28" x2="210" y2="378" />
+                  <line x1="330" y1="28" x2="330" y2="378" />
+                  <line x1="450" y1="28" x2="450" y2="378" />
+                  <line x1="570" y1="28" x2="570" y2="378" />
+                </g>
+
+                <!-- Axes -->
+                <line x1="96" y1="378" x2="96" y2="24" stroke="#8A867B" stroke-width="1.3" marker-end="url(#ar-ds-axis)" />
+                <line x1="96" y1="378" x2="692" y2="378" stroke="#8A867B" stroke-width="1.3" marker-end="url(#ar-ds-axis)" />
+                <text x="86" y="24" text-anchor="end" class="m" style="font-size: 12.5px">状态空间 𝓢</text>
+                <text x="96" y="399" text-anchor="middle" class="s" style="font-size: 12.5px">t = 0（起步）</text>
+                <text x="394" y="399" text-anchor="middle" class="m" style="font-size: 12.5px">技能 B 执行进度 t →</text>
+                <text x="668" y="399" text-anchor="middle" class="s" style="font-size: 12.5px">t = T（目标）</text>
+
+                <!-- STAGE 1: Training Start Distribution p_train(s_0) & Valid Support Tube -->
+                <g id="ds-layer-tube" class="ds-layer">
+                  <!-- Vertical Gaussian density curve p_train(s0) along t=0 -->
+                  <path d="M 96 202 C 96 232, 34 244, 34 276 C 34 308, 96 320, 96 350 Z" fill="url(#g-bell)" stroke="#5F7D3A" stroke-width="1.7" />
+                  <line x1="96" y1="226" x2="96" y2="326" stroke="#5F7D3A" stroke-width="4.5" stroke-linecap="round" />
+                  <text x="64" y="279" text-anchor="middle" style="font-size: 12px; font-weight: 600; fill: #3e5423">
+                    p
+                    <tspan dy="3" font-size="9">train</tspan>
+                    <tspan dy="-3">(s</tspan>
+                    <tspan dy="3" font-size="9">0</tspan>
+                    <tspan dy="-3">)</tspan>
+                  </text>
+                  <text x="50" y="366" text-anchor="middle" class="s" style="font-size: 11.5px; fill: #5f7d3a">训练起步分布</text>
+
+                  <!-- Outer & inner trajectory manifold tube -->
+                  <path
+                    d="M 96 226 C 210 176, 330 170, 455 190 C 545 204, 610 206, 668 204 L 668 290 C 610 292, 545 294, 455 292 C 330 288, 210 296, 96 328 Z"
+                    fill="url(#g-tube)"
+                    stroke="#5F7D3A"
+                    stroke-opacity=".35"
+                    stroke-width="1.2"
+                  />
+                  <path
+                    d="M 96 248 C 210 202, 330 196, 455 214 C 545 226, 610 228, 668 226 L 668 270 C 610 270, 545 270, 455 268 C 330 264, 210 270, 96 304 Z"
+                    fill="url(#g-core)"
+                  />
+
+                  <!-- Demonstration trajectories + inline animateMotion data-flow particles -->
+                  <g fill="none" stroke="#5F7D3A" stroke-width="1.35" opacity=".62">
+                    <use href="#ds-flow-1" />
+                    <use href="#ds-flow-2" stroke-width="1.8" opacity=".82" />
+                    <use href="#ds-flow-3" />
+                    <path d="M 96 240 C 210 192, 330 186, 455 206 C 545 219, 610 220, 666 218" opacity=".42" />
+                    <path d="M 96 310 C 210 276, 330 270, 455 276 C 545 280, 610 279, 666 278" opacity=".42" />
+                  </g>
+                  <g id="ds-tube-pulses" fill="#5F7D3A">
+                    <circle r="3.8" class="ds-bead ds-bead-1" style="--dur: 3.4s; --del: -0.6s" />
+                    <circle r="3.8" class="ds-bead ds-bead-1" style="--dur: 3.4s; --del: -2.3s" />
+                    <circle r="4.3" class="ds-bead ds-bead-2" style="--dur: 3s; --del: -1.3s" />
+                    <circle r="4.3" class="ds-bead ds-bead-2" style="--dur: 3s; --del: -2.8s" />
+                    <circle r="3.8" class="ds-bead ds-bead-3" style="--dur: 3.7s; --del: -1.9s" />
+                  </g>
+
+                  <!-- Goal pill & Tube caption -->
+                  <rect x="662" y="220" width="70" height="56" rx="12" fill="#EEF3E7" stroke="#5F7D3A" stroke-width="1.6" />
+                  <text x="697" y="244" text-anchor="middle" style="font-size: 13.5px; font-weight: 600; fill: #5f7d3a">✓ Goal</text>
+                  <text x="697" y="264" text-anchor="middle" class="num" style="font-size: 13px; fill: #5f7d3a">98%</text>
+                  <text x="110" y="346" text-anchor="start" style="font-size: 13px; font-weight: 500; fill: #5f7d3a">
+                    技能 B 的训练数据支持管线（In-Distribution Manifold）
+                  </text>
+                </g>
+
+                <!-- STAGE 2: Start-State OOD Shift & DAgger-style Compounding Divergence -->
+                <g id="ds-layer-ood" class="ds-layer">
+                  <!-- Compounding divergence cone -->
+                  <path d="M 96 92 C 170 84, 240 62, 336 38 L 320 124 C 232 114, 165 104, 96 92 Z" fill="url(#g-ood)" />
+                  <g fill="none" stroke="#A63D2F">
+                    <path d="M 96 92 C 170 84, 240 62, 332 40" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55" />
+                    <path d="M 96 92 C 165 102, 232 114, 316 120" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55" />
+                    <use href="#ds-ood-center" class="flow" stroke-width="2.4" marker-end="url(#ar-ds-ood)" />
+                  </g>
+                  <circle r="4.0" fill="#A63D2F" class="ds-bead ds-bead-ood" style="--dur: 2s; --del: -0.8s" />
+
+                  <!-- Pulsing OOD start node -->
+                  <circle cx="96" cy="92" r="10" fill="none" stroke="#A63D2F" stroke-width="1.6" class="pulse-ring" />
+                  <circle cx="96" cy="92" r="7.5" fill="#A63D2F" stroke="#fff" stroke-width="1.8" />
+                  <rect x="110" y="99" width="166" height="40" rx="8" fill="#FFF8F6" stroke="#A63D2F" stroke-opacity=".42" stroke-width="1" />
+                  <text x="118" y="116" style="font-size: 12.5px; font-weight: 600; fill: #a63d2f">s₀(A→B) ∉ supp(p_train)</text>
+                  <text x="118" y="132" class="s" style="font-size: 11.5px">前序终点：手臂停在异位</text>
+
+                  <!-- Divergence verdict badge -->
+                  <rect x="218" y="34" width="160" height="42" rx="8" fill="#FFF8F6" stroke="#A63D2F" stroke-width="1.2" />
+                  <text x="298" y="52" text-anchor="middle" style="font-size: 12.5px; font-weight: 600; fill: #a63d2f">✗ 误差级联发散 · 14.2%</text>
+                  <text x="298" y="68" text-anchor="middle" class="s" style="font-size: 11px">类 DAgger 协变量偏移</text>
+                </g>
+
+                <!-- STAGE 3: Body Re-homing Arc + Mid-Tube Physical Collision -->
+                <g id="ds-layer-homing" class="ds-layer">
+                  <path
+                    d="M 96 102 C 122 146, 122 216, 100 264"
+                    fill="none"
+                    stroke="#3F7BBF"
+                    stroke-width="2.6"
+                    stroke-dasharray="6 4"
+                    marker-end="url(#ar-ds-body)"
+                  />
+                  <circle cx="96" cy="276" r="6" fill="#3F7BBF" stroke="#fff" stroke-width="1.6" />
+                  <rect x="122" y="160" width="128" height="36" rx="8" fill="#EBF2FA" stroke="#3F7BBF" stroke-width="1.2" />
+                  <text x="186" y="176" text-anchor="middle" style="font-size: 12.5px; font-weight: 600; fill: #3f7bbf">Body 回位 → 82.8%</text>
+                  <text x="186" y="191" text-anchor="middle" class="s" style="font-size: 10.5px">拉回训练起步分布入口</text>
+                </g>
+
+                <!-- Mid-tube Obstacle (transitions upward in Stage 4) + Ghost + Collision Deflection -->
+                <g id="ds-layer-ghost" class="ds-layer">
+                  <rect
+                    x="400"
+                    y="182"
+                    width="102"
+                    height="58"
+                    rx="8"
+                    fill="none"
+                    stroke="#C6613F"
+                    stroke-width="1.6"
+                    stroke-dasharray="5 4"
+                    opacity=".75"
+                  />
+                  <text x="451" y="215" text-anchor="middle" style="font-size: 11.5px; fill: #c6613f; opacity: 0.8">已清空管线区</text>
+                </g>
+
+                <g id="ds-layer-collide" class="ds-layer">
+                  <!-- Trajectory enters tube, hits obstacle at (398, 224), deflects OOD -->
+                  <path d="M 102 276 C 210 236, 310 226, 396 222" fill="none" stroke="#3F7BBF" stroke-width="2.3" opacity=".85" />
+                  <path
+                    d="M 398 222 C 428 268, 464 316, 514 344"
+                    fill="none"
+                    stroke="#C6613F"
+                    stroke-width="2.5"
+                    class="flow"
+                    marker-end="url(#ar-ds-world)"
+                  />
+                  <circle cx="398" cy="222" r="11" fill="none" stroke="#C6613F" stroke-width="2" class="pulse-ring" />
+                  <circle cx="398" cy="222" r="5.5" fill="#C6613F" stroke="#fff" stroke-width="1.5" />
+                  <rect x="518" y="328" width="148" height="40" rx="8" fill="#F6E6DE" stroke="#C6613F" stroke-width="1.2" />
+                  <text x="592" y="345" text-anchor="middle" style="font-size: 12.5px; font-weight: 600; fill: #c6613f">✗ 半途撞出分布 · 0/10</text>
+                  <text x="592" y="361" text-anchor="middle" class="s" style="font-size: 11px">物理撞击强行偏离管线</text>
+                </g>
+
+                <g id="ds-layer-obs" class="ds-layer">
+                  <rect
+                    x="400"
+                    y="182"
+                    width="102"
+                    height="58"
+                    rx="9"
+                    fill="#C6613F"
+                    stroke="#8C3E24"
+                    stroke-width="1.4"
+                    style="filter: drop-shadow(0 6px 12px rgba(198, 97, 63, 0.28))"
+                  />
+                  <text x="451" y="207" text-anchor="middle" style="font-size: 13.5px; font-weight: 600; fill: #fff">开着的抽屉</text>
+                  <text x="451" y="226" text-anchor="middle" style="font-size: 11px; fill: #fdeee8">前序物理残留</text>
+                </g>
+
+                <!-- STAGE 4: Code Recovery Lift Arrow & Uninterrupted Olive Restored Flow -->
+                <g id="ds-layer-recover" class="ds-layer">
+                  <path d="M 451 178 V 138" fill="none" stroke="#C6613F" stroke-width="2.4" marker-end="url(#ar-ds-world)" />
+                  <rect x="510" y="76" width="166" height="54" rx="9" fill="#EEF3E7" stroke="#5F7D3A" stroke-width="1.4" />
+                  <text x="593" y="97" text-anchor="middle" style="font-size: 13px; font-weight: 600; fill: #5f7d3a">代码恢复（CHECK/FREE）</text>
+                  <text x="593" y="117" text-anchor="middle" class="s" style="font-size: 11.5px">
+                    移出 1 个变量 →
+                    <tspan font-weight="600" fill="#5F7D3A">93.8%</tspan>
+                  </text>
+                  <!-- Bright uninterrupted restored stream through the cleared tube -->
+                  <path
+                    d="M 102 276 C 210 234, 330 228, 455 242 C 545 250, 610 250, 658 248"
+                    fill="none"
+                    stroke="#5F7D3A"
+                    stroke-width="3.2"
+                    class="flow"
+                    marker-end="url(#ar-ds-good)"
+                  />
+                </g>
+              </svg>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 11px">
+              <div class="card enter" style="--d: 90; padding: 12px 15px; border-left: 4px solid var(--c-world)">
+                <div class="tiny t-world" style="font-weight: 600">为什么会失败 · 隐含前置条件</div>
+                <h3 style="font-size: 18.5px; margin-top: 2px">任务层 Done ≠ 策略层 Ready</h3>
+                <p style="font-size: 15.5px">模仿学习只在训练演示覆盖的<b>窄管线</b>内有效；前序副作用把状态推出分布，策略便输出不可靠动作。</p>
+              </div>
+              <div class="card enter" style="--d: 160; padding: 12px 15px; border-left: 4px solid var(--st-crit)">
+                <div class="tiny" style="color: var(--st-crit); font-weight: 600">与 DAgger 的共性 · 协变量偏移</div>
+                <h3 style="font-size: 18.5px; margin-top: 2px">起步即越界，误差级联放大</h3>
+                <p style="font-size: 15.5px">
+                  DAgger 揭示执行中漂出分布会导致级联崩溃；技能组合更极端——<b>起步 t=0</b> 与<b>中段残留</b>直接落出分布。
+                </p>
+              </div>
+              <div class="card soft enter" style="--d: 230; padding: 12px 15px; border-left: 4px solid var(--c-good); background: var(--good-soft)">
+                <div class="tiny t-good" style="font-weight: 600">与 DAgger 的分道 · 本文解法</div>
+                <h3 style="font-size: 18.5px; margin-top: 2px">不靠重训撑宽管线，改由代码清障</h3>
+                <p style="font-size: 15.5px">保持冻结 VLA，<b>测出管线 3D 边界</b>：回位拉回入口，代码移出挡路物。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="fig-bar" style="margin-top: 10px">
+            <div class="fig-note" id="note-ds" style="font-size: 16px">
+              按空格或点按钮分步演进：<b>① 训练管线 → ② 起步偏移 → ③ 回位撞墙 → ④ 代码清障</b>
+            </div>
+            <div class="seg" role="group" aria-label="分布偏移原理分步切换" data-ds-ctl="ds">
+              <button data-ds="1">① 训练管线</button>
+              <button data-ds="2">② 起步偏移</button>
+              <button data-ds="3">③ 回位撞墙</button>
+              <button data-ds="4">④ 代码清障</button>
+              <button data-ds="0" aria-pressed="true">全景</button>
+            </div>
+          </div>
+          <span class="fragment plain" data-ds-frag="2" hidden></span>
+          <span class="fragment plain" data-ds-frag="3" hidden></span>
+          <span class="fragment plain" data-ds-frag="4" hidden></span>
+          <aside class="notes">
+            这一页把 Compositional Gap 的底层机理讲透：视觉运动策略本质上只在训练演示覆盖的一条窄状态管线内可靠。这和 DAgger（Ross et al.,
+            2011）揭示的协变量偏移同源——一旦状态越出训练数据分布，策略从未学过该处的纠偏动作，误差立刻级联发散。在技能组合里，偏移同时发生在两处：起点
+            t=0 手臂停在异位（Body 回位拉回入口至 82.8%），以及前序物理残留（如开着的抽屉）直接切入管线中段把轨迹撞出分布（0/10）。与 DAgger
+            靠采错重训撑宽管线不同，我们保持 VLA 冻结，测出它的 3D 扫掠空间（Skill
+            Envelope），用确定性代码把状态拉回并清空管线。那谁最擅长做这种长程排程与确定性恢复？来看另一条热门路线 Agentic Robotics。
+          </aside>
+        </section>
+
+        <!-- ==================== S07: TREND 2 — AGENTIC ROBOTICS ==================== -->
         <section class="vc" data-part="I · Introduction">
           <div class="eyebrow">Trend ② · Agentic Robotics</div>
           <h2>趋势二：用通用大模型与代码直接编排机器人操作</h2>
@@ -1450,13 +2253,14 @@
             <b>优势与局限：</b>Agent + Code 擅长<b>任务拆解、排程与确定性纠偏</b>；但缺乏接触丰富的物理手感，且高频调大模型响应极慢。
           </p>
           <aside class="notes">
-            再看第二条热门路线 Agentic Robotics，按时间演进看三个代表工作：① 2023 年的 Code as Policies 开创了用 LLM 写控制代码调用感知与运动原语；②
-            2026 年 7 月 NVIDIA ASPIRE 让 Agent 在闭环探索中持续沉淀可复用代码技能库；③ 2026 年 9 月 GPT-6 Astra 在 RoboDojo
-            上的最新实测尤为耐人寻味——即便最前沿大模型直接控臂也只有 26%，而与 π0.5 协同后立刻跃升至 48%，直接点出纯 Agent 路线缺底层物理手感的短板。
+            面对刚才看到的分布外接缝难题，再看第二条热门路线 Agentic Robotics，按时间演进看三个代表工作：① 2023 年的 Code as Policies 开创了用 LLM
+            写控制代码调用感知与运动原语；② 2026 年 7 月 NVIDIA ASPIRE 让 Agent 在闭环探索中持续沉淀可复用代码技能库；③ 2026 年 9 月 GPT-6 Astra 在
+            RoboDojo 上的最新实测尤为耐人寻味——即便最前沿大模型直接控臂也只有 26%，而与 π0.5 协同后立刻跃升至 48%，直接点出纯 Agent
+            路线缺底层物理手感的短板。
           </aside>
         </section>
 
-        <!-- ==================== S05: OUR SYNTHESIS — BEST OF BOTH WORLDS ==================== -->
+        <!-- ==================== S08: OUR SYNTHESIS — BEST OF BOTH WORLDS ==================== -->
         <section class="vc" data-part="I · Introduction">
           <div class="eyebrow">Our Synthesis · 集两家之长</div>
           <h2>为什么不二选一？让 VLA 干手感活，让 Code 干逻辑活</h2>
@@ -1519,7 +2323,7 @@
           </aside>
         </section>
 
-        <!-- ==================== S05: RESEARCH PHILOSOPHY — STRUCTURE & 3D INDUCTIVE BIAS ==================== -->
+        <!-- ==================== S09: RESEARCH PHILOSOPHY — STRUCTURE & 3D INDUCTIVE BIAS ==================== -->
         <section class="vc" data-part="I · Introduction">
           <div class="eyebrow">Research Philosophy · Structured Physical Intelligence</div>
           <h2>我们相信的方向：从人类对真实 3D 世界的理解引入结构先验</h2>
@@ -1574,64 +2378,12 @@
           <aside class="notes">
             这页分享我个人对整个领域的一点研究信念，与 CoRL 2026 的 SPIN Workshop（Structured Physical
             Intelligence）高度共鸣：纯黑盒端到端数据规模化并非唯一答案，将人类对真实三维物理空间的理解转化为简洁、可测的归纳偏置（Inductive
-            Bias），能够同时撬动数据效率、部署鲁棒性、泛化性与可解释性。接下来看我们如何把它落实到技能组合问题上。
+            Bias），能够同时撬动数据效率、部署鲁棒性、泛化性与可解释性。接下来用论文 Figure 1 的动态全景图，把从 Compositional Gap 到 3D Skill
+            Envelope 的整套闭环一次串起来。
           </aside>
         </section>
 
-        <!-- ==================== S03: COMBINATORIAL EXPLOSION ==================== -->
-        <section class="vc" data-part="I · Introduction">
-          <div class="eyebrow">Motivation · 组合泛化</div>
-          <h2>长程任务数不过来，端到端模型只能背模板</h2>
-          <div class="grid g-55 mt">
-            <div class="card enter" data-chart="combo">
-              <div class="grid g2" style="gap: 16px">
-                <label class="small" for="combo-n"
-                  >技能库：<b class="num" id="combo-n-v">10</b> 个原子技能<br /><input
-                    id="combo-n"
-                    type="range"
-                    min="4"
-                    max="40"
-                    value="10"
-                    style="width: 100%"
-                /></label>
-                <label class="small" for="combo-l"
-                  >任务长度：<b class="num" id="combo-l-v">4</b> 步<br /><input
-                    id="combo-l"
-                    type="range"
-                    min="1"
-                    max="8"
-                    value="4"
-                    style="width: 100%"
-                /></label>
-              </div>
-              <div class="combo-out mt-s">
-                <div class="grid g2" style="gap: 16px">
-                  <div>
-                    <div class="big num t-clay combo-task" style="font-size: 46px">5,040</div>
-                    <div class="small">种不同长程任务<br /><span class="tiny">端到端需逐一录演示</span></div>
-                  </div>
-                  <div>
-                    <div class="big num t-good combo-skill" style="font-size: 46px">10</div>
-                    <div class="small">个原子技能<br /><span class="tiny">其余靠组合覆盖</span></div>
-                  </div>
-                </div>
-                <div class="combo-bar chart mt-s"></div>
-              </div>
-            </div>
-            <div class="enter" style="--d: 160">
-              <div class="chart-title">端到端模型换个组合即失效（RoboCombine）</div>
-              <div class="chart" data-chart="e2e" data-label="见过与没见过的组合成功率对比"></div>
-              <p class="small mt-s">仅靠完整长程演示训练：见过的序列 <b>40.0%</b>，换成<b>新组合</b>暴跌至 <b>7.7%</b>。</p>
-            </div>
-          </div>
-          <p class="takeaway mt fragment">因此，用 <b>LLM Agent 编排冻结 VLA 技能库</b>（Agentic Composition）成为主流范式——只需线性成本 O(n)。</p>
-          <aside class="notes">
-            拖滑块演示：10 个原子技能拼 4 步就有 5040 种有序排列，且中间世界状态各不相同。端到端演示无法穷举，RoboCombine 也证明换组合后掉到
-            7.7%。因此自然走向 Agentic Composition。
-          </aside>
-        </section>
-
-        <!-- ==================== S08: LIVING ANIMATED PAPER FIG 1 TEASER ==================== -->
+        <!-- ==================== S10: LIVING ANIMATED PAPER FIG 1 TEASER ==================== -->
         <section class="vc" data-part="I · Introduction">
           <div class="eyebrow">Problem Overview · Paper Figure 1</div>
           <h2>一图看清：接缝崩溃、物理归因与 3D Skill Envelope</h2>
@@ -1996,309 +2748,6 @@
           </aside>
         </section>
 
-        <!-- ==================== S05: COMPOSITIONAL GAP PHENOMENON ==================== -->
-        <section class="vc" data-part="I · Introduction">
-          <div class="eyebrow">Phenomenon · Compositional Gap</div>
-          <h2>单独 98%，串起来就垮：Done ≠ Ready</h2>
-          <div class="grid g-46 mt">
-            <div class="enter">
-              <div class="chart" data-chart="gap" data-label="单独执行、直接串联与回位后的成功率"></div>
-              <p class="tiny mt-xs">LIBERO-Goal · 冻结 π<sub>0.5</sub> · 64 任务对 × 10 交接态（640 态）</p>
-            </div>
-            <div class="enter" style="--d: 160">
-              <div class="chart-title">每个接缝打一次折：多步长链的连乘衰变</div>
-              <div class="chart" data-chart="compound" data-label="多步连乘整链成功率"></div>
-            </div>
-          </div>
-          <p class="takeaway mt fragment">
-            即便先让手臂回位（Re-homing），仍残余 <b>15.2 点</b>缺口；5 步长链里连乘只剩 <b>46%</b>——前序“做完”不等于后继“就绪”。
-          </p>
-          <aside class="notes">
-            注意我们不拿直接串联 14.2% 当稻草人：手臂回位是工程标配，可把成功率拉到 82.8%。但剩下的 15.2 点顽固缺口，在长程链里会被指数放大。
-          </aside>
-        </section>
-
-        <!-- ==================== S10: DISTRIBUTION SHIFT & DAGGER INTUITION ==================== -->
-        <section class="vc" data-part="I · Introduction">
-          <div class="eyebrow">Mechanism Intuition · Start-State Distribution Shift（类 DAgger）</div>
-          <h2>为什么会垮？起步落出策略训练管线，误差级联发散</h2>
-          <div class="grid mt-xs" style="grid-template-columns: 1.42fr 0.58fr; gap: 18px; align-items: stretch">
-            <div class="ds-card enter" id="stage-ds" data-ds-stage="0">
-              <svg
-                class="dg ds-svg"
-                viewBox="0 0 740 416"
-                width="100%"
-                role="img"
-                aria-label="策略训练数据管线、起步分布偏移（类 DAgger）与物理清障恢复原理图"
-              >
-                <defs>
-                  <linearGradient id="g-tube" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#5F7D3A" stop-opacity=".22" />
-                    <stop offset="55%" stop-color="#5F7D3A" stop-opacity=".14" />
-                    <stop offset="100%" stop-color="#5F7D3A" stop-opacity=".22" />
-                  </linearGradient>
-                  <linearGradient id="g-core" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#5F7D3A" stop-opacity=".20" />
-                    <stop offset="100%" stop-color="#5F7D3A" stop-opacity=".14" />
-                  </linearGradient>
-                  <linearGradient id="g-bell" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#5F7D3A" stop-opacity=".36" />
-                    <stop offset="100%" stop-color="#5F7D3A" stop-opacity=".08" />
-                  </linearGradient>
-                  <linearGradient id="g-ood" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#A63D2F" stop-opacity=".20" />
-                    <stop offset="100%" stop-color="#A63D2F" stop-opacity=".02" />
-                  </linearGradient>
-                  <marker id="ar-ds-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M0 1 L9 5 L0 9z" fill="#8A867B" />
-                  </marker>
-                  <marker id="ar-ds-ood" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                    <path d="M0 1 L9 5 L0 9z" fill="#A63D2F" />
-                  </marker>
-                  <marker id="ar-ds-body" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                    <path d="M0 1 L9 5 L0 9z" fill="#3F7BBF" />
-                  </marker>
-                  <marker id="ar-ds-world" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                    <path d="M0 1 L9 5 L0 9z" fill="#C6613F" />
-                  </marker>
-                  <marker id="ar-ds-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                    <path d="M0 1 L9 5 L0 9z" fill="#5F7D3A" />
-                  </marker>
-                  <path id="ds-flow-1" d="M 96 258 C 210 212, 330 206, 455 224 C 545 236, 610 236, 666 234" />
-                  <path id="ds-flow-2" d="M 96 276 C 210 234, 330 228, 455 242 C 545 250, 610 250, 666 248" />
-                  <path id="ds-flow-3" d="M 96 294 C 210 258, 330 252, 455 260 C 545 264, 610 264, 666 262" />
-                  <path id="ds-ood-center" d="M 96 92 C 165 90, 232 78, 326 56" />
-                </defs>
-
-                <!-- Subtle coordinate grid & OOD band -->
-                <rect x="96" y="28" width="576" height="146" fill="#A63D2F" fill-opacity=".035" rx="6" />
-                <text x="664" y="45" text-anchor="end" style="font-size: 11.5px; fill: #a63d2f; opacity: 0.78; letter-spacing: 0.04em">
-                  OOD 状态空间（Out-of-Distribution）
-                </text>
-                <g stroke="#E6E2D7" stroke-width="0.8" stroke-dasharray="3 4">
-                  <line x1="210" y1="28" x2="210" y2="378" />
-                  <line x1="330" y1="28" x2="330" y2="378" />
-                  <line x1="450" y1="28" x2="450" y2="378" />
-                  <line x1="570" y1="28" x2="570" y2="378" />
-                </g>
-
-                <!-- Axes -->
-                <line x1="96" y1="378" x2="96" y2="24" stroke="#8A867B" stroke-width="1.3" marker-end="url(#ar-ds-axis)" />
-                <line x1="96" y1="378" x2="692" y2="378" stroke="#8A867B" stroke-width="1.3" marker-end="url(#ar-ds-axis)" />
-                <text x="86" y="24" text-anchor="end" class="m" style="font-size: 12.5px">状态空间 𝓢</text>
-                <text x="96" y="399" text-anchor="middle" class="s" style="font-size: 12.5px">t = 0（起步）</text>
-                <text x="394" y="399" text-anchor="middle" class="m" style="font-size: 12.5px">技能 B 执行进度 t →</text>
-                <text x="668" y="399" text-anchor="middle" class="s" style="font-size: 12.5px">t = T（目标）</text>
-
-                <!-- STAGE 1: Training Start Distribution p_train(s_0) & Valid Support Tube -->
-                <g id="ds-layer-tube" class="ds-layer">
-                  <!-- Vertical Gaussian density curve p_train(s0) along t=0 -->
-                  <path d="M 96 202 C 96 232, 34 244, 34 276 C 34 308, 96 320, 96 350 Z" fill="url(#g-bell)" stroke="#5F7D3A" stroke-width="1.7" />
-                  <line x1="96" y1="226" x2="96" y2="326" stroke="#5F7D3A" stroke-width="4.5" stroke-linecap="round" />
-                  <text x="64" y="279" text-anchor="middle" style="font-size: 12px; font-weight: 600; fill: #3e5423">
-                    p
-                    <tspan dy="3" font-size="9">train</tspan>
-                    <tspan dy="-3">(s</tspan>
-                    <tspan dy="3" font-size="9">0</tspan>
-                    <tspan dy="-3">)</tspan>
-                  </text>
-                  <text x="50" y="366" text-anchor="middle" class="s" style="font-size: 11.5px; fill: #5f7d3a">训练起步分布</text>
-
-                  <!-- Outer & inner trajectory manifold tube -->
-                  <path
-                    d="M 96 226 C 210 176, 330 170, 455 190 C 545 204, 610 206, 668 204 L 668 290 C 610 292, 545 294, 455 292 C 330 288, 210 296, 96 328 Z"
-                    fill="url(#g-tube)"
-                    stroke="#5F7D3A"
-                    stroke-opacity=".35"
-                    stroke-width="1.2"
-                  />
-                  <path
-                    d="M 96 248 C 210 202, 330 196, 455 214 C 545 226, 610 228, 668 226 L 668 270 C 610 270, 545 270, 455 268 C 330 264, 210 270, 96 304 Z"
-                    fill="url(#g-core)"
-                  />
-
-                  <!-- Demonstration trajectories + inline animateMotion data-flow particles -->
-                  <g fill="none" stroke="#5F7D3A" stroke-width="1.35" opacity=".62">
-                    <use href="#ds-flow-1" />
-                    <use href="#ds-flow-2" stroke-width="1.8" opacity=".82" />
-                    <use href="#ds-flow-3" />
-                    <path d="M 96 240 C 210 192, 330 186, 455 206 C 545 219, 610 220, 666 218" opacity=".42" />
-                    <path d="M 96 310 C 210 276, 330 270, 455 276 C 545 280, 610 279, 666 278" opacity=".42" />
-                  </g>
-                  <g id="ds-tube-pulses" fill="#5F7D3A">
-                    <circle r="3.8" class="ds-bead ds-bead-1" style="--dur: 3.4s; --del: -0.6s" />
-                    <circle r="3.8" class="ds-bead ds-bead-1" style="--dur: 3.4s; --del: -2.3s" />
-                    <circle r="4.3" class="ds-bead ds-bead-2" style="--dur: 3s; --del: -1.3s" />
-                    <circle r="4.3" class="ds-bead ds-bead-2" style="--dur: 3s; --del: -2.8s" />
-                    <circle r="3.8" class="ds-bead ds-bead-3" style="--dur: 3.7s; --del: -1.9s" />
-                  </g>
-
-                  <!-- Goal pill & Tube caption -->
-                  <rect x="662" y="220" width="70" height="56" rx="12" fill="#EEF3E7" stroke="#5F7D3A" stroke-width="1.6" />
-                  <text x="697" y="244" text-anchor="middle" style="font-size: 13.5px; font-weight: 600; fill: #5f7d3a">✓ Goal</text>
-                  <text x="697" y="264" text-anchor="middle" class="num" style="font-size: 13px; fill: #5f7d3a">98%</text>
-                  <text x="110" y="346" text-anchor="start" style="font-size: 13px; font-weight: 500; fill: #5f7d3a">
-                    技能 B 的训练数据支持管线（In-Distribution Manifold）
-                  </text>
-                </g>
-
-                <!-- STAGE 2: Start-State OOD Shift & DAgger-style Compounding Divergence -->
-                <g id="ds-layer-ood" class="ds-layer">
-                  <!-- Compounding divergence cone -->
-                  <path d="M 96 92 C 170 84, 240 62, 336 38 L 320 124 C 232 114, 165 104, 96 92 Z" fill="url(#g-ood)" />
-                  <g fill="none" stroke="#A63D2F">
-                    <path d="M 96 92 C 170 84, 240 62, 332 40" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55" />
-                    <path d="M 96 92 C 165 102, 232 114, 316 120" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55" />
-                    <use href="#ds-ood-center" class="flow" stroke-width="2.4" marker-end="url(#ar-ds-ood)" />
-                  </g>
-                  <circle r="4.0" fill="#A63D2F" class="ds-bead ds-bead-ood" style="--dur: 2s; --del: -0.8s" />
-
-                  <!-- Pulsing OOD start node -->
-                  <circle cx="96" cy="92" r="10" fill="none" stroke="#A63D2F" stroke-width="1.6" class="pulse-ring" />
-                  <circle cx="96" cy="92" r="7.5" fill="#A63D2F" stroke="#fff" stroke-width="1.8" />
-                  <rect x="110" y="99" width="166" height="40" rx="8" fill="#FFF8F6" stroke="#A63D2F" stroke-opacity=".42" stroke-width="1" />
-                  <text x="118" y="116" style="font-size: 12.5px; font-weight: 600; fill: #a63d2f">s₀(A→B) ∉ supp(p_train)</text>
-                  <text x="118" y="132" class="s" style="font-size: 11.5px">前序终点：手臂停在异位</text>
-
-                  <!-- Divergence verdict badge -->
-                  <rect x="218" y="34" width="160" height="42" rx="8" fill="#FFF8F6" stroke="#A63D2F" stroke-width="1.2" />
-                  <text x="298" y="52" text-anchor="middle" style="font-size: 12.5px; font-weight: 600; fill: #a63d2f">✗ 误差级联发散 · 14.2%</text>
-                  <text x="298" y="68" text-anchor="middle" class="s" style="font-size: 11px">类 DAgger 协变量偏移</text>
-                </g>
-
-                <!-- STAGE 3: Body Re-homing Arc + Mid-Tube Physical Collision -->
-                <g id="ds-layer-homing" class="ds-layer">
-                  <path
-                    d="M 96 102 C 122 146, 122 216, 100 264"
-                    fill="none"
-                    stroke="#3F7BBF"
-                    stroke-width="2.6"
-                    stroke-dasharray="6 4"
-                    marker-end="url(#ar-ds-body)"
-                  />
-                  <circle cx="96" cy="276" r="6" fill="#3F7BBF" stroke="#fff" stroke-width="1.6" />
-                  <rect x="122" y="160" width="128" height="36" rx="8" fill="#EBF2FA" stroke="#3F7BBF" stroke-width="1.2" />
-                  <text x="186" y="176" text-anchor="middle" style="font-size: 12.5px; font-weight: 600; fill: #3f7bbf">Body 回位 → 82.8%</text>
-                  <text x="186" y="191" text-anchor="middle" class="s" style="font-size: 10.5px">拉回训练起步分布入口</text>
-                </g>
-
-                <!-- Mid-tube Obstacle (transitions upward in Stage 4) + Ghost + Collision Deflection -->
-                <g id="ds-layer-ghost" class="ds-layer">
-                  <rect
-                    x="400"
-                    y="182"
-                    width="102"
-                    height="58"
-                    rx="8"
-                    fill="none"
-                    stroke="#C6613F"
-                    stroke-width="1.6"
-                    stroke-dasharray="5 4"
-                    opacity=".75"
-                  />
-                  <text x="451" y="215" text-anchor="middle" style="font-size: 11.5px; fill: #c6613f; opacity: 0.8">已清空管线区</text>
-                </g>
-
-                <g id="ds-layer-collide" class="ds-layer">
-                  <!-- Trajectory enters tube, hits obstacle at (398, 224), deflects OOD -->
-                  <path d="M 102 276 C 210 236, 310 226, 396 222" fill="none" stroke="#3F7BBF" stroke-width="2.3" opacity=".85" />
-                  <path
-                    d="M 398 222 C 428 268, 464 316, 514 344"
-                    fill="none"
-                    stroke="#C6613F"
-                    stroke-width="2.5"
-                    class="flow"
-                    marker-end="url(#ar-ds-world)"
-                  />
-                  <circle cx="398" cy="222" r="11" fill="none" stroke="#C6613F" stroke-width="2" class="pulse-ring" />
-                  <circle cx="398" cy="222" r="5.5" fill="#C6613F" stroke="#fff" stroke-width="1.5" />
-                  <rect x="518" y="328" width="148" height="40" rx="8" fill="#F6E6DE" stroke="#C6613F" stroke-width="1.2" />
-                  <text x="592" y="345" text-anchor="middle" style="font-size: 12.5px; font-weight: 600; fill: #c6613f">✗ 半途撞出分布 · 0/10</text>
-                  <text x="592" y="361" text-anchor="middle" class="s" style="font-size: 11px">物理撞击强行偏离管线</text>
-                </g>
-
-                <g id="ds-layer-obs" class="ds-layer">
-                  <rect
-                    x="400"
-                    y="182"
-                    width="102"
-                    height="58"
-                    rx="9"
-                    fill="#C6613F"
-                    stroke="#8C3E24"
-                    stroke-width="1.4"
-                    style="filter: drop-shadow(0 6px 12px rgba(198, 97, 63, 0.28))"
-                  />
-                  <text x="451" y="207" text-anchor="middle" style="font-size: 13.5px; font-weight: 600; fill: #fff">开着的抽屉</text>
-                  <text x="451" y="226" text-anchor="middle" style="font-size: 11px; fill: #fdeee8">前序物理残留</text>
-                </g>
-
-                <!-- STAGE 4: Code Recovery Lift Arrow & Uninterrupted Olive Restored Flow -->
-                <g id="ds-layer-recover" class="ds-layer">
-                  <path d="M 451 178 V 138" fill="none" stroke="#C6613F" stroke-width="2.4" marker-end="url(#ar-ds-world)" />
-                  <rect x="510" y="76" width="166" height="54" rx="9" fill="#EEF3E7" stroke="#5F7D3A" stroke-width="1.4" />
-                  <text x="593" y="97" text-anchor="middle" style="font-size: 13px; font-weight: 600; fill: #5f7d3a">代码恢复（CHECK/FREE）</text>
-                  <text x="593" y="117" text-anchor="middle" class="s" style="font-size: 11.5px">
-                    移出 1 个变量 →
-                    <tspan font-weight="600" fill="#5F7D3A">93.8%</tspan>
-                  </text>
-                  <!-- Bright uninterrupted restored stream through the cleared tube -->
-                  <path
-                    d="M 102 276 C 210 234, 330 228, 455 242 C 545 250, 610 250, 658 248"
-                    fill="none"
-                    stroke="#5F7D3A"
-                    stroke-width="3.2"
-                    class="flow"
-                    marker-end="url(#ar-ds-good)"
-                  />
-                </g>
-              </svg>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 11px">
-              <div class="card enter" style="--d: 90; padding: 12px 15px; border-left: 4px solid var(--c-world)">
-                <div class="tiny t-world" style="font-weight: 600">为什么会失败 · 隐含前置条件</div>
-                <h3 style="font-size: 18.5px; margin-top: 2px">任务层 Done ≠ 策略层 Ready</h3>
-                <p style="font-size: 15.5px">模仿学习只在训练演示覆盖的<b>窄管线</b>内有效；前序副作用把状态推出分布，策略便输出不可靠动作。</p>
-              </div>
-              <div class="card enter" style="--d: 160; padding: 12px 15px; border-left: 4px solid var(--st-crit)">
-                <div class="tiny" style="color: var(--st-crit); font-weight: 600">与 DAgger 的共性 · 协变量偏移</div>
-                <h3 style="font-size: 18.5px; margin-top: 2px">起步即越界，误差级联放大</h3>
-                <p style="font-size: 15.5px">
-                  DAgger 揭示执行中漂出分布会导致级联崩溃；技能组合更极端——<b>起步 t=0</b> 与<b>中段残留</b>直接落出分布。
-                </p>
-              </div>
-              <div class="card soft enter" style="--d: 230; padding: 12px 15px; border-left: 4px solid var(--c-good); background: var(--good-soft)">
-                <div class="tiny t-good" style="font-weight: 600">与 DAgger 的分道 · 本文解法</div>
-                <h3 style="font-size: 18.5px; margin-top: 2px">不靠重训撑宽管线，改由代码清障</h3>
-                <p style="font-size: 15.5px">保持冻结 VLA，<b>测出管线 3D 边界</b>：回位拉回入口，代码移出挡路物。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="fig-bar" style="margin-top: 10px">
-            <div class="fig-note" id="note-ds" style="font-size: 16px">
-              按空格或点按钮分步演进：<b>① 训练管线 → ② 起步偏移 → ③ 回位撞墙 → ④ 代码清障</b>
-            </div>
-            <div class="seg" role="group" aria-label="分布偏移原理分步切换" data-ds-ctl="ds">
-              <button data-ds="1">① 训练管线</button>
-              <button data-ds="2">② 起步偏移</button>
-              <button data-ds="3">③ 回位撞墙</button>
-              <button data-ds="4">④ 代码清障</button>
-              <button data-ds="0" aria-pressed="true">全景</button>
-            </div>
-          </div>
-          <span class="fragment plain" data-ds-frag="2" hidden></span>
-          <span class="fragment plain" data-ds-frag="3" hidden></span>
-          <span class="fragment plain" data-ds-frag="4" hidden></span>
-          <aside class="notes">
-            这一页把 Compositional Gap 的底层机理讲透：视觉运动策略本质上只在训练演示覆盖的一条窄状态管线内可靠。这和 DAgger（Ross et al.,
-            2011）揭示的协变量偏移同源——一旦状态越出训练数据分布，策略从未学过该处的纠偏动作，误差立刻级联发散。在技能组合里，偏移同时发生在两处：起点
-            t=0 手臂停在异位（Body 回位拉回入口至 82.8%），以及前序物理残留（如开着的抽屉）直接切入管线中段把轨迹撞出分布（0/10）。与 DAgger
-            靠采错重训撑宽管线不同，我们保持 VLA 冻结，测出它的 3D 扫掠空间（Skill Envelope），用确定性代码把状态拉回并清空管线。
-          </aside>
-        </section>
-
         <!-- ==================== S06: PART II DIVIDER ==================== -->
         <section class="divider" data-part="II · Related Work">
           <div class="roman enter">II</div>
@@ -2467,18 +2916,27 @@
                   <figcaption class="tiny">运动扫掠空间零交叠（0 cm³）</figcaption>
                 </figure>
               </div>
-              <div class="card mt-s fragment" style="border-left: 4px solid var(--clay); padding: 13px 17px">
-                <h3 class="t-clay">全文核心 insight</h3>
-                <p style="font-size: 17.5px">
-                  冻结技能之所以在接缝处脆弱，是因为它<b>刻板复现</b>习惯性 3D 轨迹；<br />
-                  但恰恰是这份刻板，让它<b>执行时占据的 3D 空间可被提前精确测量</b>。
+              <div class="card mt-s" style="border-left: 4px solid var(--c-body); padding: 11px 16px">
+                <div class="tiny t-body" style="font-weight: 600; letter-spacing: 0.04em">核心诊断 · PRIMARILY PHYSICAL, RATHER THAN VISUAL</div>
+                <p class="mt-xs" style="font-size: 15.8px; line-height: 1.5; color: var(--ink)">
+                  在<b>共享物理工作空间、子任务彼此关联的长程操作</b>中，对<b>强预训练冻结 VLA（如 π<sub>0.5</sub>）</b
+                  >而言，视觉偏移并非接缝失败的主导原因；<b class="t-world">物理碰撞才是压倒性的主要瓶颈</b>。
+                </p>
+              </div>
+              <div class="card mt-xs fragment" style="border-left: 4px solid var(--clay); background: var(--clay-soft); padding: 11px 16px">
+                <div class="tiny t-clay" style="font-weight: 600; letter-spacing: 0.04em">全文核心 INSIGHT · 脆弱性 → 可测性</div>
+                <p class="mt-xs" style="font-size: 15.8px; line-height: 1.5; color: var(--ink)">
+                  冻结技能之所以在接缝处脆弱，是因为它<b>刻板复现</b>习惯性 3D 轨迹；恰恰是这份刻板，让它<b>执行时占据的 3D 空间可被提前精确测量</b>。
                 </p>
               </div>
             </div>
           </div>
           <aside class="notes">
             同一个开着的中层抽屉，对推盘子是 0/10，对打开灶却是 10/10——左图直观对比了抽屉开着 vs. 关上抽屉后 9
-            个后继技能的成败两极分化。这说明前置条件不是场景通用常识，而是策略特有的 3D 扫掠空间。从这里我们完成从“脆弱性”到“可测性”的思路跃迁。
+            个后继技能的成败两极分化。这里可以给出我们最严谨的诊断结论：在共享物理工作空间、子任务彼此关联的长程操作中，对强预训练冻结 VLA（如
+            π0.5）而言，视觉偏移并非接缝失败的主导原因，物理碰撞才是压倒性的主要瓶颈（primarily physical, rather than primarily
+            visual）。进一步，正是冻结策略刻板复现习惯性 3D 轨迹的这份脆弱，让它执行时占据的 3D
+            空间可以被提前精确测量——由此完成从“脆弱性”到“可测性”的思路跃迁。
           </aside>
         </section>
 
@@ -2678,6 +3136,8 @@
                   <tspan dy="-3" fill="#1F1E1B">∏ p</tspan>
                   <tspan dy="3" font-size="10" fill="#1F1E1B">k</tspan>
                 </text>
+                <rect x="652" y="58" width="138" height="21" rx="10.5" fill="#EBF2FA" stroke="#3F7BBF" stroke-width="1.1" />
+                <text x="721" y="72.5" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #2c5f9e">Planner / LLM Agent</text>
                 <text x="430" y="94" style="font-size: 11.5px; fill: #6b675e">遵守目标先后约束 C，优先选择低冲突执行序列</text>
 
                 <!-- Dashed Loop Container (drawn BEFORE arrows so arrows sit cleanly on top) -->
@@ -2765,10 +3225,10 @@
 
                 <!-- Lower Node: Code Repair -->
                 <rect x="648" y="246" width="138" height="82" rx="10" fill="#FBF5E8" stroke="#C9821E" stroke-width="1.8" />
-                <rect x="658" y="254" width="118" height="24" rx="7" fill="#C9821E" />
-                <text x="717" y="270" text-anchor="middle" style="font-size: 13px; font-weight: 700; fill: #ffffff">代码恢复</text>
-                <text x="717" y="297" text-anchor="middle" style="font-size: 12.5px; font-weight: 700; fill: #9e630f">分布外清障</text>
-                <text x="717" y="316" text-anchor="middle" style="font-size: 11.5px; fill: #6b675e">调用 FREE(K, s)</text>
+                <rect x="654" y="254" width="126" height="24" rx="7" fill="#C9821E" />
+                <text x="717" y="270" text-anchor="middle" style="font-size: 11.2px; font-weight: 700; fill: #ffffff">唤醒 LLM → 代码恢复</text>
+                <text x="717" y="297" text-anchor="middle" style="font-size: 11.6px; font-weight: 700; fill: #9e630f">关门 / 推 / 抓放原语</text>
+                <text x="717" y="316" text-anchor="middle" style="font-size: 11px; fill: #6b675e">FREE 给目标落点 p*</text>
 
                 <!-- ANIMATED RE-HOME & RE-CHECK RETURN LOOP -->
                 <path
@@ -2879,7 +3339,9 @@
             </svg>
           </div>
           <div class="fig-bar">
-            <div class="fig-note" id="note-fig3">全景闭环：<b>① 离线测绘 → ② 在线分流（直通 VLA vs. 代码复检）→ ③ CHECK &amp; FREE</b></div>
+            <div class="fig-note" id="note-fig3">
+              全景闭环：<b>① 离线测绘 → ② 在线分流（直通 VLA vs. 代码复检）→ ③ CHECK &amp; FREE</b> <span class="tiny">（以下逐模块拆透）</span>
+            </div>
             <div class="seg" role="group" aria-label="Fig 3 交互步骤" data-anim-ctl="fig3">
               <button data-step="0" aria-pressed="true">全景</button>
               <button data-step="1">① 离线测绘</button>
@@ -2891,108 +3353,643 @@
           <span class="fragment plain" data-anim-frag="fig3" data-anim-idx="2" hidden></span>
           <span class="fragment plain" data-anim-frag="fig3" data-anim-idx="3" hidden></span>
           <aside class="notes">
-            这是论文 Fig. 3 的 Web 动态流动闭环版：① 左栏机械臂离线扫掠并点亮 1 cm 3D 占据体素
-            E_k(x)，零示范零失败数据，两条绿线把扫掠空间和效果实时注入在线系统；② 中栏先约束排序，每步回位并采单帧 RGB-D，在 CHECK
-            节点实现双路分流——绿色快车道无碰撞直通冻结 VLA，琥珀色恢复环路走代码清障后自动回位复检，最后链尾复原未完成目标；③ 右栏实时呼应 CHECK 与
-            FREE 的 3D 作用画面。
+            这是论文 Fig. 3 的动态全景图：① 左栏离线 O(n) 测绘每个技能的 3D Skill Envelope E_k(x)；② 中栏在线约束排程、回位、采单帧 RGB-D 并经 CHECK
+            分流（绿道直通 VLA，琥珀环路走代码清障并回位复检）；③ 右栏是 CHECK 与 FREE 双 3D 工具。接下来先用真实仿真双屏动画亲眼看一遍 3D Skill
+            Envelope 如何从多次 rollout 生长成型，再依次讲透公式与深度感知、双工具算法、Readiness 模型以及在线 Gating 提速。
           </aside>
         </section>
 
-        <!-- ==================== S15: MEASURING THE ENVELOPE ==================== -->
-        <section class="vc" data-part="IV · Method">
-          <div class="eyebrow">Method ① · 离线测绘与单视角深度感知</div>
-          <h2>O(n) 零失败测出 3D Skill Envelope，单帧深度即可落地</h2>
-          <div class="grid g-55 mt-s" style="align-items: start">
-            <div class="enter">
-              <div class="img-wrap">
-                <img src="assets/paper/env_overlay.jpg" alt="3D Skill Envelope 体素渲染" />
-                <span class="img-badge t-good">单技能成功展开 → 1 cm 体素占用概率图</span>
+        <!-- ==================== S19B: LIVE MULTI-ROLLOUT SKILL ENVELOPE GROWTH ANIMATION ==================== -->
+        <section class="vc" data-part="IV · Method" id="slide-env-build">
+          <div class="eyebrow">Method ①-a · 离线测绘实拍（多次冻结 π<sub>0.5</sub> Rollout 累加 → 占据概率场收敛）</div>
+          <h2>多次 Rollout 累加：从成功轨迹估计 3D 占据概率场</h2>
+          <div class="enter" style="max-width: 760px; margin: 4px auto 0">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 5px">
+              <span class="tiny" id="cap-envbuild" style="color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis"
+                >冻结 π<sub>0.5</sub> 推盘子实拍（左）· 1 cm 3D 占据概率场实时估计（右）</span
+              >
+              <div class="seg" role="group" aria-label="Skill Envelope 生长阶段跳转" data-reel-ctl="envbuild" style="flex-shrink: 0">
+                <button data-seek="0" data-end="3.0" data-cap="① 单次展开：连杆 + 物体 OBB 体素化计入 1 cm 网格" aria-pressed="true">
+                  ① Rollout 1 起步
+                </button>
+                <button data-seek="3.0" data-end="14.6" data-cap="② 占据概率分化：高频核心趋近 1.0，泛化边缘趋近 0.05">② 2→5 累加收敛</button>
+                <button data-seek="14.6" data-end="99" data-cap="③ 占据场收敛：开放抽屉 Vₑ 落入高占据区即报障 (mₑ=1.00)">③ 收敛与冲突预警</button>
               </div>
-              <div class="eq-card mt-s">
-                <div class="eq-math">
-                  <i>E</i><sub>k</sub>(<b>x</b>) = (1 / <i>N</i>) ∑<sub>i=1..N</sub> <b>1</b>[<b>x</b> ∈ sweep<sub>i</sub>] ∈ [0, 1]
+            </div>
+            <div class="vid" style="aspect-ratio: 1288/696; background: #faf9f5; box-shadow: 0 8px 26px rgba(31, 30, 27, 0.08)">
+              <video
+                id="vid-envbuild"
+                src="assets/media/envelope_build_anim.mp4"
+                poster="assets/media/envelope_build_anim_poster.jpg"
+                muted
+                loop
+                playsinline
+                preload="auto"
+                data-autoplay
+              ></video>
+            </div>
+          </div>
+          <div class="grid g3 enter" style="--d: 140; gap: 12px; margin: 10px auto 0; max-width: 1040px">
+            <div class="card soft" style="padding: 7px 12px; border-left: 3px solid var(--c-good)">
+              <p style="font-size: 13.4px; line-height: 1.4">
+                <b class="t-good">① 零失败、只跑自身：</b>对冻结策略 <i>k</i> 做多次正常原子展开，零示范零失败数据，离线测绘成本仅 <b>O(n)</b>。
+              </p>
+            </div>
+            <div class="card soft" style="padding: 7px 12px; border-left: 3px solid #1e9282">
+              <p style="font-size: 13.4px; line-height: 1.4">
+                <b style="color: #165680">② 3D 占据概率分层：</b>跨起步态统计体素占据率（Occupancy）——高频通道趋近 <b>1.0</b>（深青），泛化边界趋近
+                <b>0.05</b>（浅青）。
+              </p>
+            </div>
+            <div class="card soft" style="padding: 7px 12px; border-left: 3px solid var(--c-world)">
+              <p style="font-size: 13.4px; line-height: 1.4">
+                <b class="t-world">③ 几何冲突在线预警：</b>占据概率场收敛后，障碍体素 <i>V</i><sub>e</sub> 落入高占据区即执行前报警（<b
+                  ><i>m</i><sub>e</sub>=1.00, <i>o</i><sub>e</sub>=389 cm³</b
+                >）。
+              </p>
+            </div>
+          </div>
+          <aside class="notes">
+            这一页用真实仿真双屏动画演示 3D Skill Envelope 的经验占据概率（Occupancy）估计过程（可自动循环，也可点上方三阶段按钮跳转）：左屏是冻结
+            π0.5 在多个不同随机初始桌面布局上真实执行“推盘子”并投影桌面占据走廊，右屏同步将每步连杆+夹爪+盘子 OBB 投射到 1 cm
+            网格并实时更新体素占据概率 E_k(x)。重点看第 2 条 rollout 启动的瞬间：高频重复占据的必经通道占据率收敛向
+            1.0（深青），而由起步分布差异带来的低频泛化边缘收敛向 0.05（浅青）；跑完后无缝收束至完整收敛的 3D 概率体素场，并在尾段叠入开着的中层抽屉
+            V_e，落入高占据区的交叠体素在执行前即触发冲突预警（m_e=1.00, o_e=389 cm³）。下一页我们落到 Eq.(1)–(2) 数学形式化与交互式 3D
+            体素场，随后专页展开单视角 RGB-D 在线感知流水线。
+          </aside>
+        </section>
+
+        <!-- ==================== S20: MEASURING THE ENVELOPE (EQ. 1-2 & 3D INTERACTIVE VOXEL FIELD) ==================== -->
+        <section class="vc" data-part="IV · Method" id="slide-p20">
+          <div class="eyebrow">Method ①-b · 离线数学形式化（Eq. 1–2）与交互式 3D 概率体素场</div>
+          <h2>O(n) 零失败测绘 Skill Envelope：从轨迹集合到冲突度量</h2>
+          <div class="grid mt-xs" style="grid-template-columns: 1.08fr 1fr; gap: 20px; align-items: stretch">
+            <!-- LEFT: Hero Interactive 3D Rotating Voxel Canvas + Occupancy Legend -->
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div
+                class="img-wrap enter"
+                style="background: #faf9f5; position: relative; height: 342px; box-shadow: 0 8px 26px rgba(31, 30, 27, 0.07)"
+              >
+                <canvas
+                  id="p20-voxel-canvas"
+                  style="width: 100%; height: 342px; display: block; cursor: grab; touch-action: none"
+                  aria-label="交互式自转 3D 概率体素扫掠空间"
+                ></canvas>
+                <img
+                  id="p20-env-img"
+                  src="assets/paper/env_prob_slice.png"
+                  alt="3D Skill Envelope 实测概率体素"
+                  style="width: 100%; height: 342px; object-fit: contain; display: none"
+                />
+                <button
+                  id="p20-v3d-toggle"
+                  type="button"
+                  aria-pressed="false"
+                  style="
+                    position: absolute;
+                    left: 10px;
+                    top: 10px;
+                    font: 12px var(--f-serif);
+                    background: rgba(250, 249, 245, 0.94);
+                    color: var(--ink-2);
+                    border: 1px solid var(--line-2);
+                    border-radius: 99px;
+                    padding: 3px 11px;
+                    cursor: pointer;
+                    box-shadow: 0 3px 10px rgba(31, 30, 27, 0.1);
+                  "
+                >
+                  ⏸ 暂停
+                </button>
+                <div
+                  class="seg"
+                  role="group"
+                  aria-label="3D 概率体素视图切换"
+                  data-p20-view="p20v"
+                  style="
+                    position: absolute;
+                    right: 10px;
+                    top: 10px;
+                    box-shadow: 0 4px 12px rgba(31, 30, 27, 0.14);
+                    background: rgba(250, 249, 245, 0.95);
+                  "
+                >
+                  <button data-mode="3d" aria-pressed="true" style="padding: 3px 10px; font-size: 12px">3D 旋转</button>
+                  <button data-mode="img" data-src="assets/paper/env_prob_slice.png" style="padding: 3px 10px; font-size: 12px">1cm 剖面</button>
+                  <button data-mode="img" data-src="assets/paper/env_prob_scene.png" style="padding: 3px 10px; font-size: 12px">实景叠加</button>
                 </div>
-                <div class="eq-tag">Eq. (1)</div>
               </div>
-              <div class="eq-card mt-xs">
-                <div class="eq-math">
-                  <i>m</i><sub>e</sub> = max<sub>x∈V<sub>e</sub></sub> <i>E</i><sub>k</sub>(<b>x</b>),　<i>o</i><sub>e</sub> = ∑<sub
-                    >x∈V<sub>e</sub></sub
+
+              <div
+                class="card soft enter"
+                style="--d: 70; padding: 10px 14px; border-left: 4px solid #1e9282; display: flex; flex-direction: column; gap: 7px"
+              >
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+                  <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.03em; color: #165680">
+                    概率体素场 · <i>E</i><sub>k</sub>(<b>x</b>) ∈ [0, 1]（Occupancy）
+                  </div>
+                  <div class="tiny" id="p20-env-tag" style="color: var(--muted); font-size: 11.8px">概念 3D 示意 · 右上可切实测切片/实景</div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: center">
+                  <div>
+                    <div
+                      style="
+                        height: 10px;
+                        border-radius: 99px;
+                        background: linear-gradient(90deg, #a6eaf2 0%, #4aca98 35%, #1e9282 70%, #165680 100%);
+                        border: 1px solid rgba(22, 86, 128, 0.25);
+                      "
+                    ></div>
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 11px;
+                        color: var(--muted);
+                        margin-top: 3px;
+                        font-variant-numeric: tabular-nums;
+                      "
+                    >
+                      <span>0.05 泛化边缘</span><span>0.50</span><span style="color: #165680; font-weight: 700">1.00 必经核心</span>
+                    </div>
+                  </div>
+                  <div style="font-size: 12.4px; line-height: 1.42; color: var(--ink-2)">
+                    <div>
+                      <span style="display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: #e03131; margin-right: 5px"></span
+                      ><b class="t-world">鲜红 <i>V</i><sub>e</sub>∩<i>E</i><sub>k</sub></b
+                      >：撞击区（<i>m</i><sub>e</sub> = 1.00）
+                    </div>
+                    <div style="margin-top: 2px">
+                      <span style="display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: #9a9288; margin-right: 5px"></span
+                      ><b>灰褐 <i>V</i><sub>e</sub>\<i>E</i><sub>k</sub></b
+                      >：未进通道的安全部分
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Eq. 1, Eq. 2 & O(n) Scalability Principle -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 11px">
+              <div class="card p20-card enter" data-p20-card="eq1" style="--d: 90; padding: 12px 16px; border-left: 4px solid var(--c-good)">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 24px">
+                  <div style="font-size: 13.5px; font-weight: 700; color: var(--c-good)">① 经验 3D 占据概率场（离线测绘）</div>
+                  <span class="chip good">零示范 · 零失败 · O(n)</span>
+                </div>
+                <div class="latex-box white" style="padding: 10px 14px">
+                  <div class="eq-pin-box">
+                    <img src="assets/math/eq1_env.svg" class="math-svg" style="height: 46px" alt="E_k(x) = (1/N) sum 1[x in sweep_i] in [0,1]" />
+                    <div class="eq-hl good" data-p20-hl="1" style="left: -2%; width: 18.5%">
+                      <span class="eq-callout align-left">方格 x 被技能 k 扫过的概率（含任务内泛化分布）</span>
+                    </div>
+                    <div class="eq-hl good" data-p20-hl="2" style="left: 24.5%; width: 57%">
+                      <span class="eq-callout">跨 N 次成功轨迹累加 ÷ N → 策略任务内数据分布</span>
+                    </div>
+                  </div>
+                  <span class="eq-num">Eq. (1)</span>
+                </div>
+                <p class="mt-xs" style="font-size: 14.6px; line-height: 1.45">
+                  每步由自身 FK 将<b>连杆 + 夹爪 + 抓持物体</b> OBB（外扩 0.5 cm）投射至 1 cm 网格并取并集，自然刻画冻结策略
+                  <i>k</i> 的真实习惯走廊与泛化分布。
+                </p>
+              </div>
+
+              <div class="card p20-card enter" data-p20-card="eq2" style="--d: 150; padding: 12px 16px; border-left: 4px solid var(--c-world)">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 24px">
+                  <div style="font-size: 13.5px; font-weight: 700; color: var(--c-world)">② 几何冲突判据与清障排序</div>
+                  <span class="chip world">无训练 · 可解释</span>
+                </div>
+                <div class="latex-box white" style="padding: 10px 14px">
+                  <div class="eq-pin-box">
+                    <img
+                      src="assets/math/eq2_overlap.svg"
+                      class="math-svg"
+                      style="height: 39px"
+                      alt="m_e = max_{x in V_e} E_k(x), o_e = sum_{x in V_e} E_k(x)"
+                    />
+                    <div class="eq-hl world" data-p20-hl="3" style="left: -1.5%; width: 46.5%">
+                      <span class="eq-callout align-left">峰值概率：障碍物 Vₑ 最危险一角的撞击概率</span>
+                    </div>
+                    <div class="eq-hl world" data-p20-hl="4" style="left: 55.5%; width: 45.5%">
+                      <span class="eq-callout align-right">期望交叠体积（1 格 = 1 cm³）· 严重度排序</span>
+                    </div>
+                  </div>
+                  <span class="eq-num">Eq. (2)</span>
+                </div>
+                <p class="mt-xs" style="font-size: 14.6px; line-height: 1.45">
+                  <b class="t-world"><i>m</i><sub>e</sub></b
+                  >（峰值概率，无量纲）判“是否踩线”；<b class="t-world"><i>o</i><sub>e</sub></b
+                  >（因 1 体素 = 1 cm³，即<b>期望交叠体积 cm³</b>）用于多障碍物的严重度排序。
+                </p>
+              </div>
+
+              <div
+                class="card soft enter"
+                style="--d: 210; padding: 10px 14px; background: var(--good-soft); border-color: color-mix(in srgb, var(--c-good) 36%, transparent)"
+              >
+                <p style="font-size: 14.2px; line-height: 1.44; color: var(--ink)">
+                  <b class="t-good">为什么是 O(n) 而非 O(n²)：</b>每个 <i>E</i><sub>k</sub> 仅依赖技能 <i>k</i> 自身，新增第 <i>n</i>+1
+                  个技能零耦合、无需组合试错；在线只需接入当前场景的新障碍体素 <i>V</i><sub>e</sub>（<b>下页单帧 RGB-D 免检测器获取</b>）。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive step-by-step formula callout bar (4 focused Eq.1-2 items) -->
+          <div class="fig-bar" style="margin-top: 10px">
+            <div class="fig-note" id="note-p20" style="font-size: 14.2px">
+              按空格或点按钮逐项指读：<b>Eq.(1) 经验占据概率场 → Eq.(2) 峰值撞击概率 <i>m</i><sub>e</sub> 与期望体积 <i>o</i><sub>e</sub></b>
+            </div>
+            <div class="seg" role="group" aria-label="P21 Eq.1-2 公式逐项指读" data-p20-ctl="p20">
+              <button data-p20="0" aria-pressed="true" style="padding: 4px 10px">全览</button>
+              <button data-p20="1" style="padding: 4px 10px">① Eₖ(x)</button>
+              <button data-p20="2" style="padding: 4px 10px">② 1/N∑</button>
+              <button data-p20="3" style="padding: 4px 10px">③ 峰值 mₑ</button>
+              <button data-p20="4" style="padding: 4px 10px">④ 体积 oₑ</button>
+            </div>
+          </div>
+          <span class="fragment plain" data-p20-frag="1" hidden></span>
+          <span class="fragment plain" data-p20-frag="2" hidden></span>
+          <span class="fragment plain" data-p20-frag="3" hidden></span>
+          <span class="fragment plain" data-p20-frag="4" hidden></span>
+          <aside class="notes">
+            这一页聚焦 3D Skill Envelope 的离线数学形式化（Eq. 1–2）与大幅交互式 3D 概率体素场（支持拖动 360° 旋转，也可在右上角切换真实测绘的 1 cm
+            切片与实景叠加）。按空格可逐项指读：① E_k(x) 是 1 cm 体素被技能 k 扫过的经验占据概率；② 跨 N 次正常起步成功轨迹累加求平均，自然覆盖 VLA
+            的任务内泛化分布，且只测自身、零失败数据、总成本 O(n)；③ 峰值 m_e 盯住障碍物 V_e 最危险一角判“踩没踩线”；④ o_e 单位为
+            cm³，用于严重度排序。核心问题随之而来：在线部署时没有仿真器特权状态，障碍体素 V_e 从哪来？下一页我们看单视角 RGB-D 免检测器落地。
+          </aside>
+        </section>
+
+        <!-- ==================== S20B: DETECTOR-FREE SINGLE-VIEW RGB-D ONLINE SENSING PIPELINE ==================== -->
+        <section class="vc" data-part="IV · Method" id="slide-rgbd-pipe">
+          <div class="eyebrow">Method ①-c · 在线感知：无检测器单视角 RGB-D 差分（零 YOLO · 零 SAM · 零物体 Mesh）</div>
+          <h2>单帧深度差分 + FK 去自身，免检测器直连 3D Skill Envelope</h2>
+
+          <!-- Prominent 4-Step Interactive Arrow Flowchart Strip (linked 1:1 with video & Eq.) -->
+          <div class="rgbd-flow enter" role="group" aria-label="单视角 RGB-D 感知四步流程图" data-reel-ctl="rgbdpipe">
+            <button class="rgbd-node" style="--nc: #2e6eb5" data-seek="0" data-end="6.0" data-step="1" aria-pressed="true">
+              <span class="rgbd-num">1</span>
+              <span class="rgbd-meta">
+                <span class="rgbd-t">双帧米制深度</span>
+                <span class="rgbd-sub"
+                  >对比起步 <i>D</i><sub>R</sub> 与接缝 <i>D</i><sub>S<sub>h</sub></sub></span
+                >
+              </span>
+            </button>
+            <svg class="rgbd-arrow" data-arrow-to="2" style="--ac: #c65633" viewBox="0 0 26 18" aria-hidden="true">
+              <line x1="2" y1="9" x2="18" y2="9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M15 3.5 L23.5 9 L15 14.5 Z" fill="currentColor" />
+            </svg>
+            <button class="rgbd-node" style="--nc: #c65633" data-seek="6.0" data-end="10.0" data-step="2" aria-pressed="false">
+              <span class="rgbd-num">2</span>
+              <span class="rgbd-meta">
+                <span class="rgbd-t">逐像素深度差</span>
+                <span class="rgbd-sub"
+                  ><i>D</i><sub>S<sub>h</sub></sub> &lt; <i>D</i><sub>R</sub> − 1 cm（含臂误报）</span
+                >
+              </span>
+            </button>
+            <svg class="rgbd-arrow" data-arrow-to="3" style="--ac: #2c64a8" viewBox="0 0 26 18" aria-hidden="true">
+              <line x1="2" y1="9" x2="18" y2="9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M15 3.5 L23.5 9 L15 14.5 Z" fill="currentColor" />
+            </svg>
+            <button class="rgbd-node" style="--nc: #2c64a8" data-seek="10.0" data-end="14.5" data-step="3" aria-pressed="false">
+              <span class="rgbd-num">3</span>
+              <span class="rgbd-meta">
+                <span class="rgbd-t">2 cm FK 去自身</span>
+                <span class="rgbd-sub">按 <code>qpos</code> 擦除臂残差 · 0 YOLO</span>
+              </span>
+            </button>
+            <svg class="rgbd-arrow" data-arrow-to="4" style="--ac: #4f722b" viewBox="0 0 26 18" aria-hidden="true">
+              <line x1="2" y1="9" x2="18" y2="9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M15 3.5 L23.5 9 L15 14.5 Z" fill="currentColor" />
+            </svg>
+            <button class="rgbd-node" style="--nc: #4f722b" data-seek="14.5" data-end="99" data-step="4" aria-pressed="false">
+              <span class="rgbd-num">4</span>
+              <span class="rgbd-meta">
+                <span class="rgbd-t">π<sup>−1</sup> 反投影判障</span>
+                <span class="rgbd-sub">479 体素入 <i>E</i><sub>k</sub> → <i>m</i><sub>e</sub> = 1.00</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="enter" style="--d: 70; max-width: 726px; margin: 0 auto">
+            <div class="vid" style="aspect-ratio: 1288/696; background: #faf9f5; box-shadow: 0 8px 26px rgba(31, 30, 27, 0.08)">
+              <video
+                id="vid-rgbdpipe"
+                src="assets/media/rgbd_pipeline_anim.mp4"
+                poster="assets/media/rgbd_pipeline_poster.jpg"
+                muted
+                loop
+                playsinline
+                preload="auto"
+                data-autoplay
+              ></video>
+            </div>
+          </div>
+
+          <div
+            class="grid enter"
+            style="--d: 130; grid-template-columns: 1.28fr 1fr; gap: 14px; margin: 12px auto 0; max-width: 1080px; align-items: stretch"
+          >
+            <!-- Left: Synchronized Formula eq_depth.svg -->
+            <div
+              class="card"
+              style="
+                padding: 9px 13px;
+                border-left: 4px solid var(--c-body);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 5px;
+              "
+            >
+              <div class="latex-box white" style="padding: 7px 8px">
+                <div class="eq-pin-box">
+                  <img
+                    src="assets/math/eq_depth.svg"
+                    class="math-svg"
+                    style="max-height: 34px"
+                    alt="V_depth definition from depth difference and FK mask"
+                  />
+                  <div
+                    class="eq-hl good"
+                    data-rgbd-hl="4"
+                    data-rgbd-seek="14.5"
+                    style="left: 28%; width: 19.6%; cursor: pointer"
+                    title="点击跳转至 ④ 相机反投影"
                   >
-                  <i>E</i><sub>k</sub>(<b>x</b>)
+                    <span class="eq-callout">④ 相机反投影 π⁻¹ → 1 cm 体素</span>
+                  </div>
+                  <div
+                    class="eq-hl world"
+                    data-rgbd-hl="2"
+                    data-rgbd-seek="6.0"
+                    style="left: 49.5%; width: 28.5%; cursor: pointer"
+                    title="点击跳转至 ② 深度差分"
+                  >
+                    <span class="eq-callout">② 深度变近 &gt; 1 cm 抓出新表面</span>
+                  </div>
+                  <div
+                    class="eq-hl body"
+                    data-rgbd-hl="3"
+                    data-rgbd-seek="10.0"
+                    style="left: 78.6%; width: 17.6%; cursor: pointer"
+                    title="点击跳转至 ③ FK 去自身"
+                  >
+                    <span class="eq-callout align-right">③ 掩掉 2 cm FK 臂（防误报自己）</span>
+                  </div>
                 </div>
-                <div class="eq-tag">Eq. (2)</div>
               </div>
+              <p style="font-size: 13.2px; line-height: 1.38; color: var(--ink-2)">
+                <b class="t-body">无需识别“这是什么物体”：</b>机器人天然知道自身关节角 <code>qpos</code>，用 FK
+                剔除自身后，其余变近深度像素直接反投影到与 <i>E</i><sub>k</sub> 同一 1 cm 网格。
+              </p>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 12px">
-              <div class="card enter" style="--d: 100; border-left: 4px solid var(--c-good)">
-                <h3>O(n) 测绘 · 零示范 · 零失败数据</h3>
-                <p>仅需每个技能独立跑 <i>N</i> 次成功展开，通过 FK 将连杆、夹爪与抓持物 OBB 投射至 <b>1 cm 体素网格</b>，无需成对组合穷举。</p>
+
+            <!-- Right: Lossless Ground-Truth Equivalence Proof -->
+            <div
+              class="card soft"
+              style="
+                padding: 9px 13px;
+                background: var(--good-soft);
+                border-left: 4px solid var(--c-good);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 5px;
+              "
+            >
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center">
+                <div
+                  style="
+                    background: rgba(255, 255, 255, 0.82);
+                    border-radius: 8px;
+                    padding: 5px 4px;
+                    border: 1px solid color-mix(in srgb, var(--c-good) 28%, transparent);
+                  "
+                >
+                  <div style="font-size: 18px; font-weight: 800; color: var(--c-good); line-height: 1.15; font-variant-numeric: tabular-nums">
+                    0.944
+                  </div>
+                  <div style="font-size: 11px; color: var(--muted); margin-top: 2px">AUROC（真值 0.946）</div>
+                </div>
+                <div
+                  style="
+                    background: rgba(255, 255, 255, 0.82);
+                    border-radius: 8px;
+                    padding: 5px 4px;
+                    border: 1px solid color-mix(in srgb, var(--c-good) 28%, transparent);
+                  "
+                >
+                  <div style="font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums">
+                    656/656
+                  </div>
+                  <div style="font-size: 11px; color: var(--muted); margin-top: 2px">在线 Gating 零分歧</div>
+                </div>
+                <div
+                  style="
+                    background: rgba(255, 255, 255, 0.82);
+                    border-radius: 8px;
+                    padding: 5px 4px;
+                    border: 1px solid color-mix(in srgb, var(--c-good) 28%, transparent);
+                  "
+                >
+                  <div style="font-size: 18px; font-weight: 800; color: var(--c-body); line-height: 1.15; font-variant-numeric: tabular-nums">
+                    341–426ms
+                  </div>
+                  <div style="font-size: 11px; color: var(--muted); margin-top: 2px">单次端到端感知</div>
+                </div>
               </div>
-              <div class="card enter" style="--d: 200; border-left: 4px solid var(--c-body)">
-                <h3>无检测器单视角 RGB-D 感知</h3>
-                <p>
-                  回位后将实时深度与初始参考深度求差（<b>&gt; 1 cm</b>），用 <b>2 cm 膨胀 FK 机械臂 OBB</b> 掩掉自身，直接得到残留点云体素 <i>V</i
-                  ><sub>depth</sub>。
-                </p>
-              </div>
-              <div class="card soft enter" style="--d: 280; padding: 11px 16px">
-                <p style="font-size: 17px">
-                  <b>直觉：</b><i>m</i><sub>e</sub> 判“有没有踩进高概率占据区”（二值 Gating），<i>o</i><sub>e</sub> 算总交叠体积（风险排序）。
-                </p>
-              </div>
+              <p style="font-size: 13.2px; line-height: 1.38; color: var(--ink)">
+                <b class="t-good">无损替代仿真特权状态：</b>单视角仅凭前表面 <b>479</b> 体素即命中 <i>m</i><sub>e</sub> = <b>1.00</b>，与真值 AUROC
+                仅差 <b>0.002</b>。
+              </p>
             </div>
           </div>
+
+          <span class="fragment plain" data-rgbd-frag="2" hidden></span>
+          <span class="fragment plain" data-rgbd-frag="3" hidden></span>
+          <span class="fragment plain" data-rgbd-frag="4" hidden></span>
           <aside class="notes">
-            注意这里精确对齐论文 Sec. III-A 与 III-B：1 cm 体素分辨率、单视角深度差 > 1 cm + 2 cm FK 机械臂掩码，全程不依赖目标检测器或 3D
-            物体网格模型。
+            这一页按空格/翻页键即可顺滑步进四阶段流程图（① → ② → ③ → ④
+            逐段循环播放，自动联动下方公式高亮，无需手动鼠标点选；如需自由跳转也可直接点击任意节点）：① 首先看真实冻结 π0.5
+            执行“开中层抽屉”并完成机械臂回位至接缝 S_h，右侧固定相机直播米制深度流，回位定格后左右滑动对比起步深度 D_R 与接缝深度
+            D_Sh，中层抽屉明显变近约 16 cm；② 按空格进入第二步，逐像素做深度差分 D_Sh < D_R − 1 cm，同时抓出橙红色的开放抽屉与顶部 Panda
+            机械臂因微小回位残差产生的 1,546 个洋红色自身误报像素；③ 再按空格进入第三步，机器人按自身实时关节角 qpos 投影 2 cm 膨胀 FK
+            臂包围盒扫过画面，洋红误报瞬间归零，抽屉像素 100% 保留，右侧同步呈现 3D 玻璃蓝 FK 臂笼与独立浮在桌面上的抽屉点云；④
+            最后按空格进入第四步，将干净像素沿相机反投影 π⁻¹ 抬升到与前两页同一套 1 cm 坐标系中形成 479 个表面体素 V_depth，投入推盘子 Skill Envelope
+            E_k，落入高占据核心区立刻染红报警 m_e = 1.00。全基准统计下，单视角 RGB-D 碰撞预测 AUROC 0.944 对仿真特权真值 0.946 仅差 0.002，在线 Gating
+            656/656 零分歧，单次仅耗时 341–426 ms。
           </aside>
         </section>
 
-        <!-- ==================== S21: CHECK, FREE & TRAINING-FREE GATING ==================== -->
-        <section class="vc" data-part="IV · Method">
+        <!-- ==================== S21: CHECK & FREE GEOMETRIC TOOLS ==================== -->
+        <section class="vc" data-part="IV · Method" id="slide-p21">
           <div class="eyebrow">Method ② · 3D Geometric Tools &amp; Zero-Shot Gating</div>
-          <h2>CHECK 查遮挡、FREE 找空位：双 3D 工具与 0 参数 Gating</h2>
-          <div class="grid g2 mt-s" style="gap: 18px; align-items: start">
-            <div class="card enter" style="padding: 13px 15px; border-top: 3px solid var(--c-world)">
-              <div class="img-wrap">
-                <img src="assets/paper/env_tools_check.png" alt="CHECK 工具真实渲染" />
-                <span class="img-badge t-world">CHECK(k, s) · 碰撞排查与 Gating</span>
+          <h2>双 3D 几何工具：CHECK 零参数判障，FREE 联合避障寻位</h2>
+          <div class="grid g2 mt-xs" style="gap: 18px; align-items: stretch">
+            <!-- Tool 1: CHECK -->
+            <div
+              class="card p20-card enter"
+              data-p21-card="check"
+              style="padding: 12px 16px; border-top: 4px solid var(--c-world); display: flex; flex-direction: column; gap: 8px"
+            >
+              <div class="img-wrap" style="max-height: 198px">
+                <img
+                  src="assets/paper/env_tools_check.png"
+                  alt="CHECK 工具真实渲染"
+                  style="height: 198px; object-fit: cover; object-position: 50% 45%"
+                />
+                <span class="img-badge t-world">CHECK(k, s) · 0 参数碰撞排查与 Gating</span>
               </div>
-              <div class="mt-s" style="display: flex; flex-direction: column; gap: 5px; font-size: 15.5px; color: var(--ink-2)">
-                <div><b class="t-world">① 叠合求交：</b>将残留体素 <i>V</i><sub>e</sub>（红）叠到后继扫掠空间 <i>E</i><sub>k</sub>（绿）上</div>
-                <div><b class="t-world">② 阈值报警：</b>只要踩进 <i>m</i><sub>e</sub> ≥ 0.05，立即标出阻塞物并按交叠量排序</div>
-                <div><b class="t-good">③ 0 参数 Gating：</b>无交叠则<b>直接跳过 LLM 唤醒 VLA</b>；阻塞再调代码</div>
+
+              <div
+                class="latex-box"
+                style="padding: 10px 12px; background: #fdf4f1; border-color: color-mix(in srgb, var(--c-world) 35%, transparent)"
+              >
+                <div class="eq-pin-box">
+                  <img
+                    src="assets/math/eq_check.svg"
+                    class="math-svg"
+                    style="height: 21px"
+                    alt="Blocked(k,s) iff exists e: m_e(k,s) >= tau (tau = 0.05)"
+                  />
+                  <div class="eq-hl world" data-p21-hl="1" style="left: 39.8%; width: 38.2%">
+                    <span class="eq-callout">存在任一残留物 e 踩进 ≥ τ 概率区即报警</span>
+                  </div>
+                  <div class="eq-hl world" data-p21-hl="2" style="left: 78.8%; width: 22.2%">
+                    <span class="eq-callout align-right">预注册固定阈值（零训练 · 不调参）</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <div class="m-step">
+                  <span class="m-dot" style="background: var(--c-world)">1</span>
+                  <div>
+                    <b class="t-world">叠合求交：</b>把残留体素 <i>V</i><sub>e</sub>（红，仿真差分或单帧 <i>V</i><sub>depth</sub>）叠入后继扫掠空间
+                    <i>E</i><sub>k</sub>（绿）。
+                  </div>
+                </div>
+                <div class="m-step">
+                  <span class="m-dot" style="background: var(--c-world)">2</span>
+                  <div>
+                    <b class="t-world">预注册阈值报警：</b>只要踩进 <i>m</i><sub>e</sub> ≥ 0.05（策略 ≥5% 概率扫掠区）即判 <code>BLOCKED</code>，按
+                    <i>o</i><sub>e</sub> 排序返回挡路元素。
+                  </div>
+                </div>
+                <div class="m-step">
+                  <span class="m-dot" style="background: var(--c-good)">3</span>
+                  <div>
+                    <b class="t-good">0 参数双路分流：</b>Clear 直接跳过 LLM 放行 VLA；Blocked 则抽屉/门调解析原语，自由物体调 <code>FREE</code>。
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="card enter" style="--d: 120; padding: 13px 15px; border-top: 3px solid var(--c-good)">
-              <div class="img-wrap">
-                <img src="assets/paper/env_tools_free.png" alt="FREE 工具真实渲染" />
-                <span class="img-badge t-good">FREE(K, s) · 多步安全落点搜索</span>
+
+            <!-- Tool 2: FREE -->
+            <div
+              class="card p20-card enter"
+              data-p21-card="free"
+              style="--d: 120; padding: 12px 16px; border-top: 4px solid var(--c-good); display: flex; flex-direction: column; gap: 8px"
+            >
+              <div class="img-wrap" style="max-height: 198px">
+                <img
+                  src="assets/paper/env_tools_free.png"
+                  alt="FREE 工具真实渲染"
+                  style="height: 198px; object-fit: cover; object-position: 50% 45%"
+                />
+                <span class="img-badge t-good">FREE(K, s) · 多步联合避障寻位与清障</span>
               </div>
-              <div class="mt-s" style="display: flex; flex-direction: column; gap: 5px; font-size: 15.5px; color: var(--ink-2)">
-                <div><b class="t-body">① 合并禁区：</b>对当前与<b>后续所有技能</b>扫掠空间取并集 ⋃<sub>j∈K</sub> <i>E</i><sub>j</sub>（绿+蓝）</div>
-                <div><b class="t-good">② 剔除占位：</b>在桌面上挖掉禁区与其他物体，留下青绿安全网格</div>
-                <div><b class="t-good">③ 最近落点：</b>选最近可达空位 <b>p</b>，由代码平稳推开且<b>不挡后续步</b></div>
+
+              <div class="latex-box" style="padding: 5px 12px; background: #f3f7ee; border-color: color-mix(in srgb, var(--c-good) 35%, transparent)">
+                <div class="eq-pin-box">
+                  <img
+                    src="assets/math/eq_free.svg"
+                    class="math-svg"
+                    style="height: 40px"
+                    alt="p* = argmin ||p - p_e||_2 s.t. V_e(p) disjoint from union E_j and scene occupancy"
+                  />
+                  <div class="eq-hl good" data-p21-hl="3" style="left: 8.8%; width: 32.2%">
+                    <span class="eq-callout align-left">找离原位 pₑ 最近的桌面空位（挪动代价最小）</span>
+                  </div>
+                  <div class="eq-hl good" data-p21-hl="4" style="left: 49.4%; width: 10.8%">
+                    <span class="eq-callout">物体移到候选点 p 后的新 3D 占据</span>
+                  </div>
+                  <div class="eq-hl body" data-p21-hl="5" style="left: 66.5%; width: 15.6%">
+                    <span class="eq-callout">未来所有待执行技能 K 的联合禁区（绿+蓝）</span>
+                  </div>
+                  <div class="eq-hl world" data-p21-hl="6" style="left: 82.2%; width: 18.8%">
+                    <span class="eq-callout align-right">同时避开其他物体 O，交集必须为空</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <div class="m-step">
+                  <span class="m-dot" style="background: var(--c-body)">1</span>
+                  <div>
+                    <b class="t-body">未来联合禁区：</b>对当前与<b>后续所有技能</b>取并集 ⋃<sub>j∈K</sub> <i>E</i><sub>j</sub
+                    ><sup>≥τ</sup>（绿+蓝），确保挪完不挡后面步。
+                  </div>
+                </div>
+                <div class="m-step">
+                  <span class="m-dot" style="background: var(--c-good)">2</span>
+                  <div>
+                    <b class="t-good">同心环搜索 + 碰撞净空：</b>绕物体由近及远搜桌面空位 <b>p</b>，要求与禁区交叠为 0 且距其他物体 𝒪 <b>≥ 1 cm</b>。
+                  </div>
+                </div>
+                <div class="m-step">
+                  <span class="m-dot" style="background: var(--st-warn)">3</span>
+                  <div>
+                    <b class="t-warn">运动学清障 + 分型原语：</b>机械臂接近/操作/撤离全程过 IK
+                    碰撞校验；薄盘子用水平侧推（<code>push</code>），碗/奶酪/瓶用抓放（<code>pick_place</code>）。
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+
+          <!-- Interactive step-by-step formula callout bar -->
+          <div class="fig-bar" style="margin-top: 8px">
+            <div class="fig-note" id="note-p21" style="font-size: 14.2px">
+              按空格或点按钮逐项指读：<b>CHECK 零参数门控 → FREE 最近安全落点与联合避障约束</b>
+            </div>
+            <div class="seg" role="group" aria-label="P21 公式逐项指读" data-p21-ctl="p21">
+              <button data-p21="0" aria-pressed="true" style="padding: 4px 9px">全览</button>
+              <button data-p21="1" style="padding: 4px 9px">① ∃mₑ≥τ</button>
+              <button data-p21="2" style="padding: 4px 9px">② τ=0.05</button>
+              <button data-p21="3" style="padding: 4px 9px">③ 最近 p*</button>
+              <button data-p21="4" style="padding: 4px 9px">④ Vₑ(p)</button>
+              <button data-p21="5" style="padding: 4px 9px">⑤ 联合禁区</button>
+              <button data-p21="6" style="padding: 4px 9px">⑥ 避开 O</button>
+            </div>
+          </div>
+          <span class="fragment plain" data-p21-frag="1" hidden></span>
+          <span class="fragment plain" data-p21-frag="2" hidden></span>
+          <span class="fragment plain" data-p21-frag="3" hidden></span>
+          <span class="fragment plain" data-p21-frag="4" hidden></span>
+          <span class="fragment plain" data-p21-frag="5" hidden></span>
+          <span class="fragment plain" data-p21-frag="6" hidden></span>
           <aside class="notes">
-            这一页直观拆解两个核心 3D 工具：CHECK 回答“会不会撞、谁挡路”，直接以 m_e ≥ 0.05 做 0 参数 3D 几何 Gating（无需额外训练）——干净接缝完全跳过
-            LLM 直通冻结 VLA；FREE 回答“挡路的自由物体该挪去哪儿”，通过联合避开后续所有待执行技能的 3D 扫掠空间，保证挪完不制造新冲突。
+            这一页支持按空格逐项指读 CHECK 和 FREE 两个核心几何工具的公式：① CHECK 只要存在任一残留物 e 的峰值交叠概率 m_e ≥ τ 即判阻塞；② τ=0.05
+            是事前预注册固定的 0 参数阈值，无需失败数据；③ FREE 在桌面找离障碍物当前位置 p_e 欧氏距离最近的落点 p*（挪动代价最小）；④ V_e(p)
+            是假想把物体放到候选位姿 p 后的 3D 碰撞体素；⑤ 必须避开当前与后续待执行技能集合 K 的联合 3D 扫掠禁区（防止挪完挡住下一步）；⑥
+            同时也必须避开场景其他物体 O（净空 ≥1 cm），交集必须为空。
           </aside>
         </section>
 
         <!-- ==================== S22: 5-PARAMETER READINESS MODEL ==================== -->
-        <section class="vc" data-part="IV · Method">
+        <section class="vc" data-part="IV · Method" id="slide-p22">
           <div class="eyebrow">Method ③ · Calibrated Readiness Model（Eq. 3）</div>
-          <h2>需要连续成功率时：5 参数 Readiness Model 怎么算？</h2>
-          <p class="small enter" style="margin-top: 4px">
-            在线闭环 Gating 只需 0 参数 <code>CHECK</code>；当需要<b>多步顺序打分</b>或与 VLM 对比 <b>AUROC</b> 时，用 5 个标量参数把几何交叠映射为
-            0%–100% 就绪概率：
+          <h2>需要连续成功率时：5 参数乘法危险度模型（Eq. 3）</h2>
+          <p class="small enter" style="margin-top: 3px">
+            在线 Gating 只需 0 参数 <code>CHECK</code>；当需要<b>输出 0%–100% 连续成功率</b>（用于排程打分或与 VLM 比拼
+            <b>AUROC</b>）时，把两关过关概率相乘：
           </p>
 
-          <div class="eq3-stage mt-s enter" id="stage-eq3" style="--d: 80">
+          <div class="eq3-stage mt-xs enter" id="stage-eq3" style="--d: 80">
             <span class="eq3-tag">Eq. (3)</span>
             <div
               class="eq3-row"
@@ -3005,7 +4002,7 @@
               <div class="eq3-term body" data-eq3-hover="body">
                 <img src="assets/math/eq3_body.svg" class="eq3-svg" alt="Body 基础成功率项" />
                 <div class="eq3-pill body">
-                  ① Body 基础成功率 <span class="sub-p">（3 参数：<i>b</i><sub>0</sub>, <i>b</i><sub>1</sub>, <i>b</i><sub>2</sub>）</span>
+                  第 1 关：手臂基础概率 <span class="sub-p">（<i>b</i><sub>0</sub>, <i>b</i><sub>1</sub>, <i>b</i><sub>2</sub>）</span>
                 </div>
               </div>
               <div style="padding-top: 4px">
@@ -3014,14 +4011,14 @@
               <div class="eq3-term world" data-eq3-hover="world">
                 <img src="assets/math/eq3_world.svg" class="eq3-svg" alt="每个残留物的无碰撞存活率连乘项" />
                 <div class="eq3-pill world">
-                  ② 残留物无碰撞存活率连乘 <span class="sub-p">（2 参数：<i>a</i>, <i>c</i> &gt; 0）</span>
+                  第 2 关：障碍存活连乘 <span class="sub-p">（<i>a</i>, <i>c</i> &gt; 0）</span>
                 </div>
               </div>
             </div>
 
             <div class="eq3-sim">
               <div style="display: flex; align-items: center; gap: 10px">
-                <span class="tiny" style="font-weight: 600; color: var(--ink-2)">代入算一算</span>
+                <span class="tiny" style="font-weight: 600; color: var(--ink-2)">代入算一算（按空格或点击）</span>
                 <div class="seg" role="group" aria-label="Readiness Model 场景代入" data-eq3-ctl="eq3">
                   <button data-case="0" aria-pressed="true">无交叠（开抽屉→打开灶）</button>
                   <button data-case="1">轻度擦边</button>
@@ -3040,39 +4037,245 @@
             </div>
           </div>
 
-          <div class="grid g3 mt-s" style="gap: 16px">
-            <div class="card eq3-card fragment" data-eq3-card="body" style="border-top: 3px solid var(--c-body); padding: 12px 16px">
-              <div class="tiny t-body" style="font-weight: 600">直观拆解 ① · 手臂对得有多准</div>
-              <h3 style="margin-top: 3px">无障碍时的基础概率</h3>
-              <p style="font-size: 15.5px">
-                只看手臂回位后离标准起点的位置与姿态误差
-                <img src="assets/math/eq3_etilde.svg" class="eq3-inline" alt="e_pos, e_ori" />；越贴近训练起点，<i>σ</i>(·) 越接近 1。
-              </p>
-            </div>
-            <div class="card eq3-card fragment" data-eq3-card="world" style="border-top: 3px solid var(--c-world); padding: 12px 16px">
-              <div class="tiny t-world" style="font-weight: 600">直观拆解 ② · 逐个障碍过关连乘</div>
-              <h3 style="margin-top: 3px">不撞不扣分，一撞指数衰减</h3>
-              <p style="font-size: 15.5px">
-                残留物 <i>e</i> 不交叠（<i>m</i><sub>e</sub> = <i>o</i><sub>e</sub> = 0）时 <i>e</i><sup>0</sup> = 1
-                <b>零扣分</b>；一旦侵入扫掠区则指数衰减，多物体独立连乘。
+          <div class="grid g3 mt-s" style="gap: 15px">
+            <div
+              class="card eq3-card fragment"
+              data-eq3-card="body"
+              data-eq3-step="1"
+              style="border-top: 3px solid var(--c-body); padding: 11px 15px"
+            >
+              <div class="tiny t-body" style="font-weight: 600">第 1 关 · 手臂站得准不准</div>
+              <h3 style="margin-top: 3px; font-size: 19px">没障碍时，自己能成多少？</h3>
+              <p style="font-size: 15px">
+                只看回位后离标准起点偏了多少
+                <img src="assets/math/eq3_etilde.svg" class="eq3-inline" alt="e_pos, e_ori" />；站得越准，基础成功率越接近
+                <b>96%</b>（跟单做技能差不多）。
               </p>
             </div>
             <div
               class="card eq3-card fragment"
               data-eq3-card="world"
-              style="border-top: 3px solid var(--c-good); padding: 12px 16px; background: var(--good-soft)"
+              data-eq3-step="2"
+              style="border-top: 3px solid var(--c-world); padding: 11px 15px"
             >
-              <div class="tiny t-good" style="font-weight: 600">直观拆解 ③ · 零抽屉也能泛化的秘密</div>
-              <h3 style="margin-top: 3px">不含物体类别 ID，只认几何</h3>
-              <p style="font-size: 15.5px">
-                模型根本不知道挡路的是抽屉还是盘子——只用小物体拟合出 (<i>a</i>, <i>c</i>)，遇到全新抽屉照样算出 <b>0.912</b>。
+              <div class="tiny t-world" style="font-weight: 600">第 2 关 · 躲过每个挡路物</div>
+              <h3 style="margin-top: 3px; font-size: 19px">不碰不扣分，一撞存活率暴跌</h3>
+              <p style="font-size: 15px">
+                障碍没进扫掠区（<i>m</i>=<i>o</i>=0）时 <i>e</i><sup>0</sup>=1
+                <b>一分不扣</b>；一旦撞进去，存活率按指数骤降；多障碍则<b>把各自存活率全乘起来</b>（单→多 <b>0.971</b>）。
+              </p>
+            </div>
+            <div
+              class="card eq3-card fragment"
+              data-eq3-card="world"
+              data-eq3-step="3"
+              style="border-top: 3px solid var(--c-good); padding: 11px 15px; background: var(--good-soft)"
+            >
+              <div class="tiny t-good" style="font-weight: 600">本质揭秘 · 非神经网络（生存分析统计模型）</div>
+              <h3 style="margin-top: 3px; font-size: 19px">带物理结构的 5 参数解析公式</h3>
+              <p style="font-size: 15px">
+                本质是<b>乘法危险度统计模型</b>：只用 5 个标量（<i>b</i><sub>0–2</sub> 管手臂，<i>a</i>, <i>c</i>&gt;0 管交叠）做最大似然拟合，<b
+                  >不认物体 ID</b
+                >，零抽屉测抽屉 <b>0.912</b>（打平 MLP，胜 LR 0.704）。
               </p>
             </div>
           </div>
+          <span class="fragment plain" data-eq3-case-frag="1" hidden></span>
+          <span class="fragment plain" data-eq3-case-frag="2" hidden></span>
           <aside class="notes">
-            这一页用原生 LaTeX 矢量排版拆解 5 参数 Readiness
-            Model：左边蓝色是手臂没偏时的基础成功率，右边红棕色是每个残留物各自不撞车的存活率连乘。现场可点击公式下方的三个真实场景按钮直观代入：开抽屉接打开灶时交叠为
-            0，e^0=1 零扣分（96%）；一旦像推盘子那样撞进 418 cm³，存活率指数骤降至 0.03，整项拉低到 3%。
+            这一页按空格分 5 拍讲解 Eq.(3)：前 3 拍逐张弹出大白话拆解（第 1 关手臂站准的基础成功率 → 第 2 关躲过每个挡路物的存活率连乘 →
+            本质揭秘：它不是神经网络，只是 5 个物理标量做最大似然拟合，不认物体 ID，强迫 a, c > 0 且单障碍风险有上限
+            1，所以只用桌面小物体拟合也能外推到未见抽屉拿到 0.912，打平 12 特征 MLP、远胜同特征普通逻辑回归 0.704）；第 4、5
+            拍按空格自动演示三个真实场景代入：无交叠 0.96×1.00=96% → 轻度擦边 0.96×0.46=44% → 强阻塞（开抽屉→推盘子）0.96×0.03=3%！
+          </aside>
+        </section>
+
+        <!-- ==================== S23: ONLINE SCHEDULING & DUAL-LANE GATING (NEW) ==================== -->
+        <section class="vc" data-part="IV · Method">
+          <div class="eyebrow">Method ④ · Online Planning, Goal Semantics &amp; Envelope Gating</div>
+          <h2>在线闭环分工：约束排程 + 3D 几何 Gating（5.60× 提速来源）</h2>
+
+          <div class="grid g-55 mt-xs" style="gap: 16px; align-items: stretch">
+            <!-- Top-Left: Constrained Ordering + Persistent vs Transient -->
+            <div
+              class="card enter"
+              style="
+                padding: 12px 15px;
+                border-left: 4px solid var(--c-body);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 8px;
+              "
+            >
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <h3 style="margin: 0; color: var(--c-body); font-size: 19px">① 事前约束排程（Plan / <code>forecast</code>）</h3>
+                <span class="chip body">减少冲突与返工</span>
+              </div>
+              <div class="latex-box white" style="padding: 7px 66px 7px 14px">
+                <img src="assets/math/eq_plan.svg" class="math-svg" style="height: 45px" alt="Constrained sequence planning objective" />
+                <span class="eq-num">Sec. III-C</span>
+              </div>
+              <div class="grid g2" style="gap: 9px">
+                <div
+                  style="
+                    background: var(--clay-soft);
+                    border-radius: 8px;
+                    padding: 8px 10px;
+                    border: 1px solid color-mix(in srgb, var(--c-world) 28%, transparent);
+                  "
+                >
+                  <div style="font-size: 13px; font-weight: 700; color: var(--c-world)">持久终点目标（Persistent）</div>
+                  <div style="font-size: 13.2px; color: var(--ink-2); line-height: 1.38; margin-top: 2px">
+                    例：<b>开中层抽屉</b>（结束须仍开着）→ 约束 <i>C</i> 优先<b>排最后</b>；若被迫关闭，<b>链尾重做</b>。
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: var(--good-soft);
+                    border-radius: 8px;
+                    padding: 8px 10px;
+                    border: 1px solid color-mix(in srgb, var(--c-good) 28%, transparent);
+                  "
+                >
+                  <div style="font-size: 13px; font-weight: 700; color: var(--c-good)">瞬态子动作（Transient）</div>
+                  <div style="font-size: 13.2px; color: var(--ink-2); line-height: 1.38; margin-top: 2px">
+                    例：<b>开顶层抽屉放碗</b> → 事后代码关抽屉<b>碗仍在里面</b>，清障不破坏目标。
+                  </div>
+                </div>
+              </div>
+              <div style="background: var(--body-soft); border-radius: 7px; padding: 6px 10px; font-size: 13px; color: var(--ink); line-height: 1.38">
+                <b class="t-body">提速 ① · 好上下文缩短思考：</b><code>forecast</code> 直接喂 3D 冲突概率，减少 LLM 空转推理与返工（每步仍问 LLM
+                也先快 <b>2.34×</b>，Qwen4 费 <b>−12.3%</b>）。
+              </div>
+            </div>
+
+            <!-- Top-Right: Dual-Lane Gating Fast Path Visual -->
+            <div
+              class="card enter"
+              style="
+                --d: 110;
+                padding: 12px 15px;
+                border-left: 4px solid var(--c-good);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 6px;
+              "
+            >
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <h3 style="margin: 0; color: var(--c-good); font-size: 19px">② 在线双路 Gating（只在必要时醒 LLM）</h3>
+                <span class="chip ok">341–368 ms</span>
+              </div>
+              <svg
+                class="dg"
+                viewBox="0 0 510 144"
+                width="100%"
+                role="img"
+                aria-label="在线 3D 几何 Gating 87.8% 直通 VLA 与 12.2% 唤醒代码恢复双路分流图"
+              >
+                <defs>
+                  <marker id="ar-g23-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#5F7D3A" />
+                  </marker>
+                  <marker id="ar-g23-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9z" fill="#C6613F" />
+                  </marker>
+                </defs>
+                <!-- Input gate -->
+                <rect x="4" y="39" width="132" height="66" rx="10" fill="#FBF5E8" stroke="#C9821E" stroke-width="1.8" />
+                <text x="70" y="63" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #9e630f">HOME + RGB-D</text>
+                <text x="70" y="82" text-anchor="middle" style="font-size: 12.5px; font-weight: 700; fill: #1f1e1b">CHECK(k, s)</text>
+                <text x="70" y="98" text-anchor="middle" style="font-size: 10.5px; fill: #8a867b">656/656 与真值一致</text>
+
+                <!-- Upper Fast Lane (87.8%) -->
+                <path
+                  d="M 138 57 C 175 57, 178 29, 214 29"
+                  fill="none"
+                  stroke="#5F7D3A"
+                  stroke-width="3.2"
+                  class="flow-fast"
+                  marker-end="url(#ar-g23-g)"
+                />
+                <rect x="220" y="3" width="286" height="54" rx="10" fill="#EEF3E7" stroke="#5F7D3A" stroke-width="1.8" />
+                <rect x="230" y="12" width="66" height="22" rx="11" fill="#5F7D3A" />
+                <text x="263" y="27" text-anchor="middle" class="num" style="font-size: 12.5px; font-weight: 700; fill: #fff">87.8%</text>
+                <text x="304" y="27" style="font-size: 14px; font-weight: 700; fill: #2d4417">Clear → 跳过 LLM 直通 VLA</text>
+                <text x="232" y="48" style="font-size: 11.8px; fill: #4a6b29">288/328 干净接缝 · 0 次 VLM 呼叫 · 毫秒级放行</text>
+
+                <!-- Lower Recovery Lane (12.2%) -->
+                <path
+                  d="M 138 89 C 175 89, 178 114, 214 114"
+                  fill="none"
+                  stroke="#C6613F"
+                  stroke-width="2.2"
+                  class="flow-fast"
+                  marker-end="url(#ar-g23-w)"
+                />
+                <rect x="220" y="84" width="286" height="56" rx="10" fill="#FDF3EF" stroke="#C6613F" stroke-width="1.6" />
+                <rect x="230" y="93" width="66" height="22" rx="11" fill="#C6613F" />
+                <text x="263" y="108" text-anchor="middle" class="num" style="font-size: 12.5px; font-weight: 700; fill: #fff">12.2%</text>
+                <text x="304" y="108" style="font-size: 14px; font-weight: 700; fill: #b8382a">Blocked → 唤醒 LLM / 代码</text>
+                <text x="232" y="129" style="font-size: 11.8px; fill: #8c3e24">仅 40/328 阻塞接缝清障 → 自动回位复检再走 VLA</text>
+              </svg>
+              <div style="background: var(--good-soft); border-radius: 7px; padding: 6px 10px; font-size: 13px; color: var(--ink); line-height: 1.38">
+                <b class="t-good">提速 ② · 按需唤醒省 API &amp; Token：</b><code>CHECK</code> 仅在必要阻塞时调用 LLM 判缝，外部 API 调用直砍
+                <b>−70.4%</b>，总耗时提速 <b>5.60×</b>。
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom: Unified 4-Mode Comparison Table bridging Method -> RQ3/RQ4 -->
+          <div class="card mt-s enter" style="--d: 190; padding: 10px 15px">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px">
+              <span style="font-size: 15.5px; font-weight: 700; color: var(--ink)">③ 打通后续实验（RQ3–RQ4）：四种在线闭环模式速查对照</span>
+              <span class="tiny">同一套 3D 接口，既支持确定性规划，也赋能自主 LLM Agent</span>
+            </div>
+            <table class="mode-tbl">
+              <thead>
+                <tr>
+                  <th style="width: 24%">闭环模式</th>
+                  <th style="width: 28%">序列规划方式</th>
+                  <th style="width: 28%">每处接缝决策</th>
+                  <th style="width: 20%">128 链结果 · 耗时</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Tool-Free Agent</b> <span class="tiny">(B3t)</span></td>
+                  <td>仅凭目标文本由 LLM 排程</td>
+                  <td>每步问 LLM + VLM 看图判缝</td>
+                  <td class="num">73.4–85.9% · <b>950 s</b></td>
+                </tr>
+                <tr>
+                  <td><b>Plan+Fix</b> <span class="tiny">(B2 确定性)</span></td>
+                  <td>离线约束排程 arg max<sub>C</sub> ∏ p̂</td>
+                  <td>状态 <code>CHECK</code> → 代码清障 / VLA</td>
+                  <td class="num"><b class="t-body">93.8%</b> · 无 LLM 延迟</td>
+                </tr>
+                <tr>
+                  <td><b>Agent + RGB-D (All)</b></td>
+                  <td>LLM 调 <code>forecast</code> 预估冲突</td>
+                  <td>每步问 LLM（调用单帧深度 <code>CHECK</code>）</td>
+                  <td class="num"><b class="t-body">93.8%</b> · 406 s (2.34×)</td>
+                </tr>
+                <tr class="us">
+                  <td><b class="t-good">Agent + RGB-D Gating</b></td>
+                  <td>LLM 调 <code>forecast</code> 预估冲突</td>
+                  <td>
+                    <b>深度 <code>CHECK</code> 放行 87.8% 干净接缝</b>，仅阻塞醒 LLM
+                  </td>
+                  <td class="num"><b class="t-good">93.8% · 170 s (5.60×)</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="notes">
+            新增的这一页把整个在线架构和后面的 RQ3/RQ4 实验彻底打通：① 事前排程根据约束 C
+            区分“持久终点目标”（如开中层抽屉，优先排最后、被迫关了链尾重做）和“瞬态子动作”（如开顶层抽屉放碗，事后关抽屉不影响结果），最大化修复后连乘成功率；②
+            在线 Gating 利用 341–368 ms 的单帧 RGB-D CHECK 把 87.8% 的干净接缝直接跳过 LLM 放行给冻结 VLA，只在 12.2% 真阻塞时唤醒 LLM 与代码清障；③
+            下方表格清晰对应后面实验里的四个条件：Tool-Free Agent（950 秒）、确定性 Plan+Fix（93.8%）、每步问 LLM 的 RGB-D Agent（406
+            秒，2.34×），以及开启 3D 几何 Gating 后的主力方案（保持 93.8% 同时砍到 170 秒，5.60× 提速）。
           </aside>
         </section>
 
@@ -3087,6 +4290,10 @@
         <!-- ==================== S24: RQ1 DETECTION & GENERALIZATION ==================== -->
         <section class="vc" data-part="V · Experiments">
           <div class="eyebrow">RQ1 · Pre-Execution Detection &amp; Generalization</div>
+          <div class="rq-q">
+            <span class="rq-pill">RQ1 之问</span
+            ><span>无需失败数据，<b>单帧深度</b>能否精准预测碰撞？3D 几何学到的是<b>物理规律</b>还是死背任务对？</span>
+          </div>
           <h2>单帧深度追平仿真真值（0.944），零抽屉训练也能跨类泛化</h2>
           <div class="grid g-58 mt-s" style="align-items: start">
             <div class="enter">
@@ -3120,10 +4327,14 @@
         <!-- ==================== S25: RQ2A VS FRONTIER VLMS ==================== -->
         <section class="vc" data-part="V · Experiments">
           <div class="eyebrow">RQ2 (a) · VLMs vs. 3D Geometry</div>
+          <div class="rq-q">
+            <span class="rq-pill">RQ2(a) 之问</span
+            ><span>直接让<b>前沿多模态大模型（VLM）</b>看现场高清图判缝，能否替代策略自测的 3D Skill Envelope？</span>
+          </div>
           <h2>为什么 VLM 判不准接缝？它看不见策略动态轨迹的 3D 占据空间</h2>
           <div class="grid g2 mt-s" style="align-items: start; gap: 18px">
             <div class="enter">
-              <div class="chart-title">429 个测试交接态：3 家 VLM × 3 种提示全面落后</div>
+              <div class="chart-title">429 个测试交接态：3 家 VLM 统一看高清图（A2）全面落后</div>
               <div class="chart" data-chart="rq2_vlm" data-label="3D Skill Envelope 与前沿 VLM 的 AUROC 对比"></div>
             </div>
             <div class="enter" style="--d: 140">
@@ -3132,7 +4343,8 @@
             </div>
           </div>
           <p class="takeaway mt-s fragment">
-            VLM 只能看见静止场景，看不见策略执行时的动态占据空间——因此 <b>Qwen4-Max</b> 几乎把全部 9 个技能都判成挡路（<b>7/7</b>）。
+            VLM 只看静图、看不见策略动态轨迹，<b>见抽屉就无差别报警（安全区 20/21 假阳性误报 ✗）</b>，锁死同一现场后三家全线暴跌（0.67 / 0.61 /
+            0.56，纯文本 GLM 仅 0.50）；我们靠 3D 交叠一刀切分（<b>75–499 vs. 0–6 cm³ ✓</b>）。
           </p>
           <aside class="notes">
             即使给最强的多模态模型看高清现场图，它也不知道冻结策略的机械臂实际会从哪条三维轨迹扫过去，所以同一现场下区分哪步会撞时显著落后（0.666 vs
@@ -3143,36 +4355,40 @@
         <!-- ==================== S26: RQ2B CODE RECOVERY & LIVE FREE VIDEO ==================== -->
         <section class="vc" data-part="V · Experiments">
           <div class="eyebrow">RQ2 (b) · Code Recovery &amp; FREE Clearing</div>
+          <div class="rq-q">
+            <span class="rq-pill">RQ2(b) 之问</span
+            ><span>遇到物理阻塞时，应让<b>冻结 VLA 用逆指令自救</b>，还是交由<b>轻量代码与 FREE 事前清障</b>？</span>
+          </div>
           <h2>VLA 收拾不了分布外接缝（0.4%），代码与 FREE 全面接管</h2>
           <div class="grid g-42 mt-s" style="align-items: start">
             <div class="enter">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px">
-                <span class="tiny">实拍对比（可切换）</span>
+                <span class="tiny">实拍对照（可切换）</span>
                 <div class="seg" role="group" aria-label="RQ2b 视频切换" data-vid-ctl="rq2">
+                  <button
+                    data-src="assets/media/drawer_inverse_vs_code_compare.mp4"
+                    data-poster="assets/media/drawer_inverse_vs_code_compare_poster.jpg"
+                    data-rate="1"
+                    data-cap="实拍：冻结 π₀.₅ 逆指令反把碗塞进抽屉（左）vs. ~30 行代码干净闭合（右）"
+                    aria-pressed="true"
+                  >
+                    关抽屉 VLA vs 代码
+                  </button>
                   <button
                     data-src="assets/media/free_plate_compare.mp4"
                     data-poster="assets/media/free_plate_compare_poster.jpg"
                     data-rate="1"
                     data-cap="实拍：盘子挡路只回位失败（左）vs. FREE 安全推开后 π₀.₅ 一次成功（右）"
-                    aria-pressed="true"
                   >
                     FREE 推盘子对照
-                  </button>
-                  <button
-                    data-src="assets/close_drawer.mp4"
-                    data-poster="assets/close_poster.jpg"
-                    data-rate="0.5"
-                    data-cap="0.5× 慢放：~30 行解析关抽屉代码（98.6%，对比让 VLA 自己关仅 0.4%）"
-                  >
-                    关抽屉代码 0.5×
                   </button>
                 </div>
               </div>
               <div class="vid" style="aspect-ratio: 16/9">
                 <video
                   id="vid-rq2"
-                  src="assets/media/free_plate_compare.mp4"
-                  poster="assets/media/free_plate_compare_poster.jpg"
+                  src="assets/media/drawer_inverse_vs_code_compare.mp4"
+                  poster="assets/media/drawer_inverse_vs_code_compare_poster.jpg"
                   muted
                   loop
                   playsinline
@@ -3180,80 +4396,155 @@
                   data-autoplay
                 ></video>
               </div>
-              <figcaption id="cap-rq2" class="tiny">实拍：盘子挡路只回位失败（左）vs. FREE 安全推开后 π<sub>0.5</sub> 一次成功（右）</figcaption>
+              <figcaption id="cap-rq2" class="tiny">实拍：冻结 π<sub>0.5</sub> 逆指令反把碗塞进抽屉（左）vs. ~30 行代码干净闭合（右）</figcaption>
               <div class="card soft mt-s" style="border-left: 3px solid var(--st-warn); padding: 9px 13px">
                 <p style="font-size: 15px">
-                  <b class="t-warn">可达边界</b>：全部桌面自由物体 71 次测试达 <b>94.4%</b>（追平真值 97.2%）；高柜顶酒瓶受机械臂可达性限制，可行率
-                  <b>43.5%</b>。
+                  <b class="t-warn">可达边界</b>：全部桌面自由物体 71 次测试达 <b>94.4%</b>（追平特权复位
+                  97.2%）；高柜顶酒瓶受机械臂可达性限制，可行率 <b>43.5%</b>。
                 </p>
               </div>
             </div>
             <div class="enter" style="--d: 140">
-              <div class="chart-title">让 VLA 自己修 vs. 事前代码清障：两步成功率对比</div>
-              <div class="chart" data-chart="rq2_recovery" data-label="让 VLA 自己修、等撞了再修与事前代码清障的成功率对比"></div>
-              <p class="small mt-xs">
-                直接让冻结 π<sub>0.5</sub> 关抽屉仅 <b>0.4%</b>，~30 行代码即达
-                <b>98.6%</b>；事前主动清障（<b>95.6%</b>）显著胜过等撞了再修（<b>84.4%</b>）。
+              <div class="card" style="padding: 10px 14px; margin-bottom: 10px; border-left: 4px solid var(--c-good)">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px">
+                  <span style="font-size: 14px; font-weight: 600; color: var(--ink)">原子修复能力 · 关抽屉本身成功率</span>
+                  <span class="tiny">VLA 逆指令 vs. ~30 行解析代码</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center">
+                  <div style="background: var(--paper-2); border-radius: 8px; padding: 6px 10px">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; color: var(--ink-2)">
+                      <span>冻结 π<sub>0.5</sub> 逆指令关抽屉</span>
+                      <b class="t-fail num" style="font-size: 17px">0.4%</b>
+                    </div>
+                    <div style="height: 6px; background: var(--line); border-radius: 99px; margin-top: 4px; overflow: hidden">
+                      <div style="width: 1.5%; height: 100%; background: var(--c-fail); border-radius: 99px"></div>
+                    </div>
+                    <div class="tiny" style="margin-top: 2px; font-size: 11.5px">仅 1 / 280 次成功（分布外指令失效）</div>
+                  </div>
+                  <div style="background: var(--good-soft); border-radius: 8px; padding: 6px 10px">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; color: var(--ink)">
+                      <span><b>~30 行解析代码原语</b></span>
+                      <b class="t-good num" style="font-size: 17px">98.6%</b>
+                    </div>
+                    <div
+                      style="
+                        height: 6px;
+                        background: color-mix(in srgb, var(--c-good) 20%, transparent);
+                        border-radius: 99px;
+                        margin-top: 4px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div style="width: 98.6%; height: 100%; background: var(--c-good); border-radius: 99px"></div>
+                    </div>
+                    <div class="tiny" style="margin-top: 2px; font-size: 11.5px; color: var(--c-good)">138 / 140 干净修复（中层 90/90）</div>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-title" style="margin-bottom: 2px">
+                清障后的<b>后继技能两步成功率</b>（全 640 接缝：82.8% → <b>92.3%</b>，追平 92.8% 特权复位）
+              </div>
+              <div class="chart" data-chart="rq2_recovery" data-label="铰接抽屉与自由物体清障后的后继技能两步成功率对比"></div>
+              <p class="tiny mt-xs" style="color: var(--ink-2); font-size: 14.5px; line-height: 1.45">
+                <b>要点：</b>中层抽屉事前清障（<b>95.6%</b>）显著胜过撞后补救（84.4%）并统计追平特权复位（93.3%，+2.2 n.s.）；自由物体上
+                <code>FREE</code> 显著胜过只回位与安慰剂空等（不动障碍物仅原地等待回位）。
               </p>
             </div>
           </div>
           <aside class="notes">
-            左侧内置了工作站实拍的两段视频，点击右上角按钮可现场切换：默认播放自由物体盘子 FREE 推开的左右分屏对照（左边只回位失败，右边 FREE
-            找到安全区推开后成功），点第二个按钮切 0.5× 慢放关抽屉代码。
+            左侧内置两段工作站高清左右分屏实拍对照，点击右上角按钮可现场切换：默认播放“冻结 π0.5 逆指令关抽屉 vs ~30 行代码原语”——左边让 π0.5 执行
+            close the middle drawer，它完全没见过逆指令，不仅 300
+            步没关上抽屉，还退化回训练分布把桌上的碗抓起来塞进了抽屉里（二次破坏）；右边同快照起点 177 步干净闭合且 0
+            副作用。点第二个按钮可切看自由物体盘子 FREE 推开的左右分屏对照（左边只回位失败，右边 FREE 找到安全区推开后 π0.5 一次成功）。
           </aside>
         </section>
 
         <!-- ==================== S27: RQ3 MULTI-STEP CHAINS & DUAL LLMS ==================== -->
         <section class="vc" data-part="V · Experiments">
           <div class="eyebrow">RQ3 · Multi-Step Chains &amp; Cross-LLM Orchestration</div>
+          <div class="rq-q">
+            <span class="rq-pill">RQ3 之问</span
+            ><span>单接缝收益在 <b>3–4 步多目标长链</b>中能否放大？换成<b>更强的旗舰 LLM</b> 后 3D 工具是否依然关键？</span>
+          </div>
           <h2>两代 LLM 拿到 3D 工具后，双双收敛至 91.4% 同一上限</h2>
-          <div class="grid g-58 mt-s" style="align-items: start">
+          <div class="grid g-55 mt-s" style="align-items: start; gap: 18px">
             <div class="enter">
               <div class="chart-title">LIBERO-Goal 128 条含抽屉 3–4 步多目标长链完成率</div>
               <div class="chart" data-chart="rq3_chains" data-label="128 条含抽屉长链的各方法成功率"></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 11px">
-              <div class="grid g2" style="gap: 10px">
-                <div class="kpi enter" style="--d: 90">
-                  <div class="val t-good">0 → 28<span style="font-size: 19px; color: var(--muted)"> /32</span></div>
-                  <div class="lbl">双抽屉强冲突组<br />确定性排程+清障几乎满血</div>
+              <div class="grid g2 mt-xs" style="gap: 10px">
+                <div class="card soft" style="padding: 8px 12px; display: flex; align-items: baseline; justify-content: space-between">
+                  <span class="tiny" style="color: var(--ink-2)">双抽屉强冲突组</span>
+                  <b class="t-good num" style="font-size: 18px">0 → 28<span class="tiny" style="font-weight: 400"> /32</span></b>
                 </div>
-                <div class="kpi enter" style="--d: 160">
-                  <div class="val t-body">0 次</div>
-                  <div class="lbl">链尾返工重做<br /><span class="tiny">纯 LLM 多达 27 次</span></div>
+                <div class="card soft" style="padding: 8px 12px; display: flex; align-items: baseline; justify-content: space-between">
+                  <span class="tiny" style="color: var(--ink-2)">两代 LLM 链尾返工</span>
+                  <b class="t-world num" style="font-size: 18px">27 / 16 → 0</b>
                 </div>
               </div>
-              <div class="card enter" style="--d: 220; padding: 13px 16px">
-                <h3>外置 3D 几何消除推理瓶颈</h3>
-                <p style="font-size: 17px">
-                  轻量 <b>GLM-5.3-Flash</b> 与旗舰 <b>Qwen4-Max</b> 接入同一套 3D 工具后精确齐上 <b>91.4%</b>（合并 n=256，p=0.0054）。
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="card enter" style="--d: 110; padding: 13px 16px; border-left: 4px solid var(--c-world)">
+                <div class="tiny t-world" style="font-weight: 700; letter-spacing: 0.05em">INSIGHT ① · 几何前瞻破除短视（FORESIGHT &gt; MYOPIA）</div>
+                <h3 style="margin: 3px 0 6px; font-size: 19px">纯 LLM 救火短视易返工，3D Skill Envelope 提前全局避障</h3>
+                <p style="font-size: 15.5px; line-height: 1.5">
+                  无工具 LLM 解决眼前阻塞时<b>只顾当下</b>（先开抽屉→中途被迫关掉→链尾返工重开：GLM <b>27 次</b>、Qwen4 <b>16 次</b>、首轮仅
+                  <b>75.8%</b>）。接入 3D Skill Envelope 后规划即具<b>几何前瞻</b>，一次排对、<b>返工归零</b>、GLM 中途修复骤降
+                  <b>−80.6%</b>（222→43）。
                 </p>
               </div>
-              <div class="card soft enter" style="--d: 280; padding: 11px 16px">
-                <p style="font-size: 16.5px"><b>Qwen4-Max 实测更省：</b>总耗时 <b>−26.8%</b>（本地工具仅 0.02 s），API 费用反降 <b>−12.3%</b>。</p>
+              <div
+                class="card enter"
+                style="
+                  --d: 210;
+                  padding: 13px 16px;
+                  border-left: 4px solid var(--c-good);
+                  background: color-mix(in srgb, var(--c-good) 5%, var(--card));
+                "
+              >
+                <div class="tiny t-good" style="font-weight: 700; letter-spacing: 0.05em">
+                  INSIGHT ② · 好工具抹平基座代差（RIGHT TOOL &gt; BIGGER LLM）
+                </div>
+                <h3 style="margin: 3px 0 6px; font-size: 19px">合适的模型配高信息密度工具，无需盲堆昂贵闭源模型</h3>
+                <p style="font-size: 15.5px; line-height: 1.5">
+                  不必步步依赖昂贵闭源旗舰：外置精确 3D 物理接口后，轻量 <b>GLM-5.3-Flash</b> 与旗舰 <b>Qwen4-Max</b> 精准拉齐至同一
+                  <b>91.4%</b> 上限（合并 n=256, p=0.0054）；Qwen4 本地工具仅 <b>0.02 s</b>，总耗时 <b>−26.8%</b>、API 费用反降 <b>−12.3%</b>。
+                </p>
               </div>
             </div>
           </div>
           <aside class="notes">
-            一个非常深刻的发现：没有 3D 工具时旗舰 LLM 比轻量模型高近 4 点；但一旦把物理前置条件外置成 3D 工具，两代模型精准锁定在同一 91.4%
-            上限，说明瓶颈不在语言推理能力，而在缺少物理几何接口。
+            这一页藏着两个可以直接带走的深层发现：① 几何前瞻破除短视（Foresight > Myopia）：纯 LLM
+            遇障时像救火队员一样只顾眼前——先开了抽屉，后面被挡就顺手关掉，结果把前面已完成的目标破坏掉，链尾被迫返工重开（GLM 27 次、Qwen4 16
+            次、BOSS-44 18 次），浪费大量步数与修复；而 3D Skill Envelope 在规划期就暴露全局物理冲突，把返工直接打到 0 次、GLM 修复量减少 80.6%。②
+            好工具拉平基座代差（Right Tool > Bigger LLM）：无工具时旗舰 Qwen4 比轻量 GLM 高近 4 点，但一旦拿到高信息密度的 3D
+            几何工具，两代模型精准收敛到同一 91.4%
+            上限——说明机器人编排不必事事堆昂贵闭源大模型，给轻量模型配上好用的物理工具就能放大能力、抵消代差，还能同时降耗时与 API 费用。
           </aside>
         </section>
 
         <!-- ==================== S28: RQ4 LIVE RGB-D & 5.60X SPEEDUP ==================== -->
         <section class="vc" data-part="V · Experiments">
           <div class="eyebrow">RQ4 · Live Single-View RGB-D &amp; Wall-Clock Speedup</div>
+          <div class="rq-q">
+            <span class="rq-pill">RQ4 之问</span
+            ><span>彻底拔掉仿真器真值、在线跑<b>单视角 RGB-D 与 3D 几何 Gating</b>，能否兼得高成功率与低延迟？</span>
+          </div>
           <h2>去掉仿真真值仍稳居 93.8%，3D 几何 Gating 提速 5.60×</h2>
           <div class="grid g-58 mt-s" style="align-items: start">
             <div class="enter">
-              <div class="chart-title">同一组 88 条长程任务：真实总耗时拆解（悬停查明细）</div>
-              <div class="chart" data-chart="rq4_latency" data-label="纯 LLM、每步问 LLM 与 3D 几何 Gating 的真实总耗时堆叠图"></div>
-              <p class="tiny mt-xs">单帧深度 CHECK 仅耗时 <b>341–368 ms</b>；88 条配对任务中 Gating <b>88/88 全部更快</b>。</p>
+              <div class="chart-title">同一组 88 条长程任务：两级加速真实耗时拆解（悬停查明细）</div>
+              <div class="chart" data-chart="rq4_latency" data-label="纯 Agent、每步 3D RGB-D 体检与 3D 几何 Gating 的真实总耗时堆叠图"></div>
+              <div class="card soft mt-xs" style="padding: 8px 13px; border-left: 3px solid var(--c-good)">
+                <p style="font-size: 13.8px; line-height: 1.45; color: var(--ink-2)">
+                  <b class="t-good">为什么能取代 395 s VLM 看图？</b>单帧深度差分 + 3D Skill Envelope（<b>341–368 ms</b>）直接给 LLM
+                  返回结构化体检报告（<i>障碍位移 + danger 概率 + 可用代码原语</i>），LLM 自主弃用慢速 VLM（327→5 次）。
+                </p>
+              </div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 11px">
               <div class="kpi enter" style="--d: 90; border-left: 4px solid var(--c-good)">
                 <div class="val t-good">93.8% <span style="font-size: 17px; font-weight: 400; color: var(--ink-2)">(120/128)</span></div>
-                <div class="lbl">单视角 RGB-D 完整追平仿真真值，较纯 LLM 基线 <b>+20.3 pts</b>（p &lt; 10<sup>−5</sup>）</div>
+                <div class="lbl">单视角 RGB-D 完整追平仿真真值，较纯 Agent 基线 <b>+20.3 pts</b>（p &lt; 10<sup>−5</sup>）</div>
               </div>
               <div class="grid g2" style="gap: 10px">
                 <div class="kpi enter" style="--d: 160">
@@ -3262,43 +4553,53 @@
                 </div>
                 <div class="kpi enter" style="--d: 220">
                   <div class="val t-clay">87.8%</div>
-                  <div class="lbl">干净接缝跳过 LLM<br />VLM 呼叫 <b>0.0 次</b></div>
+                  <div class="lbl">干净接缝跳过 LLM<br />配对链 VLM <b>0 次</b></div>
                 </div>
               </div>
               <div class="card soft enter" style="--d: 280; padding: 11px 15px">
-                <p style="font-size: 16.5px">从 15.8 分钟砍至 <b>2.8 分钟</b>：只在真撞车时唤醒 LLM，打破“自主性 vs. 延迟”的死结。</p>
+                <p style="font-size: 15.5px; line-height: 1.48">
+                  <b>两级加速（15.8 → 6.8 → 2.8 分钟）：</b>① 3D 体检砍掉 VLM 看图（2.34×）；② Gating 跳过 87.8% 干净接缝砍掉无效 LLM
+                  思考（<b>5.60×</b>）。
+                </p>
               </div>
             </div>
           </div>
           <aside class="notes">
-            彻底拔掉仿真特权状态后，单视角 RGB-D 在 656 次实时接缝判断里零分歧，成功率保持 93.8%，同时把绝大多数干净接缝（87.8%）直接交给冻结 VLA
-            放行，真实总耗时提速 5.60 倍。
+            这一页清楚拆解了 5.60 倍端到端提速的两级来源：① 第一级（950 s → 406 s，2.34×）：纯 Agent 基线没有 3D 几何工具，每个接缝只能调 3 图 VLM
+            看图盲猜（光 VLM 等待就占 395 s）；换成在线单视角 RGB-D 后，0.35 秒就能把深度差分投影到 3D Skill Envelope，直接返给 LLM
+            结构化体检报告（障碍位移、danger 概率、可用修复原语），LLM 于是自主放弃了慢且不准的 VLM（128 链 VLM 调用从 327 次骤降至 5 次）。②
+            第二级（406 s → 169.5 s，5.60×）：再加上 3D 几何 Gating，把 87.8% 的干净接缝直接绿灯放行给冻结 VLA，只在 12.2% 真撞车接缝才唤醒
+            LLM，彻底打破“自主性 vs. 延迟”的死结；同时在 656 次实时接缝判断里与仿真真值 100% 零分歧，成功率稳居 93.8%。
           </aside>
         </section>
 
         <!-- ==================== S29: RQ5 BOSS-44 TRANSFER + LIVE HD VIDEOS ==================== -->
         <section class="vc" data-part="V · Experiments">
           <div class="eyebrow">RQ5 · Cross-Benchmark, Cross-Policy &amp; Hinged Door Transfer</div>
+          <div class="rq-q">
+            <span class="rq-pill">RQ5 之问</span
+            ><span>走出 π<sub>0.5</sub> 与滑动抽屉：换成<b>非 VLA 策略（BC-ViT-T）</b>、新基准（BOSS-44）与<b>旋转微波炉门</b>是否同样有效？</span>
+          </div>
           <h2>走出 VLA 与抽屉：BOSS-44（BC-ViT-T + 微波炉门）+34.3 pts</h2>
-          <div class="grid g-58 mt-s" style="align-items: start">
+          <div class="grid g-58 mt-xs" style="align-items: start">
             <div class="enter">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px">
                 <span class="tiny">BOSS-44 实拍对比（可切换）</span>
                 <div class="seg" role="group" aria-label="RQ5 视频切换" data-vid-ctl="rq5">
                   <button
-                    data-src="assets/media/boss_microwave_compare.mp4"
-                    data-poster="assets/media/boss_microwave_compare_poster.jpg"
-                    data-rate="1"
-                    data-cap="实拍对照：纯 Agent 954 步重开撞翻碗失败（左）vs. 3D 几何重排 348 步一次通过（右）"
+                    data-src="assets/media/boss_s1_chain_compare.mp4"
+                    data-poster="assets/media/boss_s1_chain_compare_poster.jpg"
+                    data-rate="1.35"
+                    data-cap="BOSS-44 实拍（木柜 3 步链）：纯 Agent 排错序+VLM 误报死循环（左 · 1235 步 5 修 1/3 败）vs. 3D 重排零修复全过（右 · 371 步 3/3 胜）"
                     aria-pressed="true"
                   >
-                    微波炉闭环对照
+                    3 步木柜闭环对照
                   </button>
                   <button
-                    data-src="assets/media/boss_code_close_microwave.mp4"
-                    data-poster="assets/media/boss_code_close_microwave_poster.jpg"
+                    data-src="assets/media/boss_code_close_microwave_fast.mp4"
+                    data-poster="assets/media/boss_code_close_microwave_fast_poster.jpg"
                     data-rate="1"
-                    data-cap="12 fps 慢放：旋转微波炉门关门代码原语两段关门 + 后继成功"
+                    data-cap="跨铰接运动学迁移（滑动抽屉 → 旋转门，2.2× 实拍）：证明 Code Recovers 非抽屉特例——解析代码沿门弧两段关门后，交回冻结策略放碗成功"
                   >
                     旋转门关门代码
                   </button>
@@ -3307,8 +4608,9 @@
               <div class="vid" style="aspect-ratio: 16/9">
                 <video
                   id="vid-rq5"
-                  src="assets/media/boss_microwave_compare.mp4"
-                  poster="assets/media/boss_microwave_compare_poster.jpg"
+                  src="assets/media/boss_s1_chain_compare.mp4"
+                  poster="assets/media/boss_s1_chain_compare_poster.jpg"
+                  data-rate="1.35"
                   muted
                   loop
                   playsinline
@@ -3316,7 +4618,9 @@
                   data-autoplay
                 ></video>
               </div>
-              <figcaption id="cap-rq5" class="tiny">实拍对照：纯 Agent 954 步重开撞翻碗失败（左）vs. 3D 几何重排 348 步一次通过（右）</figcaption>
+              <figcaption id="cap-rq5" class="tiny">
+                BOSS-44 实拍（木柜 3 步链）：纯 Agent 排错序+VLM 误报死循环（左 · 1235 步 5 修 1/3 败）vs. 3D 重排零修复全过（右 · 371 步 3/3 胜）
+              </figcaption>
               <div class="grid g3 mt-s" style="gap: 8px">
                 <div class="card soft" style="padding: 7px 9px; text-align: center">
                   <b class="t-good num" style="font-size: 19px">0/5 → 3/5</b>
@@ -3344,8 +4648,12 @@
             </div>
           </div>
           <aside class="notes">
-            左侧直接播放刚在工作站录制的 BOSS-44 高清分屏对比视频：左边纯 Agent 先开微波炉后被迫关门再重开，结果 954 步把刚放好的白碗撞翻；右边靠 3D
-            Skill Envelope 提前排程，348 步一次干净收工。也可以点按钮切看旋转门关门代码。
+            左侧默认播放 BOSS-44（非 VLA 策略 BC-ViT-T）最无争议的确定性闭环对照（木柜 3 步链：开底层抽屉 + 开顶层抽屉 + 黑碗放柜顶）：左屏纯 Agent
+            排错序先开抽屉，随后 VLM 假阳性误报把刚开的底层抽屉关掉（顺带把黑碗推到柜脚导致放碗超时失败），链尾返工重开底层后 VLM
+            又误报把底层关掉，全程 1235 步、5 次修复调用陷入“开一个关一个”的死循环，最终仅 1/3 失败；右屏 Ours 靠 3D Skill Envelope
+            提前重排为“先放黑碗上柜顶 → 开底层 → 开顶层（3D 体检判 danger=0.000 精准放行）”，仅 371 步、0 修复、0 返工一次 3/3 全过（同场景双抽屉
+            1/5→5/5、3 步链 0/5→3/5）。第二按钮展示无法重排时的旋转微波炉门解析关门代码（微波炉组总体
+            0/5→3/5），证明方法跨策略族与跨铰接运动学同样成立。
           </aside>
         </section>
 
@@ -3353,41 +4661,68 @@
         <section class="vc" data-part="VI · Takeaways & Future Work">
           <div class="eyebrow">Conclusion · Core Takeaways</div>
           <h2>四个可以带走的核心 insight</h2>
-          <div class="grid g2 mt-s" style="gap: 15px 18px">
-            <div class="insight-card fragment" style="border-top: 3px solid var(--c-world)">
+          <div class="grid g2 mt-s" style="gap: 14px 18px">
+            <div class="insight-card fragment" style="border-top: 3px solid var(--c-world); padding: 15px 18px">
               <div class="idx t-world">01 · CAUSAL DIAGNOSIS</div>
-              <h3>回位后的接缝失败是物理碰撞，而非视觉干扰</h3>
-              <p>冻结 VLA 刻板复现其习惯性 3D 扫掠轨迹，直直撞上残留物体（<em>Body ≫ World ≫ View</em>）；仅从像素抹除残留几乎无效。</p>
-            </div>
-            <div class="insight-card fragment" style="border-top: 3px solid var(--c-good)">
-              <div class="idx t-good">02 · TURNING RIGIDITY INTO AN ASSET</div>
-              <h3>让技能脆弱的刻板性，恰恰让它可提前测量</h3>
-              <p>仅需 <i>O(n)</i> 次单技能成功展开即可测得 3D <b>Skill Envelope</b>——零人类示范、零失败数据、零权重微调，单帧 RGB-D 即可检测。</p>
-            </div>
-            <div class="insight-card fragment" style="border-top: 3px solid var(--c-body)">
-              <div class="idx t-body">03 · GEOMETRY OVER LANGUAGE PROXIES</div>
-              <h3>由策略自测 3D 几何划界，而非语言代理</h3>
-              <p>
-                VLM 看不见策略内部扫掠空间；外置 3D 几何工具既让不同代 LLM 齐达 <b>91.4%</b> 上限，又凭 Gating 跳过 88% 干净接缝实现
-                <b>5.60×</b> 加速。
+              <h3 style="font-size: 19.5px">接缝失败的主导瓶颈是物理碰撞，而非视觉偏移</h3>
+              <p style="font-size: 15.2px; line-height: 1.5">
+                在<b>共享物理工作空间、子任务彼此关联的长程操作</b>中，对强预训练冻结 VLA（如
+                π<sub>0.5</sub>）而言，视觉偏移并非接缝失败的主导原因；<b>物理碰撞才是压倒性的主要瓶颈</b>（<em
+                  >primarily physical, rather than visual</em
+                >）。
               </p>
             </div>
-            <div class="insight-card fragment" style="border-top: 3px solid var(--ink)">
-              <div class="idx">04 · DESIGN PRINCIPLE</div>
-              <h3>VLAs Execute, Code Recovers</h3>
-              <p>
-                分布内接触丰富的操作交给冻结 VLA，分布外确定性清障交给轻量代码（<code>CHECK</code> / <code>FREE</code>），同时解锁高可靠性与低延迟。
+            <div class="insight-card fragment" style="border-top: 3px solid var(--c-good); padding: 15px 18px">
+              <div class="idx t-good">02 · RIGIDITY → MEASURABILITY</div>
+              <h3 style="font-size: 19.5px">让技能脆弱的刻板性，恰恰让它可提前测量</h3>
+              <p style="font-size: 15.2px; line-height: 1.5">
+                冻结策略之所以在接缝处脆弱，源于它刻板复现习惯性 3D 运动轨迹；恰恰是这份刻板，使其
+                <b>3D Skill Envelope</b> 仅凭成功展开即可预先测绘，零微调、免失败数据即可单帧 RGB-D 在线落地。
+              </p>
+            </div>
+            <div class="insight-card fragment" style="border-top: 3px solid var(--st-warn); padding: 15px 18px">
+              <div class="idx t-warn">03 · GEOMETRIC FORESIGHT &gt; LOCAL MYOPIA</div>
+              <h3 style="font-size: 19.5px">3D 几何前瞻，破除纯 LLM 的救火式局部短视</h3>
+              <p style="font-size: 15.2px; line-height: 1.5">
+                纯语言代理遇障时只顾化解眼前阻塞，容易破坏前序已达目标、诱发代价高昂的返工循环；<b>3D Skill Envelope</b>
+                将跨步物理冲突前置到规划阶段，赋予代理真正的全局几何前瞻性。
+              </p>
+            </div>
+            <div class="insight-card fragment" style="border-top: 3px solid var(--c-body); padding: 15px 18px">
+              <div class="idx t-body">04 · RIGHT TOOL &gt; BIGGER LLM</div>
+              <h3 style="font-size: 19.5px">高信息密度 3D 工具放大能力、抹平基座代差</h3>
+              <p style="font-size: 15.2px; line-height: 1.5">
+                具身编排的瓶颈常在物理接口缺失而非语言智商：合适的轻量模型配上精确 3D
+                几何工具即可追平昂贵闭源旗舰，并凭几何门控按需唤醒大模型，同时兼得高可靠、低延迟与低成本。
               </p>
             </div>
           </div>
-          <p class="takeaway mt-s fragment">
-            <em
-              >Let VLAs execute in-distribution, delegate out-of-distribution recovery to code, and let policy-measured 3D geometry draw the
-              boundary.</em
-            >
-          </p>
+          <div
+            class="card mt-s fragment"
+            style="
+              background: var(--good-soft);
+              border-color: color-mix(in srgb, var(--c-good) 45%, transparent);
+              border-left: 5px solid var(--c-good);
+              padding: 12px 18px;
+            "
+          >
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+              <span style="font-size: 17.5px; font-weight: 700; color: var(--ink)"
+                ><span class="t-good">设计总纲 · VLAs Execute, Code Recovers</span>：分布内手感活交给冻结 VLA，分布外清障交给轻量代码，由策略自测 3D
+                几何划界。</span
+              >
+            </div>
+            <p class="tiny" style="margin-top: 3px; font-style: italic; color: var(--ink-2); font-size: 14px">
+              Let VLAs execute in-distribution, delegate out-of-distribution recovery to code, and let policy-measured 3D geometry draw the boundary.
+            </p>
+          </div>
           <aside class="notes">
-            这四张卡片提炼自论文全文与 Conclusion 的核心结论：因果本质、刻板转资产、几何优于语言、以及按分布分工的设计原则。
+            这页脱离具体实验数字，收束全文最值得带走的四个抽象 insight，并落到一条清晰的设计总纲：①
+            因果本质：在共享物理工作空间、子任务彼此关联的长程操作中，对强预训练冻结 VLA（如 π0.5）而言，物理碰撞才是压倒性的主要瓶颈，而非视觉偏移；②
+            脆弱转资产：恰恰是冻结策略刻板复现轨迹的脆弱性，让其 3D Skill Envelope 可被提前精确测绘并单帧深度在线落地；③
+            几何前瞻破除短视：纯语言代理救火式修补易破坏前序目标、导致返工，而 3D 几何把冲突前置到规划阶段，赋予跨步前瞻；④
+            好工具抹平基座代差：具身编排不必盲堆昂贵闭源旗舰，高信息密度 3D
+            几何工具既能放大轻量模型能力边界、抵消代差，又能凭几何门控按需唤醒大模型。最终汇成设计总纲：VLAs Execute, Code Recovers。
           </aside>
         </section>
 
@@ -3455,6 +4790,7 @@
     <script src="assets/lib/notes.min.js"></script>
     <script src="assets/lib/d3.min.js"></script>
     <script src="assets/charts.js"></script>
+    <script src="assets/voxel3d.js"></script>
     <script>
       (function () {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3529,30 +4865,53 @@
           });
         });
 
-        /* Interactive Readiness Model Equation Simulator & Hover Linkage (S22) */
+        /* Interactive Readiness Model Equation Simulator & Fragment Sync (S22) */
         const EQ3_CASES = [
           { body: "0.96", world: "1.00", out: "96%", cls: "ok", note: "0 cm³ 交叠 · e<sup>0</sup> = 1 零扣分" },
           { body: "0.96", world: "0.46", out: "44%", cls: "mid", note: "小幅擦边 · 存活率按指数衰减" },
           { body: "0.96", world: "0.03", out: "3%", cls: "bad", note: "418 cm³ 强交叠 · 存活率骤降" },
         ];
-        document.querySelectorAll('[data-eq3-ctl="eq3"] button').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.case || 0);
-            const c = EQ3_CASES[idx];
-            if (!c) return;
-            btn.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
-            const vb = document.getElementById("eq3-v-body");
-            const vw = document.getElementById("eq3-v-world");
-            const vo = document.getElementById("eq3-v-out");
-            const vn = document.getElementById("eq3-v-note");
-            if (vb) vb.textContent = c.body;
-            if (vw) vw.textContent = c.world;
-            if (vo) {
-              vo.textContent = c.out;
-              vo.className = "eq3-badge " + c.cls;
+        function setEq3Case(idx, animate = true) {
+          const c = EQ3_CASES[idx];
+          if (!c) return;
+          const ctl = document.querySelector('[data-eq3-ctl="eq3"]');
+          if (ctl) ctl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.case) === idx));
+          const vb = document.getElementById("eq3-v-body");
+          const vw = document.getElementById("eq3-v-world");
+          const vo = document.getElementById("eq3-v-out");
+          const vn = document.getElementById("eq3-v-note");
+          if (vb) vb.textContent = c.body;
+          if (vw) vw.textContent = c.world;
+          if (vo) {
+            vo.textContent = c.out;
+            vo.className = "eq3-badge " + c.cls;
+            if (animate) {
+              void vo.offsetWidth;
+              vo.classList.add("pop");
             }
-            if (vn) vn.innerHTML = c.note;
-          });
+          }
+          if (vn) vn.innerHTML = c.note;
+        }
+        function syncEq3(slide) {
+          if (!slide || slide.id !== "slide-p22") return;
+          const termB = slide.querySelector(".eq3-term.body");
+          const termW = slide.querySelector(".eq3-term.world");
+          if (nofrag) {
+            setEq3Case(0, false);
+            if (termB) termB.classList.remove("active");
+            if (termW) termW.classList.remove("active");
+            return;
+          }
+          const visCases = slide.querySelectorAll(".fragment.visible[data-eq3-case-frag]");
+          const caseIdx = visCases.length ? Number(visCases[visCases.length - 1].dataset.eq3CaseFrag) : 0;
+          setEq3Case(caseIdx, visCases.length > 0);
+          const visCards = slide.querySelectorAll(".fragment.visible[data-eq3-step]");
+          const lastStep = visCards.length ? Number(visCards[visCards.length - 1].dataset.eq3Step) : 0;
+          if (termB) termB.classList.toggle("active", visCases.length === 0 && lastStep === 1);
+          if (termW) termW.classList.toggle("active", visCases.length > 0 || lastStep === 2 || lastStep === 3);
+        }
+        document.querySelectorAll('[data-eq3-ctl="eq3"] button').forEach((btn) => {
+          btn.addEventListener("click", () => setEq3Case(Number(btn.dataset.case || 0), true));
         });
         document.querySelectorAll("[data-eq3-hover]").forEach((term) => {
           const key = term.dataset.eq3Hover;
@@ -3647,7 +5006,123 @@
           setDistShift(mode);
         }
 
-        /* Seamless stitched auto-play reel chapter sync & click-to-seek (S03 π0.5: Home → Dryer → Coffee) */
+        /* Interactive Formula Callout Controller (P21: Eq.1 & Eq.2) */
+        const P20_NOTES = {
+          0: "按空格或点按钮逐项指读：<b>Eq.(1) 经验占据概率场 → Eq.(2) 峰值撞击概率 <i>m</i><sub>e</sub> 与期望体积 <i>o</i><sub>e</sub></b>",
+          1: "<b>① <i>E</i><sub>k</sub>(<b>x</b>)</b>：技能 <i>k</i> 执行时经过 1 cm 方格 <b>x</b> 的经验占据概率（0 安全，1 必经），刻画任务内分布",
+          2: "<b>② (1/<i>N</i>)∑</b>：跨 <i>N</i> 次正常随机起步成功轨迹累加求平均，零示范零失败数据、总成本 O(n)",
+          3: "<b>③ 峰值 <i>m</i><sub>e</sub></b>：取障碍物 <i>V</i><sub>e</sub> 覆盖区最大 <i>E</i><sub>k</sub>——哪怕一角扎进必经通道即报警",
+          4: "<b>④ 体积 <i>o</i><sub>e</sub></b>：障碍物覆盖格子概率之和（1 格 = 1 cm³），量化期望交叠体积并排序",
+        };
+        const P20_CARD_OF = { 1: "eq1", 2: "eq1", 3: "eq2", 4: "eq2" };
+        function setP20View(idx) {
+          const cv = document.getElementById("p20-voxel-canvas");
+          const img = document.getElementById("p20-env-img");
+          const tog = document.getElementById("p20-v3d-toggle");
+          const ctl = document.querySelector('[data-p20-view="p20v"]');
+          if (!ctl) return;
+          const btns = [...ctl.querySelectorAll("button")];
+          const btn = btns[idx];
+          if (!btn) return;
+          btns.forEach((b) => b.setAttribute("aria-pressed", b === btn));
+          const is3d = btn.dataset.mode === "3d";
+          if (cv) cv.style.display = is3d ? "block" : "none";
+          if (tog) tog.style.display = is3d ? "inline-block" : "none";
+          if (img) {
+            if (!is3d && btn.dataset.src && img.getAttribute("src") !== btn.dataset.src) img.setAttribute("src", btn.dataset.src);
+            img.style.display = is3d ? "none" : "block";
+          }
+          const envTag = document.getElementById("p20-env-tag");
+          if (envTag) {
+            envTag.textContent =
+              idx === 0 ? "概念 3D 示意 · 右上可切实测切片/实景" : idx === 1 ? "推盘子真实测绘 · 1 cm 水平切片" : "推盘子真实测绘 · 1 cm 实景叠加";
+          }
+          if (window.P20Voxel3D) {
+            if (is3d && deck.getCurrentSlide() && deck.getCurrentSlide().id === "slide-p20") window.P20Voxel3D.start();
+            else window.P20Voxel3D.stop();
+          }
+        }
+        document.querySelectorAll('[data-p20-view="p20v"] button').forEach((btn, idx) => {
+          btn.addEventListener("click", () => setP20View(idx));
+        });
+        function setP20Step(step) {
+          const slide = document.getElementById("slide-p20");
+          if (!slide) return;
+          const note = document.getElementById("note-p20");
+          const ctl = slide.querySelector('[data-p20-ctl="p20"]');
+          slide.querySelectorAll("[data-p20-hl]").forEach((el) => {
+            el.classList.toggle("on", Number(el.dataset.p20Hl) === step);
+          });
+          const activeCard = P20_CARD_OF[step] || null;
+          slide.querySelectorAll("[data-p20-card]").forEach((c) => {
+            const k = c.dataset.p20Card;
+            c.classList.toggle("dim", activeCard !== null && k !== activeCard);
+            c.classList.toggle("lit", activeCard !== null && k === activeCard);
+          });
+          if (step === 0 || step === 1 || step === 2) setP20View(0);
+          else if (step === 3) setP20View(1);
+          else if (step === 4) setP20View(2);
+          if (note && P20_NOTES[step]) note.innerHTML = P20_NOTES[step];
+          if (ctl) ctl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.p20) === step));
+        }
+        document.querySelectorAll('[data-p20-ctl="p20"] button').forEach((btn) => {
+          btn.addEventListener("click", () => setP20Step(Number(btn.dataset.p20)));
+        });
+        function syncP20(slide) {
+          if (!slide || slide.id !== "slide-p20") return;
+          if (nofrag) {
+            setP20Step(0);
+            return;
+          }
+          const vis = slide.querySelectorAll(".fragment.visible[data-p20-frag]");
+          const step = vis.length ? Number(vis[vis.length - 1].dataset.p20Frag) : 0;
+          setP20Step(step);
+        }
+
+        /* Interactive Formula Callout Controller (P21: CHECK & FREE) */
+        const P21_NOTES = {
+          0: "按空格或点按钮逐项指读：<b>CHECK 零参数门控 → FREE 最近安全落点与联合避障约束</b>",
+          1: "<b>① ∃<i>e</i>: <i>m</i><sub>e</sub> ≥ τ</b>：只要任一残留物最危险一角踩进 ≥ 5% 扫掠概率区即判 <code>BLOCKED</code>",
+          2: "<b>② τ = 0.05</b>：事前预注册固定门限（零训练样本、不在测试集调参），干净接缝直接放行",
+          3: "<b>③ argmin ‖<b>p</b> − <b>p</b><sub>e</sub>‖<sub>2</sub></b>：在所有安全空位里选离障碍物原位 <b>p</b><sub>e</sub> 欧氏距离最近的落点 <b>p</b>*",
+          4: "<b>④ <i>V</i><sub>e</sub>(<b>p</b>)</b>：假想把挡路物体搬到候选位置 <b>p</b> 后，它在 3D 空间里占据的新体素集合",
+          5: "<b>⑤ ⋃<sub>j∈K</sub> <i>E</i><sub>j</sub><sup>≥τ</sup></b>：当前与后续待执行技能集合 <i>K</i> 的扫掠禁区并集，防挪完反手挡下一步",
+          6: "<b>⑥ ∪ 𝒪 = ∅</b>：新占据体素既不碰未来技能禁区，也不碰桌面其他物体 𝒪（净空 ≥ 1 cm）",
+        };
+        const P21_CARD_OF = { 1: "check", 2: "check", 3: "free", 4: "free", 5: "free", 6: "free" };
+        function setP21Step(step) {
+          const slide = document.getElementById("slide-p21");
+          if (!slide) return;
+          const note = document.getElementById("note-p21");
+          const ctl = slide.querySelector('[data-p21-ctl="p21"]');
+          slide.querySelectorAll("[data-p21-hl]").forEach((el) => {
+            el.classList.toggle("on", Number(el.dataset.p21Hl) === step);
+          });
+          const activeCard = P21_CARD_OF[step] || null;
+          slide.querySelectorAll("[data-p21-card]").forEach((c) => {
+            const k = c.dataset.p21Card;
+            c.classList.toggle("dim", activeCard !== null && k !== activeCard);
+            c.classList.toggle("lit", activeCard !== null && k === activeCard);
+          });
+          if (note && P21_NOTES[step]) note.innerHTML = P21_NOTES[step];
+          if (ctl) ctl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.p21) === step));
+        }
+        document.querySelectorAll('[data-p21-ctl="p21"] button').forEach((btn) => {
+          btn.addEventListener("click", () => setP21Step(Number(btn.dataset.p21)));
+        });
+        function syncP21(slide) {
+          if (!slide || slide.id !== "slide-p21") return;
+          if (nofrag) {
+            setP21Step(0);
+            return;
+          }
+          const vis = slide.querySelectorAll(".fragment.visible[data-p21-frag]");
+          const step = vis.length ? Number(vis[vis.length - 1].dataset.p21Frag) : 0;
+          setP21Step(step);
+        }
+
+        /* Seamless stitched auto-play reel chapter sync & click-to-seek (S03 π0.5, P20 Env Build & P22 RGB-D Flow) */
+        let rgbdStepController = null;
         document.querySelectorAll("[data-reel-ctl]").forEach((ctl) => {
           const id = ctl.dataset.reelCtl;
           const vid = document.getElementById(`vid-${id}`);
@@ -3655,24 +5130,88 @@
           const cap = document.getElementById(`cap-${id}`);
           const btns = [...ctl.querySelectorAll("button")];
           if (!vid || !btns.length) return;
+          let lockedRange = null; // { start, end } when stepping via Reveal.js fragments on P22
           const setActive = (btn) => {
             btns.forEach((b) => b.setAttribute("aria-pressed", b === btn));
             if (badge && btn.dataset.badge) badge.textContent = btn.dataset.badge;
             if (cap && btn.dataset.cap) cap.textContent = btn.dataset.cap;
+            if (id === "rgbdpipe") {
+              const st = Number(btn.dataset.step || 0);
+              document.querySelectorAll("#slide-rgbd-pipe [data-rgbd-hl]").forEach((el) => {
+                el.classList.toggle("on", Number(el.dataset.rgbdHl) === st);
+              });
+              document.querySelectorAll("#slide-rgbd-pipe .rgbd-arrow").forEach((ar) => {
+                ar.classList.toggle("lit", Number(ar.dataset.arrowTo) <= st);
+              });
+            }
           };
-          vid.addEventListener("timeupdate", () => {
+          const goToStep = (step, lockToChapter) => {
+            const btn = btns.find((b) => Number(b.dataset.step) === step) || btns[0];
+            if (!btn) return;
+            const start = Number(btn.dataset.seek || 0);
+            const end = Number(btn.dataset.end || 999);
+            lockedRange = lockToChapter ? { start, end: end >= 90 ? 19.95 : end - 0.06 } : null;
+            setActive(btn);
+            const doSeek = () => {
+              try {
+                vid.currentTime = start;
+              } catch (e) {}
+              vid.play().catch(() => {});
+            };
+            if (vid.readyState >= 1) doSeek();
+            else vid.addEventListener("loadedmetadata", doSeek, { once: true });
+          };
+          const syncFromTime = () => {
+            if (vid.seeking) return;
             const t = vid.currentTime || 0;
+            if (lockedRange) {
+              if (t >= lockedRange.end || t < lockedRange.start - 0.25) {
+                vid.currentTime = lockedRange.start;
+              }
+              return;
+            }
             const hit = btns.find((b) => t < Number(b.dataset.end || 999)) || btns[btns.length - 1];
             if (hit && hit.getAttribute("aria-pressed") !== "true") setActive(hit);
-          });
+          };
+          vid.addEventListener("timeupdate", syncFromTime);
+          vid.addEventListener("seeked", syncFromTime);
           btns.forEach((btn) => {
             btn.addEventListener("click", () => {
-              vid.currentTime = Number(btn.dataset.seek || 0);
-              setActive(btn);
-              vid.play().catch(() => {});
+              if (id === "rgbdpipe" && !nofrag) {
+                goToStep(Number(btn.dataset.step || 1), true);
+              } else {
+                lockedRange = null;
+                vid.currentTime = Number(btn.dataset.seek || 0);
+                setActive(btn);
+                vid.play().catch(() => {});
+              }
             });
           });
+          if (id === "rgbdpipe") {
+            rgbdStepController = {
+              goToStep,
+              unlock: () => {
+                lockedRange = null;
+              },
+            };
+            document.querySelectorAll("#slide-rgbd-pipe [data-rgbd-hl]").forEach((el) => {
+              el.addEventListener("click", () => {
+                const step = Number(el.dataset.rgbdHl || 1);
+                goToStep(step, !nofrag);
+              });
+            });
+          }
         });
+        function syncRgbdPipe(slide) {
+          if (!slide || slide.id !== "slide-rgbd-pipe" || !rgbdStepController) return;
+          if (nofrag) {
+            rgbdStepController.unlock();
+            return;
+          }
+          const vis = slide.querySelectorAll(".fragment.visible[data-rgbd-frag]");
+          const step = vis.length ? Number(vis[vis.length - 1].dataset.rgbdFrag) : 1;
+          rgbdStepController.goToStep(step, true);
+        }
 
         /* Interactive video tabs (S04, S25 & S28) */
         document.querySelectorAll("[data-vid-ctl]").forEach((ctl) => {
@@ -3724,13 +5263,25 @@
           window.DeckCharts && DeckCharts.render(slide);
           syncSpotlight(slide);
           syncDistShift(slide);
+          syncP20(slide);
+          syncRgbdPipe(slide);
+          syncP21(slide);
+          syncEq3(slide);
+          if (window.P20Voxel3D) {
+            const p20Active = slide && slide.id === "slide-p20";
+            const btn3d = document.querySelector('[data-p20-view="p20v"] button[data-mode="3d"]');
+            if (p20Active && btn3d && btn3d.getAttribute("aria-pressed") === "true") window.P20Voxel3D.start();
+            else window.P20Voxel3D.stop();
+          }
           slide.querySelectorAll("video[data-autoplay]").forEach((v) => {
             v.muted = true;
+            if (v.dataset.rate) v.playbackRate = Number(v.dataset.rate);
             v.play().catch(() => {});
           });
         }
 
         deck.initialize().then(() => {
+          window.initP20Voxel3D && window.initP20Voxel3D();
           window.DeckCharts && DeckCharts.renderAll();
           onSlide(deck.getCurrentSlide());
           balanceNear();
@@ -3754,6 +5305,10 @@
           window.DeckCharts && DeckCharts.step(c);
           syncSpotlight(c);
           syncDistShift(c);
+          syncP20(c);
+          syncRgbdPipe(c);
+          syncP21(c);
+          syncEq3(c);
         };
         deck.on("fragmentshown", sync);
         deck.on("fragmenthidden", sync);
