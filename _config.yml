@@ -228,6 +228,10 @@ defaults:
       path: "skill-envelopes/slides"
     values:
       sitemap: false
+  - scope:
+      path: "slides"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
@@ -238,7 +242,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "assets/js/search/*.js", "skill-envelopes/**", "projects/**", "assets/project-editorial/**"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "skill-envelopes/**", "slides/**", "projects/**", "assets/project-editorial/**"]
 
 # -----------------------------------------------------------------------------
 # Terser
