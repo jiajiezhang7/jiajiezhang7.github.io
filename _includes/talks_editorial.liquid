@@ -1,11 +1,18 @@
 {% comment %}
-  Cream Paper Editorial Talk Card.
+  Cream Paper Editorial Talk Card (English primary + optional Chinese edition).
   Expects: talk (object from site.data.talks).
 {% endcomment %}
 {% assign deck_url = talk.slides_url %}
 {% unless deck_url contains '://' %}
   {% assign deck_url = deck_url | relative_url %}
 {% endunless %}
+{% assign deck_zh_url = '' %}
+{% if talk.slides_zh_url %}
+  {% assign deck_zh_url = talk.slides_zh_url %}
+  {% unless deck_zh_url contains '://' %}
+    {% assign deck_zh_url = deck_zh_url | relative_url %}
+  {% endunless %}
+{% endif %}
 
 <article class="talk-entry" data-talk-type="{{ talk.type }}" data-talk-reveal>
   <a
@@ -13,21 +20,23 @@
     href="{{ deck_url }}"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Open interactive slides: {{ talk.title }}"
+    aria-label="Open interactive English slides: {{ talk.title }}"
   >
     <span class="talk-media-frame">
       {% if talk.thumbnail %}
         <img
           src="{{ talk.thumbnail | relative_url }}"
-          alt="{{ talk.title }} slide deck cover"
+          alt="{{ talk.title }} English slide deck cover"
           loading="lazy"
           decoding="async"
         >
       {% endif %}
       {% if talk.slide_count %}
-        <span class="talk-deck-badge">{{ talk.slide_count }} Slides · Interactive HTML</span>
+        <span class="talk-deck-badge">
+          {{- talk.slide_count }} Slides · {% if deck_zh_url != '' %}EN / 中文{% else %}Interactive HTML{% endif -%}
+        </span>
       {% endif %}
-      <span class="talk-hover-cta" aria-hidden="true">Open Deck ↗</span>
+      <span class="talk-hover-cta" aria-hidden="true">Open Deck (EN) ↗</span>
     </span>
   </a>
 
@@ -66,8 +75,20 @@
 
     <div class="talk-actions">
       <a class="talk-btn-primary" href="{{ deck_url }}" target="_blank" rel="noopener noreferrer">
-        Launch Slides <span aria-hidden="true">↗</span>
+        {% if deck_zh_url != '' %}Launch Slides (EN){% else %}Launch Slides{% endif %}
+        <span aria-hidden="true">↗</span>
       </a>
+      {% if deck_zh_url != '' %}
+        <a
+          class="talk-btn-secondary"
+          href="{{ deck_zh_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open Chinese slides: {{ talk.title }}"
+        >
+          中文版 <span aria-hidden="true">↗</span>
+        </a>
+      {% endif %}
       {% if talk.paper_url %}
         <a class="talk-link" href="{{ talk.paper_url }}" target="_blank" rel="noopener noreferrer">Paper</a>
       {% endif %}
@@ -77,9 +98,7 @@
       {% if talk.code_url %}
         <a class="talk-link" href="{{ talk.code_url }}" target="_blank" rel="noopener noreferrer">Code</a>
       {% endif %}
-      {% if talk.language %}
-        <span class="talk-hint">{{ talk.language }} · Press S for notes</span>
-      {% endif %}
+      <span class="talk-hint">Press S for notes</span>
     </div>
   </div>
 </article>

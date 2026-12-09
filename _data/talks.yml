@@ -2,7 +2,8 @@
 # Add new talks at the top (sorted newest-first by year/date).
 # Supported optional fields:
 #   title, subtitle, date, year, venue, type (Paper Seminar | Literature Review | Invited Talk | Workshop),
-#   slides_url, paper_url, video_url, code_url, thumbnail, slide_count, language, tags, summary
+#   slides_url (primary, EN), slides_zh_url (optional Chinese edition), paper_url, video_url, code_url,
+#   thumbnail, slide_count, language, tags, summary
 
 - id: skill-envelopes-2026
   title: "VLAs Execute, Code Recovers"
@@ -12,10 +13,11 @@
   venue: "PEAK Lab, HKUST-GZ"
   type: "Paper Seminar"
   featured: true
-  slides_url: "/skill-envelopes/slides/"
-  thumbnail: "assets/img/talks/talk_skill_envelopes.jpg"
+  slides_url: "/skill-envelopes/slides/en/"
+  slides_zh_url: "/skill-envelopes/slides/"
+  thumbnail: "assets/img/talks/talk_skill_envelopes_en.jpg"
   slide_count: 34
-  language: "ZH / EN"
+  language: "EN · 中文"
   tags:
     - "Agentic Manipulation"
     - "3D Skill Envelopes"
@@ -33,10 +35,11 @@
   venue: "PEAK Lab, HKUST-GZ"
   type: "Literature Review"
   featured: false
-  slides_url: "/slides/moma-review/"
-  thumbnail: "assets/img/talks/talk_moma_review.jpg"
+  slides_url: "/slides/moma-review/en/"
+  slides_zh_url: "/slides/moma-review/"
+  thumbnail: "assets/img/talks/talk_moma_review_en.jpg"
   slide_count: 37
-  language: "ZH / EN"
+  language: "EN · 中文"
   tags:
     - "Mobile Manipulation"
     - "Whole-Body Control"

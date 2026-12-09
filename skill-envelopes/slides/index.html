@@ -824,6 +824,37 @@
       .deck-foot i {
         color: var(--ink-2);
       }
+      .lang-switch {
+        position: fixed;
+        right: 152px;
+        bottom: 11px;
+        z-index: 40;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(250, 249, 245, 0.88);
+        border: 1px solid var(--line-2);
+        font-family: var(--f-serif);
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--muted);
+        backdrop-filter: blur(6px);
+      }
+      .lang-switch a {
+        color: var(--ink-2);
+        text-decoration: none;
+        border-bottom: none;
+        font-weight: 500;
+      }
+      .lang-switch a:hover {
+        color: var(--clay);
+      }
+      .lang-switch .cur {
+        color: var(--ink);
+        font-weight: 700;
+      }
       .reveal .slides section.vc > h2 {
         transition: none;
       }
@@ -4785,6 +4816,9 @@
       </div>
     </div>
     <div class="deck-foot" aria-hidden="true"><i>VLAs Execute, Code Recovers</i><span class="deck-part"></span></div>
+    <div class="lang-switch" id="lang-switch" aria-label="Language">
+      <a href="en/" id="lang-other">EN</a><span aria-hidden="true">·</span><span class="cur">中文</span>
+    </div>
 
     <script src="assets/lib/reveal.min.js"></script>
     <script src="assets/lib/notes.min.js"></script>
@@ -4796,6 +4830,23 @@
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const qs = new URLSearchParams(location.search);
         const nofrag = qs.has("nofrag");
+        const langSwitch = document.getElementById("lang-switch");
+        if (langSwitch) {
+          if (qs.get("controls") === "false") {
+            langSwitch.style.display = "none";
+          } else {
+            const langOther = document.getElementById("lang-other");
+            if (langOther) {
+              const baseHref = langOther.getAttribute("href");
+              const syncHash = () => {
+                langOther.setAttribute("href", baseHref + (location.hash || ""));
+              };
+              langOther.addEventListener("click", syncHash);
+              langOther.addEventListener("mouseenter", syncHash);
+              langOther.addEventListener("focus", syncHash);
+            }
+          }
+        }
         const deck = new Reveal({
           width: 1280,
           height: 720,

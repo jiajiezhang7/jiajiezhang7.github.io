@@ -1221,6 +1221,155 @@ table.matrix .lvl {
   color: rgba(250, 249, 245, 0.52);
 }
 
+/* Language switcher pill */
+.lang-switch {
+  position: fixed;
+  right: 148px;
+  bottom: 9px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(250, 249, 245, 0.88);
+  border: 1px solid var(--line-2);
+  font-family: var(--f-sans);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  backdrop-filter: blur(6px);
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.lang-switch a {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: none;
+  font-weight: 500;
+}
+.lang-switch a:hover {
+  color: var(--c-e2e);
+}
+.lang-switch .cur {
+  color: var(--ink);
+  font-weight: 700;
+}
+.cover-dark .lang-switch {
+  background: rgba(20, 27, 36, 0.72);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(250, 249, 245, 0.55);
+}
+.cover-dark .lang-switch a {
+  color: #cbd5e1;
+}
+.cover-dark .lang-switch a:hover {
+  color: #f7b89c;
+}
+.cover-dark .lang-switch .cur {
+  color: #faf9f5;
+}
+
+/* English edition typography refinements (isolated from zh-CN) */
+html:lang(en) {
+  --f-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+html:lang(en) .reveal {
+  font-size: 20px;
+  line-height: 1.46;
+}
+html:lang(en) .reveal h2 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+html:lang(en) .card p {
+  font-size: 15px;
+  line-height: 1.44;
+}
+html:lang(en) .small {
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+html:lang(en) .xs {
+  font-size: 13.8px;
+  line-height: 1.42;
+}
+html:lang(en) .tiny {
+  font-size: 12px;
+  line-height: 1.36;
+}
+html:lang(en) .limit-bar {
+  font-size: 14px;
+  line-height: 1.4;
+}
+html:lang(en) .bridge-bar {
+  font-size: 16px;
+}
+html:lang(en) .src-note {
+  right: 220px;
+}
+html:lang(en) .pipe-node {
+  font-size: 13.5px;
+  padding: 6px 11px;
+}
+html:lang(en) .stair-card {
+  padding: 14px 14px 12px;
+}
+html:lang(en) .stair-card h3 {
+  font-size: 18px !important;
+  line-height: 1.24;
+}
+html:lang(en) .stair-card p {
+  font-size: 13.4px !important;
+  line-height: 1.4;
+}
+html:lang(en) .tax-grid {
+  grid-template-columns: 124px repeat(3, 1fr);
+}
+html:lang(en) .tax-ylabel {
+  font-size: 12.8px;
+  padding-right: 11px;
+}
+html:lang(en) .tax-box h4 {
+  font-size: 15px;
+}
+html:lang(en) .tax-box p {
+  font-size: 12.8px;
+}
+html:lang(en) .hyb-row {
+  grid-template-columns: 128px 1fr 82px 1.15fr;
+}
+html:lang(en) .hyb-pill-l,
+html:lang(en) .hyb-pill-r {
+  font-size: 12.8px;
+  padding: 6px 9px;
+  line-height: 1.35;
+}
+html:lang(en) .mem-layer {
+  grid-template-columns: 168px 1.2fr 0.85fr;
+}
+html:lang(en) table.t {
+  font-size: 14px;
+}
+html:lang(en) table.matrix {
+  font-size: 12.8px;
+}
+html:lang(en) table.matrix td {
+  padding: 8px 8px;
+  line-height: 1.34;
+}
+html:lang(en) table.matrix td.route-cell {
+  width: 96px;
+  font-size: 13.8px;
+}
+html:lang(en) .shift-pill {
+  font-size: 12.2px;
+  padding: 6px 9px;
+}
+
 /* Memory layer interactive stack (S31) */
 .mem-layer {
   border-radius: 13px;
